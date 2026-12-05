@@ -1,0 +1,261 @@
+---
+title: A data science agent using TabPFN via MCP
+subtitle: How an LLM agent hands prediction tasks to TabPFN through MCP and skills.
+date: '2026-12-05'
+site-section: Build Agents › Agents and data › Agents on structured data
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-10
+  title: Tabular foundation models as tools for AI agents
+  source: L01
+  segments:
+  - S10
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-6
+  title: 'The agent loop: LLM decides, calls TabPFN, then explains the result'
+  source: L06
+  segments:
+  - S2
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-7
+  title: TabPFN MCP server tools and the chain of IDs
+  source: L06
+  segments:
+  - S10
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-8
+  title: Connecting Claude Code to the TabPFN MCP server
+  source: L06
+  segments:
+  - S11
+  - S12
+  - S23
+  - S24
+  - S25
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-9
+  title: 'The TabPFN handoff skill: agent as data scientist, model as predictor'
+  source: L06
+  segments:
+  - S13
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-10
+  title: Fixed file naming for the agent's workspace
+  source: L06
+  segments:
+  - S14
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-16
+  title: 'Handoff workflow: fit, poll, upload, predict'
+  source: L06
+  segments:
+  - S18
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-17
+  title: Scoring new data with a cached fit
+  source: L06
+  segments:
+  - S19
+  - S31
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-18
+  title: Reports as living markdown documents
+  source: L06
+  segments:
+  - S16
+  - S19
+  - S20
+  - S35
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-26
+  title: 'Auditable handoff trace: who does which step and how long it takes'
+  source: L06
+  segments:
+  - S42
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-27
+  title: Applying the agent to other datasets and regression tasks
+  source: L06
+  segments:
+  - S18
+  - S21
+  - S22
+  - S43
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 23
+sidebar: build-agents
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 10, &quot;text&quot;: &quot;&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;dim&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Agent + TabPFN&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 120, &quot;y&quot;: 120, &quot;text&quot;: &quot;Question&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 120, &quot;y&quot;: 155, &quot;text&quot;: &quot;Will C-1046 churn?&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 200, &quot;w&quot;: 120, &quot;h&quot;: 90, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 120, &quot;y&quot;: 325, &quot;text&quot;: &quot;Customer data&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [190, 150], &quot;to&quot;: [330, 200], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [190, 250], &quot;to&quot;: [330, 250], &quot;bend&quot;: 0, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 330, &quot;y&quot;: 170, &quot;w&quot;: 170, &quot;h&quot;: 150, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 225, &quot;text&quot;: &quot;LLM agent&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 270, &quot;text&quot;: &quot;frames, explains&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [510, 220], &quot;to&quot;: [610, 220], &quot;bend&quot;: -0.2, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 560, &quot;y&quot;: 190, &quot;text&quot;: &quot;MCP tools&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 620, &quot;y&quot;: 170, &quot;w&quot;: 130, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 685, &quot;y&quot;: 315, &quot;text&quot;: &quot;TabPFN&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 685, &quot;y&quot;: 345, &quot;text&quot;: &quot;fit + predict&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [760, 225], &quot;to&quot;: [860, 225], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 900, &quot;y&quot;: 190, &quot;text&quot;: &quot;churn 0.83&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 900, &quot;y&quot;: 240, &quot;text&quot;: &quot;stay 0.17&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[330, 400], [750, 400]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 330, &quot;y&quot;: 440, &quot;text&quot;: &quot;Skill file: roles&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 330, &quot;y&quot;: 480, &quot;text&quot;: &quot;Handoff trace: who did what&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 440, &quot;text&quot;: &quot;No local model&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 480, &quot;text&quot;: &quot;checkable&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 120, &quot;y&quot;: 470, &quot;text&quot;: &quot;Cached fit&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [190, 465], &quot;to&quot;: [300, 440], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;green&quot;}], &quot;caption&quot;: &quot;The LLM agent frames the question and explains the answer, TabPFN computes the probabilities through MCP, and a skill file plus a handoff trace keep the roles checkable.&quot;}"></div><figcaption>The LLM agent frames the question and explains the answer, TabPFN computes the probabilities through MCP, and a skill file plus a handoff trace keep the roles checkable.</figcaption></figure>
+```
+
+::: {.in30}
+- The **LLM agent** frames the question and explains the answer, while **TabPFN** computes the probabilities or predictions.
+- The official TabPFN MCP server exposes five tools that chain from uploaded training data to a **fitted model** and then to predictions.
+- A **skill file** fixes the roles and rules, and a **handoff trace** shows which actor performed each step, so the no-local-model rule can be checked.
+:::
+
+::: {.concepts}
+::: {.concept}
+`TabPFN`
+
+A tabular foundation model that makes classification and regression predictions over structured data in one forward pass.
+:::
+::: {.concept}
+`MCP`
+
+The protocol that exposes TabPFN to the agent as a set of callable tools.
+:::
+::: {.concept}
+`Skill`
+
+An instruction file that tells the agent when and how to use the TabPFN tools.
+:::
+::: {.concept}
+`Fitted model cache`
+
+A stored fit, identified by fitted_train_set_id, that lets later requests predict without refitting.
+:::
+::: {.concept}
+`Handoff trace`
+
+A record of each step, the actor that performed it, and its wall-clock time, used to audit who did what.
+:::
+:::
+
+An LLM agent can answer a prediction question in two ways: it can guess, or it can hand the question to a model built for the job. Ask "Will this customer churn?", "What will this house sell for?" or "Is this loan risky?" and you want a calibrated number, not a plausible sentence. This page shows how an agent pairs a language model, which reasons about the request, with TabPFN, a tabular foundation model that does the statistical prediction. MCP and skills connect the two.
+
+## What does each part do?
+
+Think of the setup as an analyst and a calculator that never gets tired. The analyst understands the question. The calculator produces the numbers.
+
+- The **LLM agent** reasons about the user's request and decides what needs to be predicted.
+- **TabPFN** handles the statistical prediction over structured data such as CSVs and tables. It fits in one forward pass, with no hyperparameter search.
+- **MCP** exposes TabPFN to the agent as a set of tools.
+- **Skills** are instruction files that tell the agent when and how to use those tools.
+
+## What does one request look like?
+
+Take the question "Will customer C-1046 churn?" Here is the loop, step by step.
+
+1. **The agent recognises a prediction task.** It reasons: this is a prediction task, so call the tool and don't guess.
+2. **The agent calls TabPFN.** It passes the training data (a customers file), the target (churned), the task (classification) and the query row: tenure 5, plan monthly, 94 USD, 3 support tickets. TabPFN learns from the past customers in-context, in one forward pass. It returns probabilities, for example churn 0.83 and stay 0.17. These figures are illustrative.
+3. **The agent explains the result.** It says that C-1046 has an 83% churn probability, learned from your past customers, and that a retention offer is worth considering.
+
+Notice the division of labour. The language model never computes the probability. It chooses the task, supplies the inputs and phrases the answer.
+
+## Which tools does the TabPFN MCP server expose?
+
+The official TabPFN MCP server offers five tools. They form a chain of IDs that leads from local files to predictions:
+
+local files → train_set_upload_id → fitted_train_set_id → test_set_upload_id → prediction
+
+| Tool | Role |
+|---|---|
+| prepare_train_set_upload | Prepares the upload of the training data |
+| fit (upload id, task) | Fits TabPFN on the uploaded data |
+| get_fit_status (fitted id) | Reports whether the fit has completed |
+| prepare_test_set_upload (fitted id) | Prepares the upload of the rows to score |
+| predict (…, task) | Returns predictions |
+
+The server calls TabPFN through its API and caches fitted models. One fit serves unlimited predicts: once a fit exists, later requests reuse the cached version.
+
+## How do you connect Claude Code to it?
+
+The demo project (a repository named tabpfn-agent) holds folders such as .claude, data and reports. It also holds files such as .mcp.json, CLAUDE.md and requirements.txt.
+
+- **.mcp.json** lists the MCP servers Claude starts with. Here there is one: the official TabPFN MCP server from Prior Labs.
+- **.claude/skills** contains one skill, the TabPFN handoff (skills/tabpfn-handoff/SKILL.md).
+
+When Claude starts, it reports that one MCP server needs authentication and points you to the /mcp command. A browser window opens and you authenticate with Prior Labs, because the official server is used. You may need to sign up first. With an existing account, it only asks you to authenticate. On success the terminal shows "Authentication successful. Connected to tabpfn."
+
+## What does the handoff skill say?
+
+The skill file sets the roles. The agent is the data scientist. TabPFN is the model. The agent does everything a good analyst does around the model, and it refuses to do the model's job.
+
+The key rules are:
+
+- TabPFN is built for classification and regression over structured data.
+- Any task that needs a calibrated prediction is handed to TabPFN. It is never answered with a locally trained model.
+- Commands are written with uv. If uv is not installed, run the identical command with plain python, with dependencies installed from requirements.txt.
+
+## How does the handoff run?
+
+The skill's "Hand off to TabPFN" step follows a fixed sequence.
+
+1. **Fit.** Call fit with the train_set_upload_id and the task (classification or regression). It returns a fitted_train_set_id immediately.
+2. **Poll.** Call get_fit_status, waiting the retry_in_secs interval between calls, until the fit is completed.
+3. **Upload test rows.** prepare_test_set_upload, given the fitted_train_set_id, returns a test_set_upload_id and an upload command. Run that command on the x_test file in the task's reports folder.
+4. **Predict.** Call predict with the test_set_upload_id, the fitted_train_set_id and the same task as the fit. The call blocks. It returns a signed download URL for a JSON array with one entry per test row. Classification entries hold per-class probabilities. Regression entries hold mean predictions.
+
+Download the file with curl and work from the file. Do not read the whole array into the agent's context.
+
+Last, cache the fit. Write handoff.json in the task's reports folder with fitted_train_set_id, train_set_upload_id, task, target and fit_file.
+
+## How do you score new rows without refitting?
+
+Say you give the agent new customers: pasted rows, a CSV snippet or a file. The agent reuses the cached fitted_train_set_id. It runs only the last steps: prepare the test upload, upload, then predict into a pasted-predictions file. There is no refit and no baseline.
+
+If the server rejects the cached id because it expired, the agent re-fits from the cached train_set_upload_id, or re-runs the whole chain. It does this without bothering you. It then answers in your terms: one line per row, with its probability.
+
+In the telco demo, the fit sits in handoff.json under the telco_churn reports folder. More pasted rows are therefore scored without fitting.
+
+## Why does the agent use fixed file names?
+
+Fixed names keep the workspace predictable. The skill forbids inventing or hyphenating a slug. The agent uses only the listed names and overwrites them on later runs. It never writes per-task .py or .sh files, or metrics files beyond the two listed below.
+
+| File | Role |
+|---|---|
+| handoff.json | Cached fit and prep notes |
+| x_train.csv, y_train.csv | Features and target uploaded for the fit |
+| x_test.csv, predictions.json | Rows scored on request and TabPFN's downloaded output |
+| x_pasted.csv, predictions_pasted.json | Pasted rows and their predictions |
+| scores.csv | Scored rows joined to features and prediction, for you to open |
+| clean_history.csv, clean_test.csv | Cleaned splits fed to scripts/baseline.py (comparisons only) |
+| baseline.json, evaluation.json | Output of scripts/baseline.py and scripts/evaluate.py |
+| report.md, report-2.md, … | Reports, only on request |
+
+## What are reports?
+
+Reports are living markdown documents in the task's reports folder. The rule is strict: never write a report file unprompted. They are created and grown on request, for example "write a report", "save this as a report" or "add that to the report".
+
+Each report starts with a title in the form "<Dataset in plain words>: <what was predicted>". A metadata line follows: task, report file name, created date and updated date. The first section, "Question", holds your question or questions near-verbatim. It also records how each was framed as a prediction task: target, task type and unit of prediction.
+
+Some files, such as train-test splits, appear automatically as handoffs happen. A full report and an evaluation against a baseline are produced on request.
+
+## Can you audit who did what?
+
+Yes. A report can include a handoff trace: each step, the actor that performed it, and its wall-clock time. In the telco example:
+
+| Step | Who | Wall-clock |
+|---|---|---|
+| Fetch and 80/20 stratified split (random_state=0) | agent | — |
+| Clean TotalCharges, frame task, write upload files | agent | under 1 s |
+| Upload history and fit (5,634 rows) | TabPFN | about 3 s fit |
+| Score pasted row | TabPFN (cached fit) | about 1.5 s |
+| Score 1,409 current customers | TabPFN (cached fit) | about 1.7 s |
+| XGBoost baseline | agent, scripts/baseline.py | 0.2 s |
+| ROC AUC for TabPFN | scripts/evaluate.py | under 1 s |
+
+The trace states that no local model was trained for the answer. It also records the cached fit's id, 01a1353a-30d2-7071-… , stored in handoff.json. The XGBoost baseline is the only locally trained model, and it exists for comparison only.
+
+## Does it work on other datasets?
+
+The same agent runs on any dataset in the fetch catalog. Each run creates a report under the dataset's name. Available datasets include german_credit, ames_housing, wine_quality, heart_disease and telco.
+
+Regression works the same way. On the housing dataset (ames_housing, predicting SalePrice), predict returns one mean prediction per test row. The evaluation script scores it with r2, so you can compare against the baseline.
+
+## What is the catch?
+
+The agent is only as disciplined as its skill file. The "never use a local model" rule lives in instructions, and the trace is what lets you check it. Cached fits can expire, so the agent must be able to refit quietly. The figures in the churn example, 0.83 and 0.17, are illustrative.
+
+**Takeaway:** let the LLM frame the question and explain the answer, and let TabPFN produce the number. Fix the roles in a skill, cache the fit, and keep a trace that shows which actor did each step.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)
