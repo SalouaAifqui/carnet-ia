@@ -1,0 +1,144 @@
+---
+title: 'Landscape: transaction foundation models'
+subtitle: How transaction foundation models differ from text, time-series, tabular and recommender neighbours
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: landscape
+concepts:
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-14
+  title: Other card networks and banks building similar models
+  source: YouTube
+  segments:
+  - S24
+  - S25
+- id: articles-arxiv-org-html-2604-08649v1-42
+  title: Financial foundation models and PRAGMA
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S33
+- id: articles-arxiv-org-html-2604-08649v1-40
+  title: Transformers for tabular data compared with PRAGMA
+  source: Revolut PRAGMA
+  segments:
+  - S31
+- id: articles-arxiv-org-html-2604-08649v1-41
+  title: Sequential recommenders and PRAGMA
+  source: Revolut PRAGMA
+  segments:
+  - S32
+sources:
+- label: YouTube
+  platform: YouTube · AI in 60 Seconds
+  title: 'TFM #1: What is a transaction foundation model? Payments read like words'
+  course: null
+  lesson: null
+  url: https://www.youtube.com/watch?v=tpDaJpYkxjg
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 20
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Who builds transaction models?&quot;, &quot;size&quot;: 36, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 120, &quot;text&quot;: &quot;Real payment events&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 70, &quot;y&quot;: 150, &quot;w&quot;: 160, &quot;h&quot;: 110, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 4, &quot;cols&quot;: 3}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 205], &quot;to&quot;: [360, 205], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 370, &quot;y&quot;: 150, &quot;w&quot;: 170, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 455, &quot;y&quot;: 290, &quot;text&quot;: &quot;Transaction model&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [550, 205], &quot;to&quot;: [670, 205], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 790, &quot;y&quot;: 170, &quot;text&quot;: &quot;Many tasks&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 790, &quot;y&quot;: 215, &quot;text&quot;: &quot;risk, fraud, offers&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 340, &quot;text&quot;: &quot;Visa · Mastercard · Nubank · Revolut&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 375, &quot;text&quot;: &quot;claims, not verified&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[60, 410], [940, 410]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 170, &quot;y&quot;: 455, &quot;text&quot;: &quot;Text models&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 170, &quot;y&quot;: 485, &quot;text&quot;: &quot;documents&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;dim&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 400, &quot;y&quot;: 455, &quot;text&quot;: &quot;Tabular nets&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 400, &quot;y&quot;: 485, &quot;text&quot;: &quot;single rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;dim&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 630, &quot;y&quot;: 455, &quot;text&quot;: &quot;Recommenders&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 630, &quot;y&quot;: 485, &quot;text&quot;: &quot;item histories&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;dim&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 865, &quot;y&quot;: 455, &quot;text&quot;: &quot;Check 4 points&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 865, &quot;y&quot;: 487, &quot;text&quot;: &quot;sources, profile, data, tasks&quot;, &quot;size&quot;: 20, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Card networks and banks claim to train big models on real transaction events, but the claims are unverified, and the neighbours differ in data, so compare on sources, profile, real data and tasks.&quot;}"></div><figcaption>Card networks and banks claim to train big models on real transaction events, but the claims are unverified, and the neighbours differ in data, so compare on sources, profile, real data and tasks.</figcaption></figure>
+```
+
+::: {.in30}
+- Several card networks and banks report building transaction foundation models, but the TFM Lab has not verified these claims.
+- The main neighbours differ in data: text models read financial documents, tabular Transformers handle fixed single rows, and recommenders learn from item histories.
+- Compare models on four points: event sources ingested, profile state, real versus synthetic training data, and number of task types evaluated.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Transaction foundation model`
+
+A large neural network pre-trained on huge volumes of payment and banking events, then reused for many tasks.
+:::
+::: {.concept}
+`Self-supervised pre-training`
+
+Training on unlabelled real data by predicting parts of the data itself, such as masked or next events.
+:::
+::: {.concept}
+`Gradient-boosted decision trees (GBDTs)`
+
+Tree-ensemble methods that have long dominated structured data, serving as the baseline for tabular deep learning.
+:::
+::: {.concept}
+`TabPFN`
+
+A tabular model pre-trained on synthetic data to approximate Bayesian inference, predicting in one forward pass.
+:::
+::: {.concept}
+`Sequential recommender`
+
+A model that learns from ordered histories of user actions to predict the next item or behaviour.
+:::
+:::
+
+Transaction foundation models are large neural networks pre-trained on huge volumes of payment and banking events, then reused for many tasks. Think of a card network scoring a purchase, a bank ranking a customer's risk, or an app suggesting a product. This page maps who is building such models and how they differ from three neighbouring families: financial language models, tabular deep learning and sequential recommenders. The map matters because the neighbours look similar on the surface, and the differences decide which tool fits your data.
+
+## Who reports building transaction foundation models?
+
+Several card networks and banks report building them. The TFM Lab has not verified any of these reports, so treat them as claims.
+
+| Organisation | Report | What it describes |
+|---|---|---|
+| Mastercard | News report (TechInformed, 2026) | A generative AI foundation model trained on billions of anonymised transactions |
+| Nubank | Engineering blog (2025), "Defining an Interface Between Transaction Data and Foundation Models" | Transactions turned into tokens for self-supervised Transformer pre-training |
+| Revolut | arXiv 2604.08649 (2026), PRAGMA | A Transformer pre-trained with masked modelling on banking event sequences |
+| Visa Research | arXiv 2511.08939 (2025), TransactionGPT | A foundation model for consumer transactions trained on billion-scale real-world transactions |
+
+Notice what they share. Each reports training on a very large pool of real transactions. Nubank, Revolut and Visa Research describe more of the method: Nubank turns transactions into tokens for self-supervised pre-training, and Revolut uses masked modelling.
+
+## How do they differ from financial language and time-series models?
+
+"Financial foundation model" covers more than ledgers. Three families exist.
+
+- **Text-centric models.** FinBERT is an encoder for financial corpora, used for sentiment and ESG. BloombergGPT brings generative scale by interleaving financial and general corpora. FinGPT adapts open models lightly with LoRA.
+- **Time-series models.** Time-LLM and Chronos treat numerical series as tokens and forecast zero-shot.
+- **Consumer-ledger models.** nuFormer fuses tokenised transactions with tabular features, to replace feature engineering for risk prediction. TransactionGPT uses a 3D-Transformer over multimodal, temporal and tabular dimensions, for anomaly detection and trajectory generation.
+
+Here is the catch with the ledger line. Prior ledger models ingest a single event source, omit static profile state and are evaluated on narrow task sets. nuFormer was evaluated on product recommendation. TransactionGPT was evaluated on anomaly detection and trajectory generation.
+
+PRAGMA is closest to nuFormer and TransactionGPT. It differs from text-centric models and time-series tokenisers. Its aim is a reusable encoder backbone over multi-source banking events, with explicit profile state and lightweight adaptation across diverse discriminative tasks.
+
+## How do they differ from tabular Transformers?
+
+Gradient-boosted decision trees (GBDTs) have long dominated structured data. Deep learning challengers exist:
+
+- TabTransformer and FT-Transformer use attention between features, with parity with GBDTs on high-dimensional data.
+- SAINT applies dual attention over features and rows.
+- Trompt uses prompt-tuning.
+- TabPFN is pre-trained on synthetic data to approximate Bayesian inference. It predicts in one forward pass through in-context learning. The original handled up to 1,000 samples. TabPFN-v2 and v2.5 scaled to 100,000 samples, with native support for categorical features, missing values and outliers.
+- Mitra combines SAINT's dual attention with TabPFN's synthetic-prior pre-training.
+
+Here is the dividing line. TabTransformer, FT-Transformer and SAINT work on a fixed-schema single row. TabPFN-style models learn from synthetic supervised tasks. PRAGMA does neither. It self-supervises on real financial ledgers and models variable-length histories with a hierarchical encoder.
+
+## How do they differ from sequential recommenders?
+
+Recommenders also learn from ordered histories.
+
+- SASRec uses self-attention.
+- BERT4Rec predicts masked items bidirectionally.
+- P5 is a unified text-to-text model built on T5.
+- TALLRec uses instruction tuning.
+
+Industrial systems encode richer streams. Generative Recommenders interleave item and action tokens, reach trillion-parameter scale and show power-law gains. ARGUS predicts feedback and the next item, at one billion parameters. TransAct treats an action as a composite of content, action type and context, and extends to lifelong sequences.
+
+PRAGMA shares ordered histories and self-supervised pre-training with this line. It differs in two ways. Its events are richer: typed fields, amounts, free text and temporal coordinates. Its targets are broader: banking tasks beyond ranking.
+
+## The catch and the takeaway
+
+The industry reports are unverified, and the closest ledger models were each tested on only a few tasks. So claims of generality deserve scrutiny. When you compare a model, check four things: how many event sources it ingests, whether it carries profile state, whether it trains on real or synthetic data, and how many task types it was evaluated on.
+
+## Sources {.sources}
+
+- [TFM #1: What is a transaction foundation model? Payments read like words](https://www.youtube.com/watch?v=tpDaJpYkxjg), YouTube · AI in 60 Seconds
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
