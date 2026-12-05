@@ -1,0 +1,175 @@
+---
+title: Tabular foundation models vs per-task ML pipelines and trees
+subtitle: Comparing tabular foundation models with per-task trees and pipelines, using benchmarks and a churn test.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-2
+  title: Traditional workflow vs. tabular foundation models
+  source: L01
+  segments:
+  - S4
+  - S5
+  - S6
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-9
+  title: Foundation models as one-model replacement for custom pipelines
+  source: L02
+  segments:
+  - S10
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-8
+  title: Why traditional ML does not scale
+  source: L02
+  segments:
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-10
+  title: Deep learning now leads tabular benchmarks (TabArena)
+  source: L02
+  segments:
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-25
+  title: 'Benchmark: TabPFN versus untuned XGBoost on telco churn'
+  source: L06
+  segments:
+  - S35
+  - S36
+  - S37
+  - S38
+  - S39
+  - S41
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 3
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;One model, any table&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 170, &quot;y&quot;: 110, &quot;text&quot;: &quot;Traditional ML&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 140, &quot;w&quot;: 90, &quot;h&quot;: 70, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 235, &quot;w&quot;: 90, &quot;h&quot;: 70, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 330, &quot;w&quot;: 90, &quot;h&quot;: 70, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [160, 175], &quot;to&quot;: [260, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [160, 270], &quot;to&quot;: [260, 270], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [160, 365], &quot;to&quot;: [260, 365], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 270, &quot;y&quot;: 145, &quot;w&quot;: 90, &quot;h&quot;: 60, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 270, &quot;y&quot;: 240, &quot;w&quot;: 90, &quot;h&quot;: 60, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 270, &quot;y&quot;: 335, &quot;w&quot;: 90, &quot;h&quot;: 60, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 315, &quot;y&quot;: 440, &quot;text&quot;: &quot;3-6 months each&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 315, &quot;y&quot;: 480, &quot;text&quot;: &quot;no transfer&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[480, 100], [480, 520]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 110, &quot;text&quot;: &quot;Tabular foundation model&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 530, &quot;y&quot;: 200, &quot;w&quot;: 100, &quot;h&quot;: 80, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 580, &quot;y&quot;: 310, &quot;text&quot;: &quot;new table&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [640, 240], &quot;to&quot;: [700, 240], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 710, &quot;y&quot;: 200, &quot;w&quot;: 110, &quot;h&quot;: 80, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 765, &quot;y&quot;: 310, &quot;text&quot;: &quot;in-context, no training&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [830, 240], &quot;to&quot;: [880, 240], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 925, &quot;y&quot;: 245, &quot;text&quot;: &quot;predict&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 400, &quot;text&quot;: &quot;Churn ROC AUC&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 445, &quot;text&quot;: &quot;TabPFN 0.858&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 490, &quot;text&quot;: &quot;XGBoost 0.825&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 860, &quot;y&quot;: 470, &quot;text&quot;: &quot;but slower: 6 s vs 0.2 s&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Instead of training a new pipeline for every table, a tabular foundation model reads the table in context and, on the churn test, beat default XGBoost on ROC AUC (0.858 vs 0.825) though it was slower.&quot;}"></div><figcaption>Instead of training a new pipeline for every table, a tabular foundation model reads the table in context and, on the churn test, beat default XGBoost on ROC AUC (0.858 vs 0.825) though it was slower.</figcaption></figure>
+```
+
+::: {.in30}
+- Traditional ML trains a new pipeline per dataset, taking months and offering no transfer between projects.
+- A **tabular foundation model** predicts on a new table via in-context learning, with no training run or weight updates.
+- On the churn test, untuned TabPFN beat default XGBoost on **ROC AUC** (0.858 vs 0.825), though XGBoost was far faster.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Tabular foundation model (TFM)`
+
+A model pretrained on many tabular tasks that predicts on a new table by reading labelled rows as context, without retraining.
+:::
+::: {.concept}
+`In-context learning`
+
+Prediction driven by labelled examples supplied at use time, in a single forward pass, with no weight updates.
+:::
+::: {.concept}
+`Gradient-boosted decision trees`
+
+Tree-ensemble methods such as XGBoost, LightGBM and CatBoost, which dominated tabular data for over a decade.
+:::
+::: {.concept}
+`ROC AUC`
+
+A ranking metric for classifiers that stays informative on imbalanced classes, unlike accuracy; used here because only about 26.5% churn.
+:::
+::: {.concept}
+`Elo (TabArena)`
+
+A relative rating of methods on the TabArena classification benchmark, used to compare models across datasets up to 100k rows.
+:::
+:::
+
+Imagine three prediction jobs on your desk this quarter: which telco customers will cancel, which patients will be readmitted, which sales leads will convert. The traditional answer is three separate pipelines. A tabular foundation model (TFM) offers another answer: one pretrained model that reads each table and predicts, with no training run. This page compares the two approaches, shows what the benchmarks say, and walks through one head-to-head test.
+
+## What does the traditional workflow look like?
+
+The traditional workflow trains a new model for every dataset. Take two tasks: one on an electronic health records (EHR) table, one on a customer relationship management (CRM) table. Each goes through the same three stages:
+
+1. Data cleaning and model selection.
+2. Feature engineering and model tuning.
+3. Model deployment, maintenance and governance.
+
+Only then do you get predictions. Then a third dataset arrives, and you repeat everything.
+
+Here is the problem. The cost does not shrink with experience.
+
+- A project often takes three to six months to reach production, with a dedicated ML team, per problem.
+- There is zero transfer: the models learn nothing from each other.
+- About 60% of ML engineering time goes to maintenance. Picture a model an intern built three years ago. The data has changed, the model must be updated, and nobody knows how it was built.
+
+The result is a hard cap on how many projects a team can take on.
+
+## How does a tabular foundation model differ?
+
+A TFM is pretrained across many tabular prediction tasks. At use time, you hand it a new training set. It treats those labelled rows as context and predicts through in-context learning.
+
+Notice what does not happen. It does not train a new model from scratch. It does not update any weights or parameters. Think of it as an analyst who has seen thousands of tables and now reads yours before answering, instead of going back to school for each new table.
+
+In practice, the interface is the familiar fit-then-predict pattern. You pass training features and labels to a TabPFN classifier, then call predict on the test features. The "fit" step stores the context. The prediction comes from a single forward pass. There is no training loop and no hyperparameter tuning.
+
+Some customers have replaced more than a hundred custom models with a single TFM, TabPFN. The aim is to help data scientists become "10x data scientists": one model, any dataset, instant predictions.
+
+## Do TFMs actually beat gradient-boosted trees?
+
+On benchmarks, yes. For over a decade, gradient-boosted decision trees (XGBoost, LightGBM, CatBoost) ruled tabular data. Over about two years, dozens of new TFMs appeared, and they now dominate those trees. The Elo gap between TFMs and gradient-boosted trees is similar to the gap between gradient-boosted trees and the simplest ML models, such as k-nearest neighbors.
+
+The TabArena classification benchmark (datasets up to 100k data points) shows the history. It plots Elo against the date a method was introduced. The best-so-far front looks like this:
+
+| Year | Method on the front | Approximate Elo |
+|---|---|---|
+| 2014 | XGBoost | 1350 |
+| 2017 | LightGBM | 1400 |
+| 2024 | RealMLP | 1470 |
+| 2026 | TabPFN-3.5-Thinking-prerelease | 1900 |
+
+Between RealMLP and the top, the front rises through several TFMs. The many later foundation-model points form what the chart calls "the new wave of DL methods". Other labelled points on the chart include CatBoost, TabPFN-3, TabPFN-2.6, RealTabPFN-2.5, TabICLv2, TabDPT, TabM, TabPFN-3.5-prerelease, TabFM and TabPFN-3-Thinking.
+
+## What does a head-to-head test look like?
+
+Here is one small scenario: telco churn. The goal was a markdown report that evaluates a model against a baseline.
+
+An agent ran the steps in order. It checked the report folder and read the baseline and evaluation scripts. It wrote clean train and test splits, ran the XGBoost baseline, ran the TabPFN evaluation, and wrote the report.
+
+Two choices matter.
+
+- **The metric is ROC AUC, not accuracy.** Only about 26.5% of customers churn, so accuracy would flatter a model that rarely predicts churn.
+- **Neither model is tuned.** Both saw identical cleaned data, and the test split was used only for evaluation.
+
+| Model | ROC AUC | Time |
+|---|---|---|
+| XGBoost (defaults, local CPU) | 0.825 | 0.2 s fit and predict |
+| TabPFN (hosted) | 0.858 | about 6 s including upload (fit about 3 s, predict about 1.7 s) |
+
+Out of the box, TabPFN ranks churners better by 0.033 AUC. Closing that gap with XGBoost would take a hyperparameter search plus cross-validation. That is the tuning loop the agent deliberately did not run, because a TFM does that job in one forward pass. For a retention team, better ranking means fewer offers wasted on customers who would have stayed anyway.
+
+## What is the catch?
+
+- The comparison above is one dataset with untuned models. It shows the out-of-the-box gap, not a guarantee for every table.
+- XGBoost was much faster here: 0.2 s against about 6 s for the hosted TabPFN, which includes upload time.
+- The benchmark covers datasets up to 100k data points.
+- Replacing pipelines removes the modelling work. It does not remove every other task: you still need clean data and the right metric.
+
+**Takeaway:** before you build the next per-task pipeline, run a TFM on your cleaned table with no tuning and compare ROC AUC (or the metric that fits your class balance) against a default tree model. If the gap holds, you have saved months.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)

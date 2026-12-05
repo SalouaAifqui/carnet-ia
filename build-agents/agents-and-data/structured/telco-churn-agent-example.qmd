@@ -47,7 +47,7 @@ sources:
   course: tabular-foundation-models-for-data-science-agents
   lesson: 06-building-a-data-science-agent
   url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
-order: 5
+order: 25
 sidebar: build-agents
 ---
 
