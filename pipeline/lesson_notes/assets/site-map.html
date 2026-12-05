@@ -5,6 +5,7 @@
      Every title is a link: topic → its page, section → its track on the topic page, note → the note. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap">
 <style>
+  :root { --carnet-wash: url(#carnet-wash); }   /* used by the theme's watercolour layer (assets/theme.scss) */
   .wmap-section { margin: 1.5rem 0 1rem; }
   .wmap-section .wmap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: 1rem; }
   .wmap-section .wmap-head h2 { margin: 0; font-size: 1.75rem; border: none; }
@@ -283,7 +284,21 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
+  /* the page-wide wash filter used by the theme's watercolour layer (#carnet-wash) */
+  function washFilter() {
+    if (document.getElementById("carnet-wash")) return;
+    document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+      '<filter id="carnet-wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="5" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feGaussianBlur in="d" stdDeviation="1" result="b"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="21" result="m"/>' +
+      '<feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.1" result="ma"/>' +
+      '<feComposite in="b" in2="ma" operator="in"/></filter></svg>');
+  }
+
   function start() {
+    washFilter();
     var src = document.getElementById("carnet-data"), data;
     try { data = JSON.parse(src.textContent); } catch (e) { return; }
     document.querySelectorAll("[data-site-map]").forEach(function (map) {

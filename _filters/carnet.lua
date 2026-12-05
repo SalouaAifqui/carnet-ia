@@ -40,8 +40,10 @@ local function pretty_date(iso)
 end
 
 local function topic_class(note)
-  return ({ llms = "t-llms", agents = "t-agents", evaluation = "t-eval", guardrails = "t-guardrails",
-            toolbox = "t-tools" })[note.topic] or "t-agents"
+  return ({ ["inside-models"] = "t-llms", ["ground-with-data"] = "t-tools", ["build-agents"] = "t-agents",
+            measure = "t-eval", ship = "t-guardrails", toolbox = "t-daily",
+            llms = "t-llms", agents = "t-agents", evaluation = "t-eval", guardrails = "t-guardrails" })[note.topic]
+         or "t-agents"
 end
 
 local function pill_text(note)
