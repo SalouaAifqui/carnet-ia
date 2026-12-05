@@ -1,0 +1,177 @@
+---
+title: In-context learning for tabular prediction
+subtitle: How TabPFN predicts on your table by reading labeled rows in context
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-3
+  title: In-context learning in tabular foundation models (TabPFN)
+  source: L01
+  segments:
+  - S4
+  - S5
+  - S6
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-12
+  title: In-context learning inference in TabPFN
+  source: L02
+  segments:
+  - S12
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-5
+  title: TabPFN as an in-context prediction tool
+  source: L06
+  segments:
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-1
+  title: 'TabPFN inference: one forward pass on a new dataset'
+  source: L07
+  segments:
+  - S1
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-8
+  title: In-context learning in TabPFN
+  source: L07
+  segments:
+  - S3
+  - S6
+  - S9
+  - S12
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-1
+  title: TabPFN in-context learning and the fit/predict API
+  source: L03
+  segments:
+  - S1
+  - S2
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+- label: L07
+  platform: DeepLearning.AI
+  title: how are tabular foundation models built
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 07-how-are-tabular-foundation-models-built
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F
+- label: L03
+  platform: DeepLearning.AI
+  title: classification regression forecasting with tabpfn
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 03-classification-regression-forecasting-with-tabpfn
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn
+order: 3
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Learning by reading the table&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 150, &quot;w&quot;: 230, &quot;h&quot;: 170, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 175, &quot;y&quot;: 130, &quot;text&quot;: &quot;labeled rows&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 175, &quot;y&quot;: 360, &quot;text&quot;: &quot;+ new row ?&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 175, &quot;y&quot;: 410, &quot;text&quot;: &quot;= context&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [300, 235], &quot;to&quot;: [400, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 410, &quot;y&quot;: 160, &quot;w&quot;: 180, &quot;h&quot;: 150, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 130, &quot;text&quot;: &quot;pretrained TabPFN&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 345, &quot;text&quot;: &quot;attention&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 385, &quot;text&quot;: &quot;one forward pass&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 425, &quot;text&quot;: &quot;no weight updates&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [600, 235], &quot;to&quot;: [700, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 200, &quot;text&quot;: &quot;prediction&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 245, &quot;text&quot;: &quot;+ uncertainty&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 300, &quot;text&quot;: &quot;churn, price, risk&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[420, 480], [900, 480]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 520, &quot;text&quot;: &quot;fit = load table&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 520, &quot;text&quot;: &quot;predict = all compute&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;TabPFN reads your labeled table as context and predicts in one forward pass, so the compute cost moves to predict time.&quot;}"></div><figcaption>TabPFN reads your labeled table as context and predicts in one forward pass, so the compute cost moves to predict time.</figcaption></figure>
+```
+
+::: {.in30}
+- TabPFN learns from your table without training: the labeled rows are placed in the input as context and a pretrained model predicts in one forward pass.
+- Weights are never updated on your data; the learning happens in the attention step, where query rows draw on similar labeled rows.
+- The cost flips: `fit` just loads the table, while `predict` does the real work, so budget compute for prediction time.
+:::
+
+::: {.concepts}
+::: {.concept}
+`In-context learning`
+
+The model uses labeled examples placed in its input as the material to learn from, without changing its weights.
+:::
+::: {.concept}
+`Forward pass`
+
+A single run of the network over the context and query rows that produces the predictions in one pass.
+:::
+::: {.concept}
+`Query row`
+
+A new, unlabeled row whose label the model fills in using the labeled training rows as context.
+:::
+::: {.concept}
+`Attention step`
+
+The part of the model where a test row looks across labeled training rows and uses those that resemble it.
+:::
+::: {.concept}
+`Pretraining prior`
+
+The distribution of generated datasets the model learned from, which teaches it a general procedure for predicting from labeled rows.
+:::
+:::
+
+A tabular foundation model predicts on your table by reading it, not by training on it. You hand it labeled rows and a few unlabeled ones. It returns predictions in one pass. Churn, prices and risk all go through the same pretrained model.
+
+That is a different deal from classical machine learning. Usually you train one model per dataset. Here the training already happened, once, before your data ever arrived. So what is left to do when your table shows up?
+
+## What does "in-context learning" mean for a table?
+
+In-context learning means the model uses examples placed in its input as the material to learn from. It does not change its weights. TabPFN, a pretrained transformer, applies this to tables. Your table is the context.
+
+Think of a new analyst who has seen thousands of different spreadsheets. You give them yours, with the answers filled in for some rows. They study it and fill in the blanks. They do not go back to school first. They already know how to read a table.
+
+Two facts define the approach:
+
+- No training happens on the new dataset. No weights or parameters are updated.
+- The prediction comes from a single forward pass through the network.
+
+## What happens, step by step?
+
+Take one concrete case: a customer table where some customers have a known churn label and a new customer does not.
+
+1. You assemble the context. The labeled customers form the training rows, with features and labels. The new customer is the query row, with a question mark in place of the label.
+2. You present the whole thing to the pretrained TabPFN at once.
+3. You run one forward pass.
+4. You read the output for the query row. It is a class or a value, with calibrated uncertainty. In the general case you get a predictive distribution, which you can picture as a histogram.
+
+Notice what did not happen. There was no training loop, no tuning of this model on your churn data, and no new model saved afterward. The model you used is the same one you would use for prices or risk.
+
+## Where does the learning actually occur?
+
+It occurs in the attention step. There, a test row looks across the labeled training rows, finds the ones that resemble it, and uses their labels to form its prediction.
+
+Why would this work on a dataset the model has never seen? Because of how it was pretrained. The prior it learned from generates many different datasets. The model cannot memorize the decision boundary of any single one. It has to learn a general procedure for predicting from labeled rows. The pretraining loss measures how well it does that, so minimizing it is learning to predict in context.
+
+You do not need to know the pretraining details to use TabPFN. The same holds for a large language model: you can use one without knowing how it was trained. Knowing the details still helps you understand why it behaves as it does.
+
+## How does this fit the fit/predict API?
+
+TabPFN is scikit-learn compatible and uses the same `fit` and `predict` names. You can swap it in as a drop-in estimator without rewriting your pipeline. The names are the same, but the work behind them is not.
+
+| Step | Classical ML | TabPFN |
+|---|---|---|
+| `fit` | Trains a new model from scratch on your dataset. Slow, repeated for every dataset. | Loads the training table as context. No training. |
+| `predict` | Applies the trained model. Cheap. | Runs one transformer forward pass over the context plus the new rows. All the compute happens here. |
+
+So the cost profile flips. Classical `fit` is long and its `predict` is short. For TabPFN, `fit` is short and `predict` is the long part. The model "learns about your data" during the predict call.
+
+## Why does it matter in practice?
+
+Two consequences follow.
+
+- **Speed to a first answer.** Applying the model to a new dataset is only a forward pass on the real data. No training phase is needed.
+- **One model for every domain.** Because a single pretrained model serves all datasets, nothing is retrained when a new domain appears. This makes TabPFN relatively easy to use as a tool inside an agent: the agent passes it a table and reads back a prediction.
+
+## What is the catch?
+
+The compute does not disappear. It moves to prediction time, where the model must process the context together with the new rows on every call. Your training data has to be passed in each time you predict, since it is the context. Also, the model's ability rests entirely on its pretraining: it can only apply the general procedure it learned there.
+
+**Takeaway:** treat `fit` as "load my table" and `predict` as "where the work happens". Budget your compute for the second step, not the first.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent), [How are tabular foundation models built](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F), [Classification regression forecasting with tabpfn](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn)

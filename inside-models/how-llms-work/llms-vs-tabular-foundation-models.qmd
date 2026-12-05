@@ -1,0 +1,169 @@
+---
+title: LLMs versus tabular foundation models
+subtitle: Why LLMs struggle with tables, and how tabular foundation models fill the gap.
+date: '2026-12-05'
+site-section: Inside Models › How LLMs work
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-7
+  title: LLMs vs. tabular foundation models
+  source: L02
+  segments:
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-1
+  title: 'LLMs versus tabular foundation models: dividing the work'
+  source: L06
+  segments:
+  - S1
+  - S2
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-6
+  title: Why LLMs fail on tabular data
+  source: L02
+  segments:
+  - S7
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-2
+  title: Why LLMs fail at predicting outcomes for unseen rows
+  source: L06
+  segments:
+  - S4
+  - S5
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-4
+  title: Next-token distributions versus calibrated outcome distributions
+  source: L06
+  segments:
+  - S7
+sources:
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 1
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Right tool for the job&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 200, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 5, &quot;cols&quot;: 4}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 365, &quot;text&quot;: &quot;Your table&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 150, &quot;text&quot;: &quot;new row?&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -4, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [235, 265], &quot;to&quot;: [345, 265], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 360, &quot;y&quot;: 105, &quot;w&quot;: 200, &quot;h&quot;: 100, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 165, &quot;text&quot;: &quot;LLM agent&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 235, &quot;text&quot;: &quot;reasons, plans&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [460, 255], &quot;to&quot;: [460, 320], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 560, &quot;y&quot;: 295, &quot;text&quot;: &quot;calls&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 375, &quot;y&quot;: 330, &quot;w&quot;: 170, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 485, &quot;text&quot;: &quot;TFM (TabPFN)&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 330], &quot;to&quot;: [365, 385], &quot;bend&quot;: 0.2, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [560, 390], &quot;to&quot;: [680, 390], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 300, &quot;text&quot;: &quot;P(churn)&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 380, &quot;text&quot;: &quot;0.83&quot;, &quot;size&quot;: 52, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 430, &quot;text&quot;: &quot;calibrated on your data&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 140, &quot;text&quot;: &quot;LLM alone: \&quot;about 70%\&quot;&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 4, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 185, &quot;text&quot;: &quot;just words, not learned&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 4, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[690, 230], [950, 230]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}], &quot;caption&quot;: &quot;An LLM agent reasons and delegates, while a tabular foundation model turns your own rows into calibrated probabilities.&quot;}"></div><figcaption>An LLM agent reasons and delegates, while a tabular foundation model turns your own rows into calibrated probabilities.</figcaption></figure>
+```
+
+::: {.in30}
+- LLMs excel at language and reasoning, but are **wrong tools for prediction** on structured rows and numeric tables.
+- Tabular foundation models (TFMs) learn **calibrated probabilities from your own data**, while LLMs output likely-sounding words that are not statistically learned.
+- The practical setup pairs them: an LLM agent reasons and calls a TFM such as TabPFN for predictions, forecasts and scores.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Large language model (LLM)`
+
+A model built for unstructured data and language, producing summaries, explanations and code.
+:::
+::: {.concept}
+`Tabular foundation model (TFM)`
+
+A model built for structured data such as databases, spreadsheets and time series, producing predictions and forecasts.
+:::
+::: {.concept}
+`Tokenization`
+
+Splitting text into pieces the model processes; LLMs see digits rather than whole numbers, causing arithmetic errors.
+:::
+::: {.concept}
+`Non-determinism`
+
+The same input can produce different outputs, which is intolerable for data science work.
+:::
+::: {.concept}
+`Calibrated distribution`
+
+A set of outcome probabilities, such as churn 0.83 and stay 0.17, learned from your rows.
+:::
+::: {.concept}
+`Agent`
+
+A system where an LLM reasons about a task and calls specialised tools, such as a TFM, when needed.
+:::
+:::
+
+Ask a language model to summarize a contract, explain a stack trace or draft an email, and it does well. Ask it to score the churn risk of a customer, forecast next month's sales or flag a risky payment, and it gets into trouble. The first set of tasks involves language. The second involves rows of numbers. This page explains why the two call for different models, and how you can make them work together.
+
+## What is the difference between an LLM and a tabular foundation model?
+
+A large language model (LLM) is built for unstructured data and language. A tabular foundation model (TFM) is its counterpart for structured data: databases, CSV files, spreadsheets and time series.
+
+Each one has its own strengths and outputs.
+
+| | LLMs | Tabular foundation models (TFMs) |
+|---|---|---|
+| Data | Unstructured, whatever the domain | Structured, whatever the domain |
+| Strengths | Language and knowledge | Numbers, statistics and patterns |
+| Typical outputs | Summaries, explanations, code | Predictions, forecasts, scores |
+| Business value | Boost productivity | Plug directly into the existing ML value chain |
+
+Examples of LLM providers are OpenAI, Anthropic, Mistral AI, xAI and Cohere. PRIOR is an example of a TFM brand.
+
+That last row of the table matters. Predicting from structured data takes skill with numbers, statistics and pattern recognition. A TFM can slot into the machine learning value chain that has been built over the last 50 years for traditional methods.
+
+## Why not just use an LLM on your tables?
+
+It is a fair question. LLMs are everywhere, so why not paste your table into one? Because they were not built for this, and they fail structurally. Six reasons stand out.
+
+**They see digits, not numbers.** An LLM tokenizes individual digits or pairs of digits. It does not understand an entire number. This leads to arithmetic mistakes. A classic example: 8.8 − 8.11 comes out as −0.31.
+
+**They flatten tables into long sequences.** Take a table with a million rows and a thousand columns. That is a billion numbers, or roughly three to four billion tokens. All of them would have to fit in the context window. The LLM would break. Even if it fit in memory, it would be millions of times too slow.
+
+**They ignore table invariances.** Swap two rows or two columns and you still have the same dataset. An LLM does not recognize that.
+
+**They carry too many parameters.** LLMs have roughly 10,000 times more parameters than the best TFMs, and they are still worse on tables. Many parameters are needed to encode world knowledge. They are not needed to encode statistical learning algorithms that learn from tabular data. Most of an LLM's parameters are wasted on tables.
+
+**They are non-deterministic.** The same input can give different outputs.
+
+**They hallucinate.** An LLM can state something false with full confidence. One well-known example is a claim that the James Webb Space Telescope took the first pictures of exoplanets.
+
+Neither non-determinism nor hallucination can be tolerated in data science. The verdict: LLMs are far too slow, expensive and inaccurate for tabular predictions. They remain the right tool for unstructured data.
+
+## What goes wrong when you ask for a prediction?
+
+Let's walk through a small scenario. You have a customer table with these columns: customer, tenure, plan, monthly price, tickets and churned.
+
+**Step one: a question the table already answers.** You ask, "Did customer C-1042 churn?" The LLM replies that C-1042 churned after 3 months on the monthly plan, with 4 support tickets. This works. The answer was in the data. Reasoning, parsing, lookup and extraction are what LLMs do well.
+
+**Step two: a row the model has not seen.** A new customer, C-1046, has tenure 5, a monthly plan, $94 per month and 3 tickets. Whether they churn is unknown. The LLM replies, "Similar to other short-tenure monthly customers — I'd say about 70% likely."
+
+The answer sounds reasonable. But nothing was statistically learned from your rows. The "70%" is a phrase, not a probability. You cannot tell where it came from.
+
+So LLMs are good at reasoning, not necessarily at prediction.
+
+## What is the model actually computing?
+
+The gap comes from what each model is trained to output.
+
+An LLM learns a distribution over next words. Given "This customer will ___", it weighs candidates. In an illustration: "likely" 0.31, "churn" 0.24, "probably" 0.18, "stay" 0.09. It is trained to generate the next best token. That distribution over words is great for reasoning and planning.
+
+A prediction task asks something else. Given tenure = 5, monthly plan, $94 and 3 tickets, you want P(churn | features). The answer is a distribution over outcomes. In an illustration: churn 0.83, stay 0.17. This distribution has to be calibrated on your rows. Only then can you predict and decide based on your data.
+
+Think of it this way. An LLM tells you what people usually say about customers like this. A TFM tells you what your own data says about customers like this. An LLM only looks at text. A TFM draws on what it has learned from your data, not on what an LLM knows about the world.
+
+## Can the two work together?
+
+Yes. The split of work is simple. LLMs handle unstructured data and reasoning. TFMs handle structured tables and predictions. Agents can combine them.
+
+One setup uses TabPFN, a tabular foundation model, behind an MCP server, with custom skills and tools. An agent (Claude Code in this case) reasons about the task. When it needs a specialised tabular prediction, it calls TabPFN. The LLM plans and talks. The TFM computes the prediction.
+
+## Limits and takeaway
+
+The catch is that the split is about fit, not quality. LLMs are not weak models. They are the wrong tool for statistical prediction on tables.
+
+When your question is already answered in the data, or involves language, use an LLM. When you need a probability, a forecast or a score for rows the model has not seen, hand the job to a tabular foundation model, and let an agent connect the two.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)

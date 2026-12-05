@@ -7,3 +7,8 @@ __pycache__/
 
 **/*.quarto_ipynb
 /_carnet/
+
+# pipeline: course material and runs stay local
+pipeline/output/
+pipeline/.venv/
+pipeline/.env

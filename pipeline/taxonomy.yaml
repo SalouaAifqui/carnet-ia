@@ -1,0 +1,90 @@
+# Site structure (Saloua, 2026-11-29). The planner may only use these sections.
+# A notion that fits none of them is not forced in: the plan asks Saloua to either assign it to an
+# existing section or extend this taxonomy.
+# `scope` describes what a section covers (used to classify); it is never page content.
+tracks:
+  - id: inside-models
+    title: Inside Models
+    sections:
+      - {id: "1.1", folder: inside-models/how-llms-work, title: How LLMs work,
+         scope: "how transformer LLMs work: tokens, attention, decoding"}
+      - {id: "1.2", folder: inside-models/training-adaptation, title: Training & adaptation,
+         scope: "pretraining, fine-tuning, LoRA, RLHF, distillation (general methods, any model family)"}
+      - id: "1.3"
+        folder: inside-models/foundation-model-map
+        title: Foundation model map
+        scope: "the families of foundation models and how each one works"
+        subsections:
+          - {id: "1.3.1", folder: inside-models/foundation-model-map/unstructured, title: Unstructured data,
+             scope: "text (LLMs), image, video, audio, multimodal"}
+          - {id: "1.3.2", folder: inside-models/foundation-model-map/tabular, title: "Structured data: tabular",
+             scope: "tabular rows (i.i.d.): e.g. TabPFN, TabICL, Mitra"}
+          - {id: "1.3.3", folder: inside-models/foundation-model-map/time-series, title: "Structured data: time series",
+             scope: "time series: e.g. Chronos, TimesFM, Moirai"}
+          - {id: "1.3.4", folder: inside-models/foundation-model-map/event-sequences, title: "Structured data: event sequences",
+             scope: "event sequences, transaction models: e.g. nuFormer, Stripe"}
+          - {id: "1.3.5", folder: inside-models/foundation-model-map/relational, title: "Structured data: relational / graph",
+             scope: "relational and graph data: e.g. KumoRFM, relational deep learning"}
+      - {id: "1.4", folder: inside-models/choosing-a-model, title: Choosing a model,
+         scope: "open vs proprietary, cost, latency, comparisons"}
+  - id: ground-with-data
+    title: Ground with Data
+    sections:
+      - {id: "2.1", folder: ground-with-data/prompt-context, title: Prompt & context engineering,
+         scope: "prompting, context engineering, structured outputs"}
+      - {id: "2.2", folder: ground-with-data/rag-foundations, title: RAG foundations,
+         scope: "embeddings, chunking, vector stores, retrieval"}
+      - {id: "2.3", folder: ground-with-data/advanced-rag, title: Advanced RAG,
+         scope: "reranking, hybrid search, GraphRAG, agentic RAG"}
+  - id: build-agents
+    title: Build Agents
+    sections:
+      - {id: "3.1", folder: build-agents/foundations, title: Foundations,
+         scope: "what an agent is, tools and agentic search"}
+      - {id: "3.2", folder: build-agents/tools-protocols, title: Tools & protocols,
+         scope: "function calling, MCP clients, servers and resources, tools vs MCP vs skills"}
+      - {id: "3.3", folder: build-agents/skills, title: Skills, scope: "what skills are, designing custom skills"}
+      - {id: "3.4", folder: build-agents/memory, title: Memory, scope: "short-term and long-term agent memory"}
+      - {id: "3.5", folder: build-agents/orchestration-control, title: Orchestration & control,
+         scope: "graph-based orchestration, controlling a running agent, human-in-the-loop, multi-agent patterns"}
+      # Added from Saloua's remark (2026-11-29): agents that use a family of models are split the same
+      # way as the foundation model map (structured / unstructured data).
+      - id: "3.6"
+        folder: build-agents/agents-and-data
+        title: Agents and data
+        scope: "agents built around a family of foundation models"
+        subsections:
+          - {id: "3.6.1", folder: build-agents/agents-and-data/structured, title: Agents on structured data,
+             scope: "agents that use tabular, time-series, event or relational models as tools"}
+          - {id: "3.6.2", folder: build-agents/agents-and-data/unstructured, title: Agents on unstructured data,
+             scope: "agents that work on text, images, audio or multimodal data"}
+  - id: measure
+    title: Measure What Matters
+    sections:
+      - {id: "4.1", folder: measure/evaluating-llms, title: Evaluating LLMs,
+         scope: "test cases and benchmarks, LLM judges, validating evaluators"}
+      - {id: "4.2", folder: measure/evaluating-rag, title: Evaluating RAG,
+         scope: "retrieval metrics, faithfulness, context relevance"}
+      - {id: "4.3", folder: measure/evaluating-agents, title: Evaluating agents,
+         scope: "agent evaluation workflow, action and tool-use evaluation, improvement experiments"}
+      - {id: "4.4", folder: measure/observability, title: Observability,
+         scope: "traces and run inspection, production monitoring"}
+  - id: ship
+    title: Ship with Guardrails
+    sections:
+      - {id: "5.1", folder: ship/guardrails, title: Guardrails, scope: "runtime validators on inputs and outputs"}
+      - {id: "5.2", folder: ship/security, title: Security, scope: "red teaming, prompt injection, tool permissions"}
+      - {id: "5.3", folder: ship/llmops, title: LLMOps, scope: "deployment, cost, caching, prompt versioning"}
+      - {id: "5.4", folder: ship/governance, title: Governance & compliance,
+         scope: "EU AI Act, model risk, auditability"}
+  - id: toolbox
+    title: Toolbox
+    note: "cross-cutting, outside the learning path: one page per tool, framework or library"
+    sections:
+      - {id: "T.1", folder: toolbox/frameworks, title: Frameworks, scope: "LangChain, LangGraph, LlamaIndex"}
+      - {id: "T.2", folder: toolbox/observability, title: Observability, scope: "LangSmith, Langfuse"}
+      - {id: "T.3", folder: toolbox/protocols-sdk, title: Protocols & SDK,
+         scope: "MCP SDK and useful servers, Claude Agent SDK, OpenAI Agents SDK"}
+      - {id: "T.4", folder: toolbox/ecosystems, title: Ecosystems, scope: "skills ecosystems, vendor platforms and blueprints"}
+      - {id: "T.5", folder: toolbox/eval-guardrails-libs, title: Eval & guardrails libraries,
+         scope: "Ragas, DeepEval, Guardrails AI, NeMo Guardrails"}

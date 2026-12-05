@@ -1,0 +1,238 @@
+---
+title: Tokenising event sequences and time
+subtitle: How payment fields and time become integer tokens a transformer can embed
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-5
+  title: Tokenisation of payment fields
+  source: YouTube
+  segments:
+  - S6
+  - S7
+  - S25
+  - S26
+- id: articles-arxiv-org-html-2604-08649v1-10
+  title: Key-value-time tokenisation
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S7
+- id: articles-arxiv-org-html-2604-08649v1-11
+  title: Value tokenisation by type (numerical, categorical, textual)
+  source: Revolut PRAGMA
+  segments:
+  - S7
+- id: articles-arxiv-org-html-2604-08649v1-12
+  title: Soft log transform for elapsed-time encoding
+  source: Revolut PRAGMA
+  segments:
+  - S7
+- id: articles-arxiv-org-html-2604-08649v1-13
+  title: Cyclical calendar features with fixed periods
+  source: Revolut PRAGMA
+  segments:
+  - S7
+  - S11
+- id: articles-arxiv-org-html-2604-08649v1-14
+  title: Token embedding with key and value sums and positional encoding
+  source: Revolut PRAGMA
+  segments:
+  - S9
+- id: articles-arxiv-org-html-2604-08649v1-45
+  title: Worked tokenisation example of one record
+  source: Revolut PRAGMA
+  segments:
+  - S7
+- id: articles-arxiv-org-html-2604-08649v1-46
+  title: Rotary position embedding (RoPE)
+  source: Revolut PRAGMA
+  segments:
+  - S10
+  - S12
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-2
+  title: Transformer embeddings for tabular transaction data
+  source: NVIDIA blueprint
+  segments:
+  - S1
+  - S2
+  - S3
+sources:
+- label: YouTube
+  platform: YouTube · AI in 60 Seconds
+  title: 'TFM #1: What is a transaction foundation model? Payments read like words'
+  course: null
+  lesson: null
+  url: https://www.youtube.com/watch?v=tpDaJpYkxjg
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+- label: NVIDIA blueprint
+  platform: build.nvidia.com
+  title: Build Your Own Transaction Foundation Model Blueprint by NVIDIA | NVIDIA NIM
+  course: null
+  lesson: null
+  url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
+order: 4
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Payment → integers&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 40, &quot;y&quot;: 150, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 4, &quot;cols&quot;: 2}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 125, &quot;text&quot;: &quot;Raw payment&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 320, &quot;text&quot;: &quot;$5.00, 08:00&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [220, 215], &quot;to&quot;: [300, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 310, &quot;y&quot;: 110, &quot;w&quot;: 200, &quot;h&quot;: 60, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 410, &quot;y&quot;: 150, &quot;text&quot;: &quot;Key&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 310, &quot;y&quot;: 190, &quot;w&quot;: 200, &quot;h&quot;: 60, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 410, &quot;y&quot;: 230, &quot;text&quot;: &quot;Value&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 310, &quot;y&quot;: 270, &quot;w&quot;: 200, &quot;h&quot;: 60, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 410, &quot;y&quot;: 310, &quot;text&quot;: &quot;Time&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 410, &quot;y&quot;: 85, &quot;text&quot;: &quot;3 parts per field&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [520, 140], &quot;to&quot;: [600, 200], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [520, 220], &quot;to&quot;: [600, 225], &quot;bend&quot;: 0, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [520, 300], &quot;to&quot;: [600, 250], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 680, &quot;y&quot;: 150, &quot;text&quot;: &quot;6148  27021  7688&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 680, &quot;y&quot;: 185, &quot;text&quot;: &quot;whole-number tokens&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 600, &quot;y&quot;: 205, &quot;w&quot;: 160, &quot;h&quot;: 60, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 680, &quot;y&quot;: 245, &quot;text&quot;: &quot;Tokens&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [770, 235], &quot;to&quot;: [830, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 835, &quot;y&quot;: 180, &quot;w&quot;: 120, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 895, &quot;y&quot;: 320, &quot;text&quot;: &quot;Transformer&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[300, 370], [520, 370]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 410, &quot;y&quot;: 405, &quot;text&quot;: &quot;Time encoded twice&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 120, &quot;y&quot;: 440, &quot;w&quot;: 300, &quot;h&quot;: 70, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 270, &quot;y&quot;: 485, &quot;text&quot;: &quot;Soft log: elapsed&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 500, &quot;y&quot;: 440, &quot;w&quot;: 300, &quot;h&quot;: 70, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 650, &quot;y&quot;: 485, &quot;text&quot;: &quot;Sin/cos: calendar&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 880, &quot;y&quot;: 485, &quot;text&quot;: &quot;Bins lose detail&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -5, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Each payment field is split into key, value and time, turned into whole-number tokens (with time encoded as elapsed log and calendar cycles), then fed to a transformer, at the cost of some lost resolution.&quot;}"></div><figcaption>Each payment field is split into key, value and time, turned into whole-number tokens (with time encoded as elapsed log and calendar cycles), then fed to a transformer, at the cost of some lost resolution.</figcaption></figure>
+```
+
+::: {.in30}
+- Every field of a payment, including **amount**, merchant and time, must become a whole-number token before a transformer can learn from it.
+- PRAGMA splits each data point into a **key** (its meaning), a **value** and a **temporal coordinate**, so meaning and content stay separate.
+- Time is encoded twice: elapsed time through a soft log transform, and calendar rhythms through fixed periodic functions.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Tokenisation`
+
+Turning each field of a payment record into a whole-number token a model can embed.
+:::
+::: {.concept}
+`Log-spaced buckets`
+
+Amount bins on a fixed log scale, fine for small amounts and coarse for large ones.
+:::
+::: {.concept}
+`Key-value-time split`
+
+PRAGMA's split of each data point into semantic type, value and temporal coordinate.
+:::
+::: {.concept}
+`Percentile buckets`
+
+Numerical bins whose boundaries are learned from training data so each holds a similar share.
+:::
+::: {.concept}
+`Soft log transform`
+
+Compresses elapsed seconds as 8·ln(1+t/8), keeping recent gaps resolved while taming long ones.
+:::
+::: {.concept}
+`Rotary position embedding (RoPE)`
+
+A rotary positional encoding, used by PRAGMA at profile and history levels to encode temporal position.
+:::
+:::
+
+A transformer reads whole numbers, not dollars, merchant names or timestamps. So before a model can learn from a customer's payments, every field must become a token, and time must be encoded too. Think of a $5.00 coffee at 08:00, a 14.99 GBP subscription, or an email sent at 19:20. Each one has to become integers the model can embed. The choices you make here decide what the model can and cannot see.
+
+## Why can't a model just read the raw table?
+
+Standard language models treat everything as text. A financial model cannot afford that. Payment data has structure: fields with different meanings, different types and a clear chronology.
+
+So tokenisation has one job. Keep the structure and the heterogeneity of the table, and turn every field into a whole number. NVIDIA's transaction blueprint starts from the same idea: it gives developers a ready-to-use recipe for building transformer embeddings on tabular transactions, including hands-on tokenisation of those transactions. Tokenisation runs on GPU with RAPIDS, and the embeddings are pretrained with NeMo.
+
+## The simplest scheme: one token per field
+
+Take a payment of $5.00 at a restaurant (merchant category 5812), at 08:00, by chip, at merchant MERCH-01842. Each field gets its own mapping:
+
+| Field | Mapping | Vocabulary |
+|---|---|---|
+| Amount | log-spaced price bucket | 200 bins |
+| Merchant category | category to an ID | 300 |
+| Hour of day | 0–23 to an ID | 24 |
+| Entry mode (channel) | 4 values to an ID | 4 |
+| Merchant ID | hashed into buckets | 4,096 |
+
+The exact amount bucket cut points are deferred to the next film, so they are not given here. How a small coffee purchase becomes a token is likewise left for that next lesson.
+
+The $5.00 payment becomes amount:34, merchant category:57, hour:8, entry:0, merchant ID:98. Now change the amount to $4.50. The amount token becomes 32, and every other token stays the same.
+
+Notice what did not change. Only the field that differs moved. That is the point of one token per field.
+
+Two choices deserve a name. Log-spaced buckets give fine resolution on small amounts and coarse resolution on large ones. Hashing merchant IDs into 4,096 buckets keeps the vocabulary fixed, however many merchants exist. The cost is that different merchants can share a bucket.
+
+Each event is then a row of tokens, and a customer's history is a sequence of rows. Field attention reads across a row. Sequence attention reads down the history. The vocabulary sizes and bucket cuts above are illustrative, in the spirit of public synthetic datasets such as IBM TabFormer and Sparkov.
+
+## How do you separate a field's meaning from its value?
+
+Revolut's PRAGMA splits each data point into three parts: a semantic type (the key), a value and a temporal coordinate. This follows a standard for tabular event data (Braithwaite et al., 2025). "Channel: email at 24-04-07 19:20:18" becomes a key (Channel), a value (email) and a time.
+
+This separates what a field means from what it contains. It also encodes chronology explicitly. The resulting input space is disentangled.
+
+Every key is one token, and event keys and profile keys are encoded the same way. The key vocabulary is about 60 tokens. The value vocabulary is about 28 k tokens.
+
+## How are values tokenised by type?
+
+Values come in three types, each with its own treatment.
+
+- **Numerical.** Values go into percentile buckets. The bin boundaries are learned from training data. An extra bucket holds zero. Each bucket is one token.
+- **Categorical.** Low-cardinality strings, such as merchant category codes (MCC), are one token per value. You do not want these split into pieces.
+- **Textual.** High-cardinality strings use BPE-style subword tokenisation (Sennrich et al., 2016). A reserved [UNK] token covers rare unseen fragments.
+
+How do you decide between categorical and textual? By cardinality thresholding: string fields with fewer unique values than a predefined threshold are categorical, and the rest are textual. Revolut also selected categorical fields manually from all text fields, so that common values such as MCC are never split.
+
+Percentile buckets differ from log-spaced ones. Percentile bins follow the data, so each bucket holds a similar share of observations. Log-spaced bins follow a fixed scale.
+
+## Walk through one record
+
+Here is a raw card payment: Created 20-11-02 12:19:54, Type card_payment, Direction out, Amount 14.99, Currency gbp, Fee 0.00, Description "metal plan", MCC 6012.
+
+**Step one: keys.** Each key maps to a single token. Type, Direction, Amount, Currency, Fee, Description and MCC become 6148, 5729, 9153, 11847, 9740, 8964 and 739.
+
+**Step two: values.**
+
+- card_payment (category) becomes 27021.
+- out (category) becomes 2892.
+- 14.99 (number) becomes the percentile token perc_24, id 7688.
+- gbp (category) becomes 2259.
+- 0.00 (number) becomes perc_0, id 7645. This is the zero bucket.
+- "metal plan" (text) becomes three subwords: met 736, al 2687, plan 1146.
+- 6012 (category) becomes 26965.
+
+**Step three: time.** The timestamp yields two temporal features. One is log-seconds to the last event, 18.95. The other is calendar data: hour 12, weekday 1, day of month 2.
+
+## How is time encoded?
+
+Time gets two encodings, because it plays two roles: how long ago, and where in the daily and weekly cycle.
+
+### Elapsed time
+
+Elapsed seconds t since the most recent event pass through a soft log transform: 8·ln(1+t/8). As a worked example, a time of 22:19:54 gives log-seconds 18.95. Why not use raw seconds? Gaps range from seconds to years. Extreme gaps would cause positional-embedding aliasing. The soft log compresses long gaps for life-long events. It keeps linear resolution for recent events, so local ordering survives.
+
+### Calendar rhythms
+
+Hour of day, day of week and day of month are embedded with periodic functions, similar to Gorishniy et al. (2022). Their periods are fixed to calendar cycles, not learned. That captures daily and weekly rhythms. In the Event Encoder, the calendar features (shape n_e x 3) become sine and cosine values. Two MLP layers then embed them.
+
+Calendar features apply only to event-history entries. Life-long events rely on the log-seconds encoding alone.
+
+## How do tokens become one embedding?
+
+Profile and event tokens are embedded the same way. A multi-valued field such as Description repeats its key token for each value, giving n key-value pairs.
+
+A single shared embedding table E maps keys and values to d-dimensional vectors. Key and value embeddings are summed. Static sine/cosine positional encodings are then added:
+
+x = PosEmb(E(k) + E(v)), with x in R^(n x d).
+
+Here is a subtle point. Positions index values within a field, not across fields. The value eur of Currency takes position 0. The three tokens of Description (met, al, plan) take positions 0, 1, 2. A learnable [USR] token (or [EVT] for events) is prepended to each sequence.
+
+## Where does rotary position embedding fit?
+
+PRAGMA also uses RoPE (Su et al., 2024), a rotary positional encoding, at two levels.
+
+- In the Profile State Encoder, each profile coordinate is encoded with RoPE. The coordinate is log-seconds since the matching life-long event, and 0 for pairs that are not life-long.
+- In the History Encoder, RoPE encodes position over the concatenated profile and event embeddings. It uses the temporal coordinates t_e, which are log-seconds to the most recent event, and 0 for the profile position.
+
+Profile positional embedding is kept separate from the value-level one. This avoids a mismatch in meaning and scale.
+
+## What is the catch?
+
+Every choice discards something. Bucketing turns $5.00 and $5.20 into the same token if they share a bin. Hashing lets distinct merchants collide. Percentile bins depend on the training data. [UNK] hides rare text fragments. The vocabulary sizes and cut points above are illustrative, not universal. Soft-log time also blurs exact long gaps by design.
+
+Practical takeaway: decide per field what the model must tell apart. Choose the bucketing, the key-value split and the time encoding to match, then check that the resolution is fine where your decisions need it.
+
+## Sources {.sources}
+
+- [TFM #1: What is a transaction foundation model? Payments read like words](https://www.youtube.com/watch?v=tpDaJpYkxjg), YouTube · AI in 60 Seconds
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
+- [Build Your Own Transaction Foundation Model Blueprint by NVIDIA](https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model), build.nvidia.com

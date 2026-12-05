@@ -1,0 +1,38 @@
+---
+title: Ground with Data
+body-classes: topic t-tools tracks
+path: tracks
+toc: false
+sidebar: false
+page-layout: full
+---
+
+::: {.topic-hero}
+# Ground with Data {.topic-h1}
+
+
+
+[]{.topic-stats data-stat="topic" data-topic="ground-with-data"}
+:::
+
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="ground-with-data" data-root="../"></div></section>
+```
+
+## 2.1 Prompt & context engineering {#track-prompt-context .group-title .planned data-folder="prompt-context"}
+
+::: {.group-meta}
+prompting, context engineering, structured outputs · No page yet.
+:::
+
+## 2.2 RAG foundations {#track-rag-foundations .group-title .planned data-folder="rag-foundations"}
+
+::: {.group-meta}
+embeddings, chunking, vector stores, retrieval · No page yet.
+:::
+
+## 2.3 Advanced RAG {#track-advanced-rag .group-title .planned data-folder="advanced-rag"}
+
+::: {.group-meta}
+reranking, hybrid search, GraphRAG, agentic RAG · No page yet.
+:::

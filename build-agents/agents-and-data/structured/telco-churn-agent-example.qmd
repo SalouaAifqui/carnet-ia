@@ -1,0 +1,190 @@
+---
+title: 'Example: telco churn scoring with the agent'
+subtitle: Scoring telco customers for churn with TabPFN, from one case to a ranked campaign.
+date: '2026-12-05'
+site-section: Build Agents › Agents and data › Agents on structured data
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-20
+  title: Telco churn dataset and the fetch script's dataset catalog
+  source: L06
+  segments:
+  - S22
+  - S25
+  - S39
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-21
+  title: TotalCharges blank-string pitfall in the telco data
+  source: L06
+  segments:
+  - S26
+  - S31
+  - S35
+  - S37
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-22
+  title: 'Demo: scoring one customer''s churn risk'
+  source: L06
+  segments:
+  - S29
+  - S30
+  - S31
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-23
+  title: 'Demo: ranking the top 10 at-risk customers'
+  source: L06
+  segments:
+  - S32
+  - S33
+  - S35
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-24
+  title: 'Reading risk scores: calibration check and campaign planning'
+  source: L06
+  segments:
+  - S35
+  - S40
+sources:
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 5
+sidebar: build-agents
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Telco churn scoring&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 120, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 282, &quot;text&quot;: &quot;History + labels&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 314, &quot;text&quot;: &quot;5,634 rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 60, &quot;y&quot;: 350, &quot;w&quot;: 150, &quot;h&quot;: 50, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 385, &quot;text&quot;: &quot;TotalCharges → 0&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [230, 185], &quot;to&quot;: [355, 185], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 365, &quot;y&quot;: 120, &quot;w&quot;: 150, &quot;h&quot;: 130, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 282, &quot;text&quot;: &quot;Fit once&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 365, &quot;y&quot;: 340, &quot;w&quot;: 150, &quot;h&quot;: 90, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 465, &quot;text&quot;: &quot;Current: 1,409&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [440, 335], &quot;to&quot;: [440, 300], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 490, &quot;y&quot;: 322, &quot;text&quot;: &quot;no refit&quot;, &quot;size&quot;: 20, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [535, 185], &quot;to&quot;: [650, 185], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 140, &quot;text&quot;: &quot;Churn risk&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 200, &quot;text&quot;: &quot;1.3%&quot;, &quot;size&quot;: 44, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 240, &quot;text&quot;: &quot;vs base 26.5%&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [760, 265], &quot;to&quot;: [760, 330], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 365, &quot;text&quot;: &quot;105 at ≥70%&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 405, &quot;text&quot;: &quot;start campaign here&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 620, &quot;y&quot;: 445, &quot;w&quot;: 330, &quot;h&quot;: 60, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 785, &quot;y&quot;: 485, &quot;text&quot;: &quot;Check held-out labels&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Fit on the labeled history only, clean TotalCharges everywhere, score current customers against the 26.5% base rate, then confirm on held-out labels before spending budget.&quot;}"></div><figcaption>Fit on the labeled history only, clean TotalCharges everywhere, score current customers against the 26.5% base rate, then confirm on held-out labels before spending budget.</figcaption></figure>
+```
+
+::: {.in30}
+- Fit only on the **history** file, which has labels, then score the current customers without refitting.
+- The text column **TotalCharges** breaks fitting; convert it to a number and set zero-tenure values to 0 in every file.
+- Read each probability against the 26.5% base rate, and confirm on held-out labels before spending retention budget.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Churn`
+
+The label marking whether a customer left; the target the model learns to predict.
+:::
+::: {.concept}
+`History, test and current files`
+
+Labelled data for fitting, held-out labelled data for checking, and unlabelled customers to score.
+:::
+::: {.concept}
+`Base rate`
+
+The overall churn rate of 26.5%, used as the benchmark that individual probabilities are judged against.
+:::
+::: {.concept}
+`Calibration`
+
+Whether average predicted risk matches the historical churn rate; here 26.1% against 26.5%.
+:::
+::: {.concept}
+`TabPFN fit cache`
+
+A saved fitted model that lets later scoring requests skip re-fitting.
+:::
+:::
+
+Imagine a phone company that wants to know which customers are about to leave. It has a table of past customers, each marked as churned or not. It also has a list of current customers whose future is unknown. An agent can fit a model on the first table and score the second. This page walks through that workflow on the telco churn dataset: one customer scored on their own, then the whole customer base ranked, then the scores turned into a campaign plan.
+
+Why bother with a worked case? Because the interesting parts are small. One text column can break a fit. One probability of 1.3% only means something next to a base rate of 26.5%. The details below show where those moments are.
+
+## What data does the agent work with?
+
+The dataset is the IBM Telco customer churn data (OpenML 42178). It holds 7,043 customers and 19 features. The target is the Churn column.
+
+A fetch script pulls the data from OpenML or UCI. It relies on a catalog of named datasets. Each entry gives five things: the source, the source id, the filename stem, the target column and a temporal sort column.
+
+| Name | Source | Id | Filename stem | Target |
+|---|---|---|---|---|
+| telco | OpenML | 42178 | telco_churn | Churn |
+| german_credit | OpenML | 31 | german_credit | class |
+| ames_housing | OpenML | 42165 | ames_housing | SalePrice |
+| wine_quality | UCI | 186 | wine_quality | quality |
+| heart_disease | UCI | 45 | heart_disease | num |
+
+The demo uses telco. The other entries are available as alternatives.
+
+When the fetch runs, it splits the data into three files: history, test and current.
+
+- **History** has labels: each customer churned or did not. The model learns from it. It holds 5,634 rows.
+- **Current** is treated as today's customers, with churn unknown. It holds 1,409 rows.
+- **Test** keeps held-out labels, so predictions can be checked later.
+
+## What breaks before the model can fit?
+
+Here is the problem. TotalCharges is stored as text, not as a number. Eleven customers have a tenure of zero: 9 in history and 2 in test. They have no numeric value. Their cell holds a literal string of one space, quote marks included. A plain check for blank or NaN values misses it.
+
+The fix happens before fitting:
+
+1. Convert TotalCharges to a number, coercing anything unparseable.
+2. Set the value to 0 on the zero-tenure customers in the history file (the 9 customers with tenure 0). This is an imputation, not a recorded amount.
+3. Leave everything else unchanged.
+
+The same TotalCharges fix is applied to the current customers before scoring.
+
+## How does the agent score one customer?
+
+Take a single case. The user pastes row two of the current set: a woman, not a senior, no partner or dependents. She has been a customer for 31 months, has phone service, no internet, a two-year contract, no paperless billing and pays by automatic credit card. Her monthly charge is $20.90 and her total is $689.35. The question is: "Given our historical data, what's the likelihood of this customer to churn?"
+
+Step by step:
+
+1. The agent loads its skill and recognises a prediction task. It hands the task to TabPFN.
+2. No fit is cached yet. So it uploads the history file and fits TabPFN on the 5,634 history rows. The TotalCharges cleanup comes first.
+3. It scores the pasted row.
+
+The fit took about 3 seconds. Scoring the one row took about 1.5 seconds. The fit is cached, so later requests skip re-fitting.
+
+The agent reports about a 1.3% chance of churning. Set that against the overall churn rate of 26.5% and it is very low. The agent adds a reason: her profile matches the customers who churn least. She has a long contract, no internet service, automatic payment and a low monthly bill. The held-out label for this row is Churn = No. The prediction is correct.
+
+## How does it rank every current customer?
+
+Next the user wants the riskiest customers. The agent again sees a TabPFN task. It scores all 1,409 rows of the current file with the saved fit, with no refit, in about 1.7 seconds. It ranks the rows by churn risk and downloads the results as predictions.json. The server runs predict_proba by default, so every row comes back with all class probabilities.
+
+The dataset has no customer IDs. So "Row" is simply the line number in the current file.
+
+| # | Row | Churn probability | Senior | Monthly charges |
+|---|---|---|---|---|
+| 1 | 309 | 94.2% | Yes | $94.00 |
+| 2 | 251 | 91.2% | No | $93.30 |
+| 3 | 98 | 91.0% | Yes | $89.30 |
+| 4 | 4 | 90.9% | Yes | $74.45 |
+| 5 | 916 | 90.5% | Yes | $72.10 |
+| 6 | 1247 | 90.2% | Yes | $69.55 |
+| 7 | 213 | 89.2% | Yes | $69.85 |
+| 8 | 1088 | 89.1% | No | $90.55 |
+| 9 | 574 | 88.6% | No | $78.95 |
+| 10 | 954 | 88.6% | Yes | $69.25 |
+
+The full ranked list, with each customer's details and probability, goes to scores.csv.
+
+## Can you trust these scores?
+
+Ask two questions of the output: are the probabilities sensible, and what do the risky customers have in common?
+
+**Calibration check.** Average the predicted risk over all 1,409 current customers. The result is 26.1%. The historical churn rate is 26.5%. The two are close, which suggests the probabilities are well calibrated.
+
+**Who is at risk.** The top 10 share one profile:
+
+- one month as a customer
+- a month-to-month contract
+- fiber internet with no online security or tech support
+- electronic check payment with paperless billing
+
+Seven of the ten are senior citizens. This is the group where retention budget is best spent: new fiber customers with no commitment and no support add-ons. Two obvious things to try are a contract upgrade, or bundling security and tech support in the first month.
+
+**How many to target.** Beyond the top 10, thresholds size the campaign. 281 customers sit at 50% risk or higher. 105 sit at 70% or higher. Start with those 105.
+
+## What is the catch?
+
+Two limits matter. First, the agent has not checked these predictions against the held-out labels. The one-customer case matched its label, but that is a single row. The agent can compare the whole test set and report ROC AUC when asked. Second, a calibration match on the average does not prove each probability is right. It only shows the overall level is plausible.
+
+The takeaway: fit on history only, clean the same columns in every file, and read scores against the base rate. Then confirm them on held-out labels before you spend a retention budget.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)

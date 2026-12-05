@@ -1,12 +1,12 @@
 /*-- scss:defaults --*/
-$bg: #0e1220;
-$paper: #151b2d;
-$ink: #e4e9f5;
-$muted: #a3adc6;
-$line: #27304a;
-$line-strong: #3a4566;
-$accent: #8aa4ff;
-$accent-soft: #1e2a52;
+$bg: #17163a;
+$paper: #201f48;
+$ink: #f3ecdf;
+$muted: #b9b3cf;
+$line: #34326a;
+$line-strong: #4a4788;
+$accent: #aea5ff;
+$accent-soft: #2c2964;
 $warn: #f5b25c;
 $warn-soft: #3a2a12;
 $ok: #5ad1a0;
@@ -23,21 +23,26 @@ $in30-border: #2c3963;
 $figure-bg: #ffffff;
 $figure-fg: #586174;
 $figure-line: #3a4566;
-$t-llms: #b197fc;
-$t-llms-soft: #2a2150;
-$t-agents: #8aa4ff;
-$t-agents-soft: #1e2a52;
-$t-guardrails: #5ad1a0;
-$t-guardrails-soft: #12352a;
-$t-daily: #ff9a5c;
-$t-daily-soft: #3d2212;
-$t-eval: #f783ac;
-$t-eval-soft: #3d1426;
-$t-tools: #66d9e8;
-$t-tools-soft: #0b3a42;
+$t-llms: #f4c470;
+$t-llms-soft: #3a3030;
+$t-agents: #aea5ff;
+$t-agents-soft: #2c2964;
+$t-guardrails: #7fe0c9;
+$t-guardrails-soft: #1d3a4a;
+$t-daily: #cdd88a;
+$t-daily-soft: #2f3436;
+$t-eval: #f5a487;
+$t-eval-soft: #3b2638;
+$t-tools: #f2a7bd;
+$t-tools-soft: #3a2548;
 
 /*-- scss:rules --*/
 /* on dark topic colors, white text is too faint: buttons and filled circles use the page ink */
-nav.page-navigation .nav-page-next a, .path-step.first .path-n, .learning-path .lp-n, .compare > .col.solid { color: #0e1220 !important; }
-.btn-dark { background: #e4e9f5; color: #0e1220 !important; }
+nav.page-navigation .nav-page-next a, .learning-path .lp-n, .compare > .col.solid { color: #17163a !important; }
+.btn-dark { background: #f3ecdf; color: #17163a !important; }
 .note-thumb, .quarto-grid-item .card-img-top { background: #ffffff !important; }
+
+/* the night notebook: washes glow a little on indigo paper instead of darkening it */
+:root { --wash-blend: normal; --wash-k: .8; }
+/* maps lie on the indigo page itself (Saloua's choice, 2026-12-05); the synthesis sketches keep their cream paper */
+.wmap { background: transparent !important; box-shadow: none !important; }

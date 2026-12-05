@@ -1,0 +1,323 @@
+<!-- Carnet IA watercolour maps. Built in the browser from the notes index (#carnet-data, written by
+     _scripts/notes_index.py), so they never go stale and cost no LLM call.
+     - Home:        <div class="wmap" data-site-map data-root=""></div>             every topic, side by side
+     - Topic page:  <div class="wmap" data-site-map="inside-models" data-root="../"></div>   its sections, side by side
+     Every title is a link: topic → its page, section → its track on the topic page, note → the note. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap">
+<style>
+  :root { --carnet-wash: url(#carnet-wash); }   /* used by the theme's watercolour layer (assets/theme.scss) */
+  .wmap-section { margin: 1.5rem 0 1rem; }
+  .wmap-section .wmap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: 1rem; }
+  .wmap-section .wmap-head h2 { margin: 0; font-size: 1.75rem; border: none; }
+  .wmap-section .wmap-head span { font-size: .94rem; opacity: .75; }
+  .wmap {
+    --ink: #2b2540; --ink-dim: #6e6782; --pencil: #8f87a6; --sepia: #a5652f;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    position: relative; padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1rem, 2.5vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 6px; color: var(--ink); font-family: var(--hand); overflow: hidden;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E"),
+      radial-gradient(60% 45% at 0% 0%, rgba(233, 169, 58, .10), transparent 70%),
+      radial-gradient(55% 45% at 100% 100%, rgba(90, 75, 214, .08), transparent 70%),
+      #fbf6ec;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 22px 40px -30px rgba(60, 40, 20, .45);
+  }
+  /* the palette: Majorelle and Marrakech pigments, one per topic (wash colour, ink colour) */
+  .wmap .w-inside-models    { --t: #e39a1f; --tink: #9a5f00; }   /* saffron */
+  .wmap .w-ground-with-data { --t: #d9708f; --tink: #9c3558; }   /* Marrakech rose */
+  .wmap .w-build-agents     { --t: #5a4bd6; --tink: #3a2ea8; }   /* Majorelle blue */
+  .wmap .w-measure          { --t: #d4623f; --tink: #9c3a1d; }   /* terracotta */
+  .wmap .w-ship             { --t: #1f9e8a; --tink: #0f6b5c; }   /* zellige green */
+  .wmap .w-toolbox          { --t: #7d8a2e; --tink: #4f5a14; }   /* argan olive */
+  .wmap .w-other            { --t: #8f87a6; --tink: #4b4466; }
+  .wmap a { color: inherit !important; text-decoration: none !important; }
+  .wmap a:hover { color: var(--tink) !important; text-decoration: underline wavy !important; text-underline-offset: 4px; text-decoration-thickness: 1px !important; }
+  .wmap-defs { position: absolute; width: 0; height: 0; }
+  /* a cloud: the outline is an SVG wash drawn by the script around the element, so it fits any size */
+  .wcloud { position: relative; }
+  .wcloud > .wshape {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+    color: var(--t); filter: url(#wmap-wash); mix-blend-mode: multiply;
+  }
+  .wcloud > .wshape path { fill: currentColor; fill-opacity: .2; stroke: none; }
+  .wcloud.whead > .wshape path { fill-opacity: .34; }
+  .wcloud.soon > .wshape { filter: url(#wmap-pencil); mix-blend-mode: normal; }
+  .wcloud.soon > .wshape path { fill: none; stroke: var(--pencil); stroke-dasharray: 4 6; stroke-width: 1.3; stroke-opacity: .8; }
+  .wcloud > :not(.wshape) { position: relative; }
+  /* indigo paper (the default theme): the map lies on the page itself, light ink, brighter pigments */
+  body.quarto-dark .wmap { background: transparent; box-shadow: none;
+    --ink: #f3ecdf; --ink-dim: #b9b3cf; --pencil: #8f8ac0; --sepia: #f0b36a; }
+  body.quarto-dark .wmap .w-inside-models    { --t: #e8a948; --tink: #f4c470; }
+  body.quarto-dark .wmap .w-ground-with-data { --t: #d98aa3; --tink: #f2a7bf; }
+  body.quarto-dark .wmap .w-build-agents     { --t: #8f84f0; --tink: #b9b1ff; }
+  body.quarto-dark .wmap .w-measure          { --t: #df7d5c; --tink: #f5a585; }
+  body.quarto-dark .wmap .w-ship             { --t: #3fb8a2; --tink: #7fe0c9; }
+  body.quarto-dark .wmap .w-toolbox          { --t: #a3b04a; --tink: #cbd47a; }
+  body.quarto-dark .wcloud > .wshape { mix-blend-mode: normal; }
+  body.quarto-dark .wcloud > .wshape path { fill-opacity: .26; }
+  body.quarto-dark .wcloud.whead > .wshape path { fill-opacity: .4; }
+  /* the pieces */
+  .whead { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 18px 16px 0; padding: .5rem .8rem .6rem; transition: transform .2s; }
+  .whead:hover { transform: translateY(-3px) rotate(-1deg); }
+  .wrole { font: 600 1.05rem/1 var(--hand); color: var(--tink); }
+  .wname { font: 700 1.7rem/1.02 var(--hand); }
+  .wstat { font: 600 1.02rem/1.2 var(--hand); color: var(--tink); }
+  .wlist, .wnotes { list-style: none; margin: 0; padding: 0; }
+  .wsec { margin: 0 0 .35rem; }
+  .wsec-name { display: inline; font: 700 1.2rem/1.1 var(--hand); color: var(--tink); }
+  .wsec-n { font: 600 .95rem var(--hand); color: var(--ink-dim); margin-right: .25rem; }
+  .wsec.soon { opacity: .55; }
+  .wsec.soon .wsec-name { font-weight: 500; font-size: 1.1rem; }
+  .wnotes li { position: relative; padding: .02rem 0 .02rem .95rem; font: 500 1.12rem/1.18 var(--hand); }
+  .wnotes li::before { content: "~"; position: absolute; left: 0; color: var(--tink); font-weight: 700; }
+  .wstring { width: 0; height: 26px; margin: 6px auto; border-left: 1.5px dashed var(--pencil); }
+  /* home: topics side by side, arrows between them, the toolbox underneath */
+  .wflow { display: grid; align-items: start; }
+  .wcol { min-width: 0; display: flex; flex-direction: column; }
+  .wcol > .wbody { margin: 0 10px; padding: 1rem .8rem 1.1rem; }
+  .warrow { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding-top: 2rem; color: var(--ink); }
+  .warrow svg { width: 56px; height: 26px; overflow: visible; filter: url(#wmap-pencil); }
+  .warrow span { font: 600 1.05rem/1 var(--hand); color: var(--sepia); text-align: center; max-width: 76px; transform: rotate(-4deg); }
+  .wloop { position: relative; height: 40px; margin: 1.6rem 18% 2.2rem; }
+  .wloop::before { content: ""; position: absolute; inset: 0; border: 1.8px solid var(--pencil); border-top: none; border-radius: 0 0 40px 30px / 0 0 40px 34px; filter: url(#wmap-pencil); }
+  .wloop::after { content: ""; position: absolute; left: -6px; top: -11px; width: 11px; height: 11px; border-left: 1.8px solid var(--pencil); border-top: 1.8px solid var(--pencil); transform: rotate(45deg); }
+  .wloop span { position: absolute; left: 50%; top: calc(100% + .2rem); transform: translateX(-50%) rotate(-1.5deg); font: 600 1.2rem var(--hand); color: var(--sepia); white-space: nowrap; }
+  .waside { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.6rem; margin: 3.5rem 16px 0; padding: 1rem 1.4rem; }
+  .waside .whead { margin: 0; padding: 0; align-items: flex-start; text-align: left; }
+  .waside .whead:hover { transform: none; }
+  .waside .wlist { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; flex: 1 1 300px; }
+  .waside .wsec { margin: 0; }
+  .waside-note { font: 600 1.1rem var(--hand); color: var(--sepia); transform: rotate(-2deg); }
+  /* topic page: its sections side by side */
+  .wgrid { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 54px 44px; padding: 22px 18px 6px; }
+  .wgrid > .wcloud { padding: 1rem 1.1rem 1.1rem; }
+  .wgrid > .wcloud.soon { opacity: .75; }
+  .wgrid .wsec-name { font-size: 1.35rem; display: block; margin-bottom: .2rem; }
+  .wgrid .wsec-n { display: block; font-size: 1.05rem; }
+  .wgrid .soon .wsec-name { font-size: 1.25rem; }
+  .wgrid .wsoon { font: 600 1.05rem var(--hand); color: var(--sepia); }
+  @media (max-width: 991.98px) {
+    .wflow { grid-template-columns: minmax(0, 1fr) !important; }
+    .warrow { flex-direction: row; justify-content: center; gap: .4rem; padding: 1rem 0 .2rem; }
+    .warrow svg { width: 40px; transform: rotate(90deg); margin: .4rem -.3rem; }
+    .warrow span { max-width: none; }
+    .wloop { display: none; }
+  }
+</style>
+<script>
+(function () {
+  var FLOW = {   /* the story told by the home map: role of each topic, label of the arrow that leaves it */
+    "inside-models": ["The model", "add your own data"],
+    "ground-with-data": ["The knowledge", "give it tools and a loop"],
+    "build-agents": ["The system", "is it any good?"],
+    "measure": ["The proof", "stop bad answers live"],
+    "ship": ["The safety net", null],
+    "toolbox": ["The kit", null]
+  };
+  var ASIDE = ["toolbox"];                        /* topics drawn underneath, used at every step */
+  var NS = "http://www.w3.org/2000/svg";
+  var ARROW = '<svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 16 C 20 4, 40 4, 58 13" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round"/><path d="M50 7 L59 13.5 L49 17" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var DEFS = '<svg class="wmap-defs" aria-hidden="true" focusable="false">' +
+    '<filter id="wmap-pencil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" ' +
+    'baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
+    /* the watercolour wash: ragged edges, uneven pigment, darker rim, paper grain */
+    '<filter id="wmap-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="4" result="n"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+    '<feGaussianBlur in="d" stdDeviation="1.2" result="b"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="21" result="m"/>' +
+    '<feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.25" result="ma"/>' +
+    '<feComposite in="b" in2="ma" operator="in" result="bloom"/>' +
+    '<feMorphology in="b" operator="erode" radius="2" result="er"/>' +
+    '<feComposite in="b" in2="er" operator="out" result="rim"/>' +
+    '<feGaussianBlur in="rim" stdDeviation=".8" result="rimb"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="g"/>' +
+    '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1" result="ga"/>' +
+    '<feComposite in="b" in2="ga" operator="in" result="grain"/>' +
+    '<feMerge><feMergeNode in="bloom"/><feMergeNode in="grain"/><feMergeNode in="rimb"/></feMerge></filter></svg>';
+
+  function fmt(min) {
+    if (min < 60) return min + " min";
+    var h = Math.floor(min / 60), m = min % 60;
+    return h + " h" + (m ? " " + (m < 10 ? "0" : "") + m : "");
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function link(cls, text, href) { var a = el("a", cls, text); a.href = href; return a; }
+  function split(title) {                         /* "1.3.2 Structured data: tabular" → ["1.3.2", "Structured data: tabular"] */
+    var m = /^([0-9A-Z]+(?:\.[0-9]+)*)\s+(.*)$/.exec(title);
+    return m ? [m[1], m[2]] : ["", title];
+  }
+  function anchor(folder) { return "#track-" + folder.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
+  /* A cloud around a w × h box: puffs along the outline, sized to the box, irregular but stable for a given seed */
+  function cloudPath(w, h, seed) {
+    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var pts = [], i;
+    function edge(x0, y0, x1, y1, size) {
+      var n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / size));
+      for (i = 0; i < n; i++) {
+        var t = (i + (i ? (rnd() - .5) * .35 : 0)) / n;
+        pts.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]);
+      }
+    }
+    var big = Math.max(30, Math.min(72, w / 3.6, h * .7)), small = Math.max(28, Math.min(64, h / 2.2));
+    edge(0, 0, w, 0, big); edge(w, 0, w, h, small); edge(w, h, 0, h, big * .8); edge(0, h, 0, 0, small);
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (i = 0; i < pts.length; i++) {
+      var p = pts[(i + 1) % pts.length], q = pts[i];
+      var r = Math.hypot(p[0] - q[0], p[1] - q[1]) * (.52 + rnd() * .12);
+      d += " A" + r.toFixed(1) + " " + r.toFixed(1) + " 0 0 1 " + p[0].toFixed(1) + " " + p[1].toFixed(1);
+    }
+    return d + " Z";
+  }
+
+  function build(map, data) {
+    var topics = data.topics || {}, notes = data.notes || {};
+    var root = map.getAttribute("data-root") || "";
+    var only = map.getAttribute("data-site-map");
+    var clouds = [], seed = 11;
+    function cloud(node) {
+      node.classList.add("wcloud");
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "wshape");
+      svg.setAttribute("aria-hidden", "true");
+      svg.appendChild(document.createElementNS(NS, "path"));
+      node.insertBefore(svg, node.firstChild);
+      clouds.push({ node: node, path: svg.firstChild, seed: seed += 37 });
+      return node;
+    }
+    function draw() {
+      clouds.forEach(function (c) {
+        var w = c.node.offsetWidth, h = c.node.offsetHeight;
+        if (w && h && (w !== c.w || h !== c.h)) { c.w = w; c.h = h; c.path.setAttribute("d", cloudPath(w, h, c.seed)); }
+      });
+    }
+    function noteList(s) {
+      var ul = el("ul", "wnotes");
+      s.notes.forEach(function (k) {
+        if (!notes[k]) return;
+        var li = el("li");
+        var a = link(null, notes[k].title, root + k + ".html");
+        a.title = notes[k].subtitle || notes[k].title;
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    function head(id, t, plain) {
+      var a = link("whead", null, root + id + "/index.html");
+      if (!plain) cloud(a);
+      a.appendChild(el("span", "wrole", (FLOW[id] || ["", ""])[0]));
+      a.appendChild(el("span", "wname", t.title));
+      a.appendChild(el("span", "wstat",
+        t.count ? t.count + (t.count === 1 ? " note" : " notes") + " · " + fmt(t.minutes) : "coming soon"));
+      return a;
+    }
+    function sectionList(id, t) {
+      var ul = el("ul", "wlist");
+      t.sections.forEach(function (s) {
+        var li = el("li", "wsec" + (s.notes.length ? "" : " soon"));
+        var parts = split(s.title);
+        if (parts[0]) li.appendChild(el("span", "wsec-n", parts[0]));
+        li.appendChild(link("wsec-name", parts[1], root + id + "/index.html" + anchor(s.folder)));
+        if (s.notes.length) li.appendChild(noteList(s));
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    var colour = function (id) { return " w-" + (FLOW[id] ? id : "other"); };
+    map.insertAdjacentHTML("beforeend", DEFS);
+
+    if (only) {                                   /* topic page: one cloud per section, side by side */
+      var t = topics[only];
+      if (!t) return;
+      var grid = el("div", "wgrid" + colour(only));
+      t.sections.forEach(function (s) {
+        var c = cloud(el("div", s.notes.length ? "" : "soon"));
+        var parts = split(s.title);
+        if (parts[0]) c.appendChild(el("span", "wsec-n", parts[0]));
+        c.appendChild(link("wsec-name", parts[1], anchor(s.folder)));
+        c.appendChild(s.notes.length ? noteList(s) : el("span", "wsoon", "coming soon"));
+        grid.appendChild(c);
+      });
+      map.appendChild(grid);
+    } else {                                      /* home: every topic, side by side */
+      var ids = Object.keys(topics);
+      var flowIds = ids.filter(function (id) { return ASIDE.indexOf(id) < 0; });
+      var flow = el("div", "wflow");
+      var cols = [];
+      flowIds.forEach(function (id, n) {
+        var col = el("div", "wcol" + colour(id));
+        col.appendChild(head(id, topics[id]));
+        col.appendChild(el("div", "wstring"));
+        var body = cloud(el("div", "wbody"));
+        body.appendChild(sectionList(id, topics[id]));
+        col.appendChild(body);
+        flow.appendChild(col);
+        cols.push("minmax(0, 1fr)");
+        if (n < flowIds.length - 1) {
+          var arrow = el("div", "warrow");
+          arrow.innerHTML = ARROW;
+          var label = (FLOW[id] || [])[1];
+          if (label) arrow.appendChild(el("span", null, label));
+          flow.appendChild(arrow);
+          cols.push("62px");
+        }
+      });
+      flow.style.gridTemplateColumns = cols.join(" ");
+      var b = flowIds.indexOf("build-agents"), m = flowIds.indexOf("measure");
+      if (b > -1 && m > b) {                      /* the feedback loop: from "Measure" back to "Build" */
+        var loop = el("div", "wloop");
+        loop.setAttribute("aria-hidden", "true");
+        loop.style.gridColumn = (2 * b + 1) + " / " + (2 * m + 2);
+        loop.style.gridRow = "2";
+        loop.appendChild(el("span", null, "measure → improve → measure again"));
+        flow.appendChild(loop);
+      }
+      map.appendChild(flow);
+      ids.filter(function (id) { return ASIDE.indexOf(id) > -1; }).forEach(function (id) {
+        var aside = cloud(el("div", "waside" + colour(id)));
+        aside.appendChild(head(id, topics[id], true));
+        aside.appendChild(sectionList(id, topics[id]));
+        aside.appendChild(el("span", "waside-note", "used at every step"));
+        map.appendChild(aside);
+      });
+    }
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(map);
+    else window.addEventListener("resize", draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+
+  /* the page-wide wash filter used by the theme's watercolour layer (#carnet-wash) */
+  function washFilter() {
+    if (document.getElementById("carnet-wash")) return;
+    document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+      '<filter id="carnet-wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="5" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feGaussianBlur in="d" stdDeviation="1" result="b"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="21" result="m"/>' +
+      '<feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.1" result="ma"/>' +
+      '<feComposite in="b" in2="ma" operator="in"/></filter></svg>');
+  }
+
+  function start() {
+    washFilter();
+    var src = document.getElementById("carnet-data"), data;
+    try { data = JSON.parse(src.textContent); } catch (e) { return; }
+    document.querySelectorAll("[data-site-map]").forEach(function (map) {
+      if (!map.querySelector(".wflow, .wgrid")) build(map, data);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
