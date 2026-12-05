@@ -60,6 +60,13 @@ def code_checks(body: str) -> list[dict]:
                        "explanation": "the page refers to the teaching material or cites segments: "
                                       + ", ".join(sorted(set(m.lower() for m in meta)))[:200],
                        "source_quote": None, "output_quote": meta[0]})
+    forward = re.findall(r"\bnext (?:step|lesson|video|film|section|chapter|module|part)\b|\byou will (?:now )?(?:use|learn|see|"
+                         r"build|try|practi[cs]e)\b|\bin the next\b|\bcoming up\b|\blater (?:in this|we will|you will)\b|"
+                         r"\bdeferred to\b", body, re.I)
+    if forward:
+        issues.append({"type": "format", "severity": "critical",
+                       "explanation": "the page announces something outside itself: " + ", ".join(sorted(set(f.lower() for f in forward))),
+                       "source_quote": None, "output_quote": forward[0]})
     if re.search(r"^#\s", body, re.M) or re.search(r"^##\s*Sources\b", body, re.M | re.I):
         issues.append({"type": "format", "severity": "minor", "explanation": "title or Sources section written by the model",
                        "source_quote": None, "output_quote": None})

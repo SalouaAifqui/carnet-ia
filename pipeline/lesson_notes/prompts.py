@@ -182,6 +182,9 @@ Rules:
 - Present the knowledge directly, as established content. Never mention how it was taught: no
   "the instructor", "the lesson", "the course", "the video", "the slide", "the notebook", "the
   speaker", "the authors explain", no segment marks [S3] and no source labels (L01, L02…).
+- No transition to anything outside the page: no "next step", "next lesson", "you will now use…",
+  "in the next part", "later we will…", no exercise or hands-on announcement. The page ends on its
+  own catch and takeaway.
 - Attribute a fact only when it belongs to one actor: a result, a design choice or a claim of a
   named system or organisation ("Revolut reports…", "NVIDIA's blueprint uses…", "TabPFN v2…").
 - STYLE, for a data-science practitioner who is learning (model voice: a clear science explainer):
