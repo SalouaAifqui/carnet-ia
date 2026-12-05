@@ -38,7 +38,7 @@ sources:
   course: tabular-foundation-models-for-data-science-agents
   lesson: 07-how-are-tabular-foundation-models-built
   url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F
-order: 2
+order: 5
 sidebar: inside-models
 ---
 

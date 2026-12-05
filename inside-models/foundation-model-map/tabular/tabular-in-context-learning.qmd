@@ -72,7 +72,7 @@ sources:
   course: tabular-foundation-models-for-data-science-agents
   lesson: 03-classification-regression-forecasting-with-tabpfn
   url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn
-order: 3
+order: 9
 sidebar: inside-models
 ---
 

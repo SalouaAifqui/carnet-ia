@@ -77,7 +77,7 @@ sources:
   course: null
   lesson: null
   url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
-order: 4
+order: 17
 sidebar: inside-models
 ---
 
