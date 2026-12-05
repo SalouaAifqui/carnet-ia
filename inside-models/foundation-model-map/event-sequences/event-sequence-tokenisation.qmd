@@ -144,7 +144,7 @@ Take a payment of $5.00 at a restaurant (merchant category 5812), at 08:00, by c
 | Entry mode (channel) | 4 values to an ID | 4 |
 | Merchant ID | hashed into buckets | 4,096 |
 
-The exact amount bucket cut points are deferred to the next film, so they are not given here. How a small coffee purchase becomes a token is likewise left for that next lesson.
+
 
 The $5.00 payment becomes amount:34, merchant category:57, hour:8, entry:0, merchant ID:98. Now change the amount to $4.50. The amount token becomes 32, and every other token stays the same.
 

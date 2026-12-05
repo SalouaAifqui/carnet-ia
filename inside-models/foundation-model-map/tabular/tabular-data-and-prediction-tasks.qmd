@@ -1,0 +1,235 @@
+---
+title: Tabular data and prediction tasks
+subtitle: Framing prediction problems as tables of known and unknown rows.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-1
+  title: Tabular problems in machine learning
+  source: L01
+  segments:
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-4
+  title: Domains where tabular prediction is used
+  source: L01
+  segments:
+  - S6
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-1
+  title: Tabular data and tabular prediction tasks
+  source: L02
+  segments:
+  - S1
+  - S2
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-2
+  title: Treatment success prediction example (tabular)
+  source: L02
+  segments:
+  - S4
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-3
+  title: Credit risk assessment example (tabular)
+  source: L02
+  segments:
+  - S5
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-4
+  title: Customer spend forecasting example (tabular)
+  source: L02
+  segments:
+  - S6
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-5
+  title: Applications of tabular prediction across industries
+  source: L02
+  segments:
+  - S16
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-3
+  title: 'Framing a tabular question as supervised learning: context set and query'
+  source: L06
+  segments:
+  - S6
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 4
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Tabular prediction task&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 130, &quot;w&quot;: 300, &quot;h&quot;: 220, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 6, &quot;cols&quot;: 4}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 210, &quot;y&quot;: 110, &quot;text&quot;: &quot;features X&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 210, &quot;y&quot;: 385, &quot;text&quot;: &quot;one row = one entity&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 210, &quot;y&quot;: 430, &quot;text&quot;: &quot;target y: known / ?&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[70, 360], [70, 370], [350, 370], [350, 360]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [385, 240], &quot;to&quot;: [500, 240], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 442, &quot;y&quot;: 210, &quot;text&quot;: &quot;labelled rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 520, &quot;y&quot;: 170, &quot;w&quot;: 170, &quot;h&quot;: 140, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 605, &quot;y&quot;: 340, &quot;text&quot;: &quot;model learns&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 605, &quot;y&quot;: 140, &quot;text&quot;: &quot;X_train, y_train&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [605, 470], &quot;to&quot;: [605, 370], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 605, &quot;y&quot;: 505, &quot;text&quot;: &quot;new row X_test&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [720, 240], &quot;to&quot;: [790, 240], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 800, &quot;y&quot;: 170, &quot;w&quot;: 170, &quot;h&quot;: 140, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 885, &quot;y&quot;: 225, &quot;text&quot;: &quot;y_test&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 885, &quot;y&quot;: 265, &quot;text&quot;: &quot;probability&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 885, &quot;y&quot;: 360, &quot;text&quot;: &quot;classification: category&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 885, &quot;y&quot;: 395, &quot;text&quot;: &quot;regression: number&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 885, &quot;y&quot;: 470, &quot;text&quot;: &quot;patterns must be in rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A table of labelled rows teaches a model to predict a probability, category or number for a new row.&quot;}"></div><figcaption>A table of labelled rows teaches a model to predict a probability, category or number for a new row.</figcaption></figure>
+```
+
+::: {.in30}
+- A tabular prediction task has one row per entity, feature columns, and a target column that is known for some rows and missing for others.
+- The standard notation splits data into X_train, y_train, X_test and y_test, where y_test is a probabilistic prediction for the unlabelled rows.
+- Tasks are either classification, which predicts a category such as churn or default, or regression, which predicts a number such as spend.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Tabular data`
+
+Data with one row per entity and one column per measured feature.
+:::
+::: {.concept}
+`Target`
+
+The column to predict; known for some rows and missing for the rows you want to fill in.
+:::
+::: {.concept}
+`Context set (training set)`
+
+The labelled rows whose known outcomes a model learns from to predict new rows.
+:::
+::: {.concept}
+`Query`
+
+The unlabelled row whose target the model must predict from the context set.
+:::
+::: {.concept}
+`Classification`
+
+A prediction task whose target is a category, such as Yes/No or churned/retained.
+:::
+::: {.concept}
+`Regression`
+
+A prediction task whose target is a number, such as a price or a dollar amount.
+:::
+:::
+
+A table of past cases, plus a new row whose outcome you do not know: that is the shape of a huge share of applied machine learning. Will this customer churn? What price will this house sell for? Will this patient respond to this drug? This page defines tabular data and the prediction task built on it, walks through one concrete case, and shows how the same shape recurs across industries.
+
+## What is tabular data?
+
+Tabular data has one row per entity and one column per measured feature. The entity might be a customer, a house, a patient or a loan. Each column holds one measurement about it.
+
+A tabular prediction task adds one more column, the **target**. For some rows the target is known. For others it is missing, and you want to fill it in.
+
+Two everyday examples:
+
+- **Customer churn.** Rows are customers. The goal is to classify whether each customer will churn.
+- **House prices.** Rows are houses. The goal is to predict the price each house will sell for.
+
+Why does this matter? Because the same shape shows up almost everywhere. Tabular prediction appears in healthcare, finance, energy, manufacturing and business analytics. A single pretrained model can serve datasets in all of these domains.
+
+## A worked example: early-stage Alzheimer's
+
+Take a table of 5,000 previous patients. For each one, a blood sample was taken and four omics blood markers were measured. Each marker is a column:
+
+- L-Carnitine
+- Creatinin
+- Homocysteine
+- Beta-hydroxybutyrat
+
+The table also has a target column, *Early-stage Alzheimer*, with Yes or No for every known patient.
+
+Now three new patients arrive, rows 5001 to 5003. Their markers are measured, but their target shows "?". The goal is to predict the probability that each one has the disease, so that treatment can start early.
+
+That is a typical tabular prediction task. Notice what you are asking for: not a bare yes or no, but a probability.
+
+## How do we write the task down?
+
+The field uses a standard supervised notation. It has been the traditional formulation of supervised machine learning for over 50 years.
+
+| Symbol | Meaning |
+|---|---|
+| X_train | The measured features of the known patients |
+| y_train | The known target values of those patients |
+| X_test | The features of the new data |
+| y_test | The target to predict, as a probabilistic prediction |
+
+Picture the patient table in two colours. The feature cells of the training rows are X_train. The target cells of the training rows are y_train. The bottom rows, the new patients, carry X_test, and their unknown targets are y_test.
+
+This is the decade-old formulation most practitioners met in a first machine learning course. It covers countless applications, and thousands of examples of this form exist. Others of the same form include:
+
+- Will this treatment work for this patient?
+- How strong will this material be?
+- What type of galaxy is this data from?
+- Which product will this customer buy?
+- Will this credit be paid back?
+
+## Context set and query
+
+There is another way to say the same thing, and it is the one that fits pretrained tabular models. Take the question: will a new customer churn?
+
+Suppose five customers have known outcomes and one does not. The columns split into **features** (tenure, plan, monthly cost, support tickets) and a **target** (churned). The five labelled rows are the **training set**, also called the **context set**. The unlabelled row, say customer C-1046, is the **query**.
+
+Every pattern the answer should rest on lives in the labelled rows. So you need a model that genuinely learns from them. The approach with TabPFN is to hand it the historical data as the context set and the new row as the query.
+
+## Three more tables, three kinds of target
+
+The shape stays the same. Only the columns and the target change.
+
+**Treatment success (classification).** Columns: Age, Existing Conditions (ICD codes), Biomarker, Stage of Cancer. Target: *Responder?* The goal is to predict whether a new drug will work based on patient characteristics.
+
+| Age | Conditions | Biomarker | Stage | Responder? |
+|---|---|---|---|---|
+| 38 | E11.9, I10 | BRCA1+ | IIIA | Yes |
+| 83 | none listed | HER2+ | IIB | Yes |
+| 71 | N18.3, E78.5 | EGFR- | IV | No |
+| 52 | I10, E11.2 | None | IIIA | ? |
+
+**Credit risk (classification).** Columns: Loan ID, FICO, Existing Products. Target: *Default?* The goal is to predict how likely a bank customer is to pay back a credit.
+
+| FICO | Products | Default? |
+|---|---|---|
+| 750 | 3C | No |
+| 530 | 2C1M | Yes |
+| 820 | 1A | No |
+| 650 | 2A2C | ? |
+
+**Customer spend (regression).** Columns: lifetime value so far, multiple accounts, last login days. Target: *Spend Next Quarter*, a dollar amount rather than a category. The prediction can come with a full probability distribution, not just a single number.
+
+| Lifetime value | Multiple accounts | Last login (days) | Spend next quarter |
+|---|---|---|---|
+| $1290.20 | Yes | 8 | $310.40 |
+| $901.01 | Yes | 18 | $45.80 |
+| $652.10 | No | 3 | $188.30 |
+| $1147.49 | No | 8 | ? |
+
+The first two tables ask for a category. The third asks for a number. These are the two main task types, classification and regression.
+
+## Where is this used?
+
+TabPFN has been used in thousands of prediction tasks across verticals such as healthcare, finance, industrials, energy and tech. A diagram shows fourteen tiles arranged around a central TabPFN tile, each with a vertical label and a use case. Typical tasks by vertical:
+
+| Vertical | Example task |
+|---|---|
+| Healthcare | Drug response |
+| Energy | Load forecasting |
+| Industrials | Predictive maintenance, site operations |
+| Business analytics | Lead scoring, sales forecasting |
+| Finance | Market forecasting |
+| Supply chain | Resource planning |
+| Manufacturing | Quality control |
+| Trading | Signal generation |
+| Pharmaceutical | Clinical trial forecasting |
+| Insurance | Fraud detection |
+| Banking | Credit risk scoring |
+| Tech | Customer lifetime value |
+
+## The catch, and the takeaway
+
+The table format hides real differences. Some tasks need a class, some a number, some a full distribution. The notation is simple, but every pattern the answer relies on must be present in the labelled rows, or a model that learns from them cannot find it.
+
+Takeaway: when you face a new problem, put it in this form first. Name the rows, the feature columns and the target. Separate the labelled rows from the ones you want to predict. If you can do that, you have a tabular prediction task.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)
