@@ -36,5 +36,8 @@ The first seven pages followed every rule on every page, and it showed. What cha
   sources.yaml). A strong claim from a single commercial source gets a word of caution in the catch.
 - **The header boxes add, they do not repeat.** "In 30 seconds" gives conclusions, the key concepts
   give definitions, and the introduction sets up the question instead of summarising the page.
+- **Only what the reader can see, only numbers that are written.** A page never describes a chart,
+  slide or diagram as if the reader could see it ("the tallest bar"), and never gives a value
+  estimated from a picture. The code checks reject both, like a sentence that announces a next step.
 - **A section reads as one course.** Pages are ordered (ORDER_PAGES), each writer gets the section
   outline, does not redefine what earlier pages cover, links to them, and carries on a shared example.

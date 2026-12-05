@@ -201,6 +201,11 @@ KEEP WHAT CHANGES UNDERSTANDING.
   token ids, row numbers, lists of alternative datasets, step-by-step tool output. One sentence can
   say such a thing exists.
 - Add nothing that is not in the units. No facts, definitions or examples from your own knowledge.
+- Use only numbers the units state explicitly. Never give a value the units mark as estimated,
+  approximate or read from a chart; say the result in words instead.
+- The reader sees only this page: never describe a chart, slide, plot or diagram as if it were
+  visible ("the tallest bar", "the chart shows", "one version of the plot", "the diagram"). State the
+  claim itself and attribute it.
 - Never mention how the knowledge was taught: no "the instructor", "the lesson", "the course", "the
   video", "the slide", "the notebook", "the speaker", no segment marks [S3] and no source labels
   (L01, L02…). No transition to a lesson, an exercise or a hands-on outside the page.
@@ -251,7 +256,8 @@ CHECK ONLY:
    site is not a fact.
 2. misreading: the OUTPUT says the opposite of, or something different from, the SOURCE.
 3. missing: a number, condition, caveat or definition of the SOURCE whose absence changes what a
-   reader understands or decides. Implementation detail left out (file names, ids, row numbers,
+   reader understands or decides. A value the SOURCE marks as estimated or read from a chart is
+   never missing. Implementation detail left out (file names, ids, row numbers,
    script options, lists of alternatives) is NOT missing.
 4. unattributed: a comparison, ranking, benchmark result or verdict on another approach stated as
    plain fact in the OUTPUT, while it is one party's claim or result in the SOURCE.

@@ -82,7 +82,7 @@ def code_checks(body: str) -> list[dict]:
         issues.append({"type": "code", "severity": "critical", "explanation": "a line of code in the text",
                        "source_quote": None, "output_quote": None})
     meta = re.findall(r"\b(?:the )?(?:instructor|speaker|lecturer|narrator)s?\b|\b(?:in|this|the|previous|next) "
-                      r"(?:lesson|course|video|slide|notebook)s?\b|\[[^\]]*\bS\d+\b[^\]]*\]|\bL\d{2}\b", body, re.I)
+                      r"(?:lesson|course|video|slide)s?\b|\b(?:the|this) notebook\b|\[[^\]]*\bS\d+\b[^\]]*\]|\bL\d{2}\b", body, re.I)
     if meta:
         issues.append({"type": "format", "severity": "critical",
                        "explanation": "the page refers to the teaching material or cites segments: "
@@ -95,6 +95,13 @@ def code_checks(body: str) -> list[dict]:
         issues.append({"type": "format", "severity": "critical",
                        "explanation": "the page announces something outside itself: " + ", ".join(sorted(set(f.lower() for f in forward))),
                        "source_quote": None, "output_quote": forward[0]})
+    unseen = re.findall(r"\b(?:tallest|shortest|highest|lowest) bars?\b|\b(?:the|this|that) (?:chart|figure|slide|graph|diagram)\b|"
+                        r"\b(?:one|another|an earlier|a later) (?:version of the )?(?:plot|chart|figure)\b|\bon the (?:chart|plot|figure)\b",
+                        body, re.I)
+    if unseen:
+        issues.append({"type": "format", "severity": "critical",
+                       "explanation": "the page describes a figure the reader cannot see: " + ", ".join(sorted(set(u.lower() for u in unseen))),
+                       "source_quote": None, "output_quote": unseen[0]})
     if re.search(r"^#\s", body, re.M) or re.search(r"^##\s*Sources\b", body, re.M | re.I):
         issues.append({"type": "format", "severity": "minor", "explanation": "title or Sources section written by the model",
                        "source_quote": None, "output_quote": None})
