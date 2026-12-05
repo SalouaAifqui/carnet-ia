@@ -1,0 +1,296 @@
+---
+title: 'How TabPFN is pretrained: prior, architecture and training loop'
+subtitle: 'How TabPFN is pretrained on synthetic tables: prior, architecture and training loop.'
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-11
+  title: TabPFN pretraining on synthetic datasets
+  source: L02
+  segments:
+  - S12
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-2
+  title: TabPFN pretraining on synthetic datasets
+  source: L07
+  segments:
+  - S2
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-11
+  title: Pretraining training loop with fresh synthetic tables
+  source: L07
+  segments:
+  - S12
+  - S13
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-4
+  title: 'The prior: sampling synthetic classification tables with random lines'
+  source: L07
+  segments:
+  - S6
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-5
+  title: Richer prior with sinusoidal decision boundaries
+  source: L07
+  segments:
+  - S16
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-3
+  title: The three ingredients of TabPFN pretraining
+  source: L07
+  segments:
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-6
+  title: Cell embedding and label encoding in TabPFN-style models
+  source: L07
+  segments:
+  - S7
+  - S9
+  - S10
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-7
+  title: Two-way attention across features and data points
+  source: L07
+  segments:
+  - S7
+  - S8
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-9
+  title: Decoding test-row labels into class probabilities
+  source: L07
+  segments:
+  - S7
+  - S9
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-10
+  title: 'Assembling the full model: from table to test-row logits'
+  source: L07
+  segments:
+  - S10
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-13
+  title: A prior's coverage limits what the model generalizes to
+  source: L07
+  segments:
+  - S14
+  - S15
+  - S17
+  - S18
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-16
+  title: 'nanoTabPFN: a lightweight educational reimplementation of TabPFN'
+  source: L07
+  segments:
+  - S4
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-17
+  title: Original nanoTabPFN versus the teaching version
+  source: L07
+  segments:
+  - S21
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-12
+  title: Tiny nanoTabPFN run on the lines prior
+  source: L07
+  segments:
+  - S13
+  - S14
+  - S15
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-14
+  title: Effect of a richer prior on the same small model
+  source: L07
+  segments:
+  - S17
+  - S18
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-15
+  title: 'Scaling up: larger model and longer training'
+  source: L07
+  segments:
+  - S19
+  - S20
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-22
+  title: Notebook setup and fixed random seed for reproducible results
+  source: L07
+  segments:
+  - S5
+sources:
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L07
+  platform: DeepLearning.AI
+  title: how are tabular foundation models built
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 07-how-are-tabular-foundation-models-built
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F
+order: 8
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;TabPFN pretraining&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 40, &quot;y&quot;: 120, &quot;w&quot;: 190, &quot;h&quot;: 110, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 165, &quot;text&quot;: &quot;Prior&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 205, &quot;text&quot;: &quot;synthetic tables&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [235, 175], &quot;to&quot;: [335, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 340, &quot;y&quot;: 120, &quot;w&quot;: 150, &quot;h&quot;: 110, &quot;rows&quot;: 5, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 260, &quot;text&quot;: &quot;test labels = ?&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [495, 175], &quot;to&quot;: [595, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 600, &quot;y&quot;: 115, &quot;w&quot;: 160, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 680, &quot;y&quot;: 265, &quot;text&quot;: &quot;Transformer&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [765, 175], &quot;to&quot;: [850, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 910, &quot;y&quot;: 170, &quot;text&quot;: &quot;Predictions&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [680, 290], &quot;to&quot;: [300, 340], &quot;bend&quot;: 0.3, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 480, &quot;y&quot;: 370, &quot;text&quot;: &quot;loss + gradient step&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 345, &quot;text&quot;: &quot;repeat, new table&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[60, 410], [940, 410]], &quot;color&quot;: &quot;dim&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 160, &quot;y&quot;: 455, &quot;text&quot;: &quot;Lines prior&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 160, &quot;y&quot;: 495, &quot;text&quot;: &quot;0.800&quot;, &quot;size&quot;: 34, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [250, 470], &quot;to&quot;: [360, 470], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 450, &quot;y&quot;: 455, &quot;text&quot;: &quot;Wave prior&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 450, &quot;y&quot;: 495, &quot;text&quot;: &quot;0.865&quot;, &quot;size&quot;: 34, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [540, 470], &quot;to&quot;: [650, 470], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 740, &quot;y&quot;: 455, &quot;text&quot;: &quot;Scaled up&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 740, &quot;y&quot;: 495, &quot;text&quot;: &quot;0.913&quot;, &quot;size&quot;: 34, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 900, &quot;y&quot;: 480, &quot;text&quot;: &quot;limited by prior&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -5, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;TabPFN learns from endless synthetic tables with hidden test labels, so inference is one forward pass, but what it can learn is limited by the prior.&quot;}"></div><figcaption>TabPFN learns from endless synthetic tables with hidden test labels, so inference is one forward pass, but what it can learn is limited by the prior.</figcaption></figure>
+```
+
+::: {.in30}
+- TabPFN is pretrained on a stream of **synthetic** tables, hiding test labels and taking a gradient step each time, so inference is one forward pass.
+- The **prior** sets what the model can learn: a lines-only prior fails on waves, while a wave prior lifts mean accuracy from 0.800 to 0.865.
+- Scaling width, layers and steps improves accuracy (to 0.913) but costs time, and the catch is that results are limited by the prior.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Prior`
+
+Code that samples a new synthetic classification dataset each call; the patterns it produces are the patterns the model can learn.
+:::
+::: {.concept}
+`In-context learning`
+
+The model learns to predict test rows from labeled rows in the same table, in one forward pass, without retraining.
+:::
+::: {.concept}
+`Two-way attention`
+
+Attention across the cells of each row and down each column, with test rows attending only to labeled rows.
+:::
+::: {.concept}
+`Cross-entropy loss`
+
+The pretraining loss, measuring how likely the true test labels are under the model's predicted class probabilities.
+:::
+::: {.concept}
+`nanoTabPFN`
+
+A lightweight educational reimplementation of the TabPFN v2 architecture, used as the basis of this page's small model.
+:::
+:::
+
+TabPFN learns to predict on tabular data before it ever sees your table. It does this by training on a huge stream of synthetic datasets, so that at inference a single forward pass turns a labeled table into predictions. Think of a spreadsheet of customers with a "churned?" column, a table of sensor readings with a fault flag, or a small clinical table with an outcome. In each case the model reads the labeled rows and the unlabeled rows together and answers in one pass. This page explains how that ability is built: the prior, the architecture and the training loop.
+
+The stakes are practical. Real pretraining takes days on many GPUs. Yet a tiny version of the same recipe, trained for about 22 seconds, already beats logistic regression and random forest on some toy datasets. The recipe is small. What matters most is what you feed it.
+
+## What are the three ingredients?
+
+TabPFN pretraining combines three pieces:
+
+1. **The prior.** Code that samples a new synthetic classification dataset every time it is called.
+2. **The model.** A transformer-like network that attends across the rows and the columns of a table.
+3. **The training loop.** A fairly standard loop that learns to predict the labels of new rows from labeled rows. It implements in-context learning.
+
+## How does the training loop work?
+
+Each step uses datasets that look like those seen at inference, except that they are synthetic, so the test answers are known. The table holds X_train, y_train and X_test, and the test labels are replaced by a "?".
+
+The network, parameterized by θ, outputs a predictive distribution for the test rows. A loss, −log q_θ(y_test | …), measures how likely the true test labels are under that distribution. Stochastic gradient descent changes θ so that the true labels become more likely.
+
+Then the dataset is thrown away. A new one is generated from scratch, and the cycle repeats. Real pretraining repeats it hundreds of millions of times, each time on a new dataset.
+
+Here is the concrete version used in a small setup:
+- Each step draws 32 fresh tables and gives the model their labeled rows.
+- The model predicts class probabilities for the unlabeled rows.
+- Cross-entropy is computed only on those test rows.
+- An AdamW optimizer takes a gradient step. The learning rate decays to zero on a cosine schedule.
+- Every 10% of the steps, accuracy is checked on three test datasets the model never trained on.
+
+No real data appears anywhere in this loop. Minimizing this loss is learning to predict in context.
+
+Notice what is learned. At the start the weights are random and the predictions are noise. Nobody tells the network which parameters to update or how to use the labeled rows. Over time it discovers which patterns exist in the labeled part of a dataset and how to apply them to the test part. That behavior is emergent. Earlier ML algorithms were handwritten. Here the algorithm itself is learned, and it runs as one forward pass.
+
+This is slow and expensive, and the model provider pays that cost once per release. Users only run the forward pass.
+
+## What is a prior?
+
+The prior is the generator of synthetic tables. Whatever patterns it can produce are the patterns the model can learn.
+
+Take the simplest prior, which makes classification tables with 50 rows and 2 features:
+
+- Draw a line: x2 = a + b·x1, with a and b drawn from a standard normal.
+- Draw x1 from a standard normal. Draw x2 as the line's value at x1 plus standard normal noise.
+- Label a point 1 if it lies above the line and 0 if below, with a little label noise (standard deviation 0.1). A few points land on the wrong side.
+- Split the rows at random: the first n_train rows are labeled and the rest are test rows. n_train is drawn at random, between 10 and 48 in this setup.
+
+Each call returns a batch of tables, and each table has a different line. The model therefore cannot memorize one boundary. It has to generalize across lines.
+
+A richer prior adds a sine wave on top of the line. The boundary becomes x2 = a + b·x1 + A·sin(w·x1 + φ), with these distributions:
+
+| Parameter | Distribution |
+|---|---|
+| a, b | N(0, 1) |
+| amplitude A | U(0, 2) |
+| frequency w | U(0.5, 5) |
+| phase φ | U(0, 2π) |
+
+Points are drawn as before. The tables now show curved, wavy boundaries.
+
+## How does the model read a table?
+
+Follow one table through the network, step by step.
+
+**Step one: embed every cell.** Feature columns go through one linear layer, and the label column goes through another. Each cell becomes a vector. Features are standardized using the labeled rows only. Labels are encoded as +1 for class 1, −1 for class 0 and 0 for unknown. The hidden test labels never enter the model. They are used only as targets in the loss, and zeros take their place. The label is simply another column of the table.
+
+**Step two: two-way attention.** Each transformer layer does two attention operations, then an MLP:
+
+- *Attention between features, within a row.* The cells of one data point (x1, x2 and the label) exchange information.
+- *Attention between data points, down a column.* Labeled rows attend to each other. Test rows attend only to labeled rows, and never the other way round, so test rows cannot leak into one another or into the training rows.
+- *An MLP on every cell.* Its parameters are shared across cells.
+
+Each of the three steps is followed by a residual connection and LayerNorm. The tensor keeps the shape (rows, columns, embedding). A few layers are stacked: 2 for a small model, 4 for a large one.
+
+In implementation terms, a layer has two multi-head attention modules, an MLP (Linear, GELU, Linear, with hidden width 4× the embedding size) and three LayerNorms. The input has four dimensions: batch, rows, columns, embedding. For feature attention, the row dimension is folded into the batch, so attention runs across the columns of each row. For data-point attention, the table is flipped and the column dimension is folded into the batch. Queries come from all rows, while keys and values come only from the first n_train rows, the labeled ones.
+
+**Step three: decode.** The label cell of each test row goes through a decoder (Linear to 4× the embedding size, GELU, Linear to the number of classes). That gives one logit per class. A softmax turns them into probabilities.
+
+A worked example with two test rows:
+
+- Test row 1 has logits +1.4 and −1.2. That gives P(class 1) = 0.93, and the true label is 1. The model is right and confident.
+- Test row 2 has logits +0.9 and −0.4. That gives P(class 1) = 0.21, and the true label is 0. The prediction is lukewarm but on the right side.
+
+Cross-entropy against the true labels is the pretraining loss.
+
+The whole model, in this small reimplementation, has four parts: the feature encoder, the label encoder, the stack of transformer layers and the decoder. Its forward pass standardizes features on labeled rows, concatenates train and test features, maps labels with 2·y − 1 and pads zeros for test rows, embeds all cells, appends the label column, runs the layers (aware of n_train) and returns logits from the label cell of each test row. It takes the same inputs as TabPFN itself: labeled training rows plus unlabeled test rows.
+
+## Does the prior really limit the model?
+
+Yes. A small model (48-dimensional embeddings, 2 layers) was trained for 750 steps at learning rate 1e-3, in about 22 seconds, on the lines-only prior. Its training log climbs from accuracy 0.823 at step 75 to 0.936 at step 750. It was then tested on three datasets with 40 labeled points as context: a straight line, a slow sine wave and a sine plus fast wave.
+
+| Model | Line | Sine wave | Sine + fast wave | Mean |
+|---|---|---|---|---|
+| Small, lines prior | 0.955 | 0.685 | 0.760 | 0.800 |
+| Small, wave prior | 0.940 | 0.835 | 0.820 | 0.865 |
+| Large, wave prior | 0.945 | 0.925 | 0.870 | 0.913 |
+| Logistic regression | 0.955 | 0.705 | 0.760 | 0.807 |
+| Random forest | 0.925 | 0.775 | 0.745 | 0.815 |
+
+Logistic regression and random forest were fitted on the same 40 points.
+
+The lines-only model matches logistic regression on lines. It fails on waves, falling below both baselines on the sine wave. That is no surprise: it has only ever seen lines.
+
+Now change only the prior. Same model, same 750 steps, same optimizer, about 21 seconds. The wave prior lifts mean accuracy from 0.800 to 0.865, ahead of both baselines. Final log accuracy goes from 0.936 to 0.944. The predictive maps show the model following sine waves, with a white uncertainty band along the boundary.
+
+## What happens when you scale up?
+
+Double three knobs on the wave prior: embedding width 48 to 96, layers 2 to 4 (the run used 3), and steps 750 to 2,500. The learning rate stays at 1e-3. Training took about 272 seconds, and accuracy in the log rose from 0.877 at step 250 to 0.913 at step 2,500.
+
+Mean accuracy goes from 0.865 to 0.913. The gain is mostly on the wavy datasets: the sine wave goes from 0.835 to 0.925. The model follows the wavy boundary, and its uncertainty band widens where labeled points of the two classes are far apart.
+
+## How does this relate to the real nanoTabPFN?
+
+The small model above follows nanoTabPFN, a lightweight, educational reimplementation of the TabPFN v2 architecture. It was written by Alexander Pfefferle, Johannes Hog, Lennart Purucker and Frank Hutter (ELLIS Institute Tübingen, University of Freiburg, Prior Labs). The authors point out that existing open-source tabular foundation models live in pipelines of over 10,000 lines of code, with little architecture documentation. Their version uses a training loop with pre-generated training data. On small data it reaches performance comparable to traditional ML baselines within one minute of pretraining on a single GPU, which they describe as 160,000× faster than TabPFN v2 pretraining. Code: https://github.com/automl/nanoTabPFN. The paper is at https://arxiv.org/pdf/2511.03634.
+
+The teaching version here is simpler than the original. The original differs in three ways:
+
+- a more diverse prior covering all kinds of patterns;
+- a variable number of rows and columns, so the model learns to generalize over table size;
+- evaluation on real data from TabArena: still very small datasets, at most 10 columns, subsampled to 200 rows.
+
+On those real datasets, ROC AUC rises with pretraining time on a single consumer GPU. It starts near 0.50. In the first minute it passes the Decision Tree (about 0.57) and K-Nearest Neighbors (about 0.62). It levels off around 0.68–0.69, near Random Forest and TabPFN v2 without preprocessing. Those datasets are entirely different from the prior's own, so what was learned is a general tabular algorithm. The TFM playground (https://github.com/automl/TFM-Playground) is a place to test your own pretraining ideas.
+
+## What is the catch?
+
+- The toy setting is tiny: two features, 50 rows per table, and a prior that knows only wavy lines. Visible mismatches remain in the predictions.
+- The model generalizes only to patterns its prior can produce. Mean accuracy changed with the prior alone.
+- Scaling helps, but it costs time: about 272 seconds against about 22.
+- Real pretraining is far heavier: days on many GPUs.
+- The setup is reproducible when the random seed is fixed (42 here).
+
+**Takeaway:** TabPFN is a standard loop (draw a synthetic table, hide the test labels, predict, take a gradient step) wrapped around a two-way attention transformer. The prior defines what the model can learn, so when your results disappoint, look at the prior before the architecture.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [How are tabular foundation models built](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F)
