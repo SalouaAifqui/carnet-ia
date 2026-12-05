@@ -16,6 +16,8 @@ DEFAULTS = {
     "min_gap_s": 4.0,               # step 2: at most one image every 4 s (scrolling notebooks and terminals)
     "max_frames": 150,              # step 2: never more images than this per lesson
     "min_free_gb": 1.0,             # stop before the disk gets full
+    "min_source_words": 250,        # a source with fewer words is left out with an alert (blocked page,
+                                    #   paywall, page built in JavaScript, video without speech)
     "screen_min_code_lines": 3,     # step 4: lines that look like code (import, def, $ …) = a screen
     "screen_min_symbols": 0.06,     # step 4: share of ()[]{}=_: characters = a screen
     "visual_min_drawing": 0.45,     # step 4: share of the slide that is drawing, not text = visual

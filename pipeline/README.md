@@ -17,6 +17,7 @@ START → load sources → Send (one per unit: lesson, article, video)
 
 ```bash
 pip install -r requirements.txt          # plus ffmpeg and tesseract on the system
+python -m lesson_notes.graph --sources sources.yaml --check             # free: is every source readable?
 python -m lesson_notes.graph --sources sources.yaml --thread my-run      # stops on the plan
 # read output/runs/my-run/plan.md, edit plan.yaml, then:
 python -m lesson_notes.graph --thread my-run --resume                    # writes and checks the pages

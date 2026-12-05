@@ -7,6 +7,7 @@ START → load_sources → Send (one per unit) → unit subgraph → fusion
 unit subgraph: [cached?] read ⇄ judge_notes → extract ⇄ judge_concepts → finish   (⇄ = one correction at most)
 A unit whose source, prompts and models have not changed is not recomputed (pipeline/cache.json).
 
+python -m lesson_notes.graph --sources sources.yaml --check            (free: are the sources readable?)
 python -m lesson_notes.graph --sources sources.yaml --thread phase-a-1 [--only nvidia]
 """
 from __future__ import annotations
@@ -27,7 +28,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, Send, interrupt
 
 from . import config as cfg
-from .adapters import ADAPTERS
+from .adapters import ADAPTERS, detect_type
 from .judges import critical, found, issues_block, normalise, ocr_text, parse_json, verify
 from .llm import call, call_batch, call_batch_many, cost, key, parts_from_source
 from . import prompts
@@ -320,8 +321,15 @@ def unit_graph():
 
 # ---------------------------------------------------------------- main graph
 
+def source_words(unit: dict) -> int:
+    data = json.loads((Path(unit["folder"]) / "source.json").read_text())
+    return sum(len(s["text"].split()) for s in data["segments"])
+
+
 def load_sources(state: RunState) -> dict:
-    """Step 1 for every source (skipped when sources.yaml has not changed since the last ingestion)."""
+    """Step 1 for every source (skipped when sources.yaml has not changed since the last ingestion).
+    A source that fails, or that gives almost no text, is left out with an alert in the plan: the
+    other sources go on."""
     path = Path(state["sources_file"])
     entries = yaml.safe_load(path.read_text())["sources"]          # only the sources count, not the site settings
     stamp = hashlib.sha256(json.dumps([{k: v for k, v in e.items() if k not in ("label", "publisher")} for e in entries],
@@ -329,17 +337,60 @@ def load_sources(state: RunState) -> dict:
     labels = {e["url"]: e["label"] for e in entries if e.get("label")}
     done = OUTPUT / "ingestion.json"
     previous = json.loads(done.read_text()) if done.exists() else {}
+    flags = []
     if isinstance(previous, dict) and previous.get("stamp") == stamp:
         units = previous["units"]
     else:
         units = []
         for entry in entries:
-            units += ADAPTERS[entry["type"]](entry, CONFIG)
-        done.write_text(json.dumps({"stamp": stamp, "units": units}, indent=2, ensure_ascii=False))
-    units = [{"key": str(Path(u["folder"]).relative_to(OUTPUT)), "folder": u["folder"],
-              "meta": {**u["meta"], **({"label": labels[u["meta"]["url"]]} if u["meta"]["url"] in labels else {})}}
-             for u in units if not state.get("only") or state["only"] in u["folder"]]
-    return {"units": units}
+            kind = entry.get("type") or detect_type(entry["url"])
+            print(f"Source: {entry['url']} ({kind})")
+            try:
+                got = ADAPTERS[kind](entry, CONFIG)
+            except Exception as error:                  # one source failing never stops the others
+                got = []
+                flags.append({"unit": entry["url"], "node": "load_sources", "kind": "source failed",
+                              "detail": f"{type(error).__name__}: {str(error)[:300]}"})
+                print(f"  ✗ {flags[-1]['detail']}")
+            if not got and not any(f["unit"] == entry["url"] for f in flags):
+                flags.append({"unit": entry["url"], "node": "load_sources", "kind": "source failed",
+                              "detail": "no usable content (no video lesson, nothing extracted)"})
+            units += got
+        if not flags:                                   # a failed source is tried again next time
+            done.write_text(json.dumps({"stamp": stamp, "units": units}, indent=2, ensure_ascii=False))
+    kept = []
+    for u in units:
+        if state.get("only") and state["only"] not in u["folder"]:
+            continue
+        words = source_words(u)
+        if words < CONFIG["min_source_words"]:
+            flags.append({"unit": u["meta"]["url"], "node": "load_sources", "kind": "source too short",
+                          "detail": f"{words} words: blocked page, paywall, page built in JavaScript or video "
+                                    "without speech? Left out."})
+            continue
+        kept.append({"key": str(Path(u["folder"]).relative_to(OUTPUT)), "folder": u["folder"],
+                     "meta": {**u["meta"], **({"label": labels[u["meta"]["url"]]} if u["meta"]["url"] in labels else {})}})
+    if not kept:
+        raise SystemExit("No usable source. " + "; ".join(f"{f['unit']}: {f['detail']}" for f in flags))
+    return {"units": kept, "flags": flags}
+
+
+def check_sources(sources_file: str, only: str = "") -> None:
+    """--check: step 1 only, free (no model is called). One line per source, then the alerts."""
+    try:
+        out = load_sources({"sources_file": sources_file, "only": only})
+    except SystemExit as stop:
+        out = {"units": [], "flags": []}
+        print(stop)
+    print(f"\n{'source':58} {'type':16} {'segments':>8} {'words':>7} {'images':>6}")
+    for u in out["units"]:
+        data = json.loads((Path(u["folder"]) / "source.json").read_text())
+        title = (u["meta"].get("label") or u["meta"].get("lesson") or u["meta"]["title"])[:56]
+        print(f"{title:58} {u['meta']['type']:16} {len(data['segments']):>8} {source_words(u):>7} "
+              f"{sum(len(s['images']) for s in data['segments']):>6}")
+    for f in out["flags"]:
+        print(f"⚠ {f['kind']}: {f['unit']}\n  {f['detail']}")
+    print(f"\n{len(out['units'])} source(s) ready, {len(out['flags'])} alert(s). Nothing was paid.")
 
 
 def fan_out(state: RunState) -> list[Send]:
@@ -709,13 +760,20 @@ def build(checkpointer):
 def main() -> None:
     parser = argparse.ArgumentParser(prog="lesson_notes.graph")
     parser.add_argument("--sources", default="sources.yaml")
-    parser.add_argument("--thread", required=True, help="Run name; the same name resumes the same run.")
+    parser.add_argument("--thread", help="Run name; the same name resumes the same run.")
+    parser.add_argument("--check", action="store_true",
+                        help="Only fetch and check the sources (free): words, images and alerts per source.")
     parser.add_argument("--only", help="Only the units whose folder contains this text.")
     parser.add_argument("--resume", action="store_true", help="Resume after editing plan.yaml.")
     parser.add_argument("--reject", help="With --resume at the review: comments for the writer (text).")
     parser.add_argument("--pages", help="With --reject: only these pages (comma-separated paths or name parts).")
     parser.add_argument("--retry", action="store_true", help="Continue a run that stopped on an error.")
     args = parser.parse_args()
+    if args.check:
+        check_sources(str(Path(args.sources).resolve()), args.only or "")
+        return
+    if not args.thread:
+        parser.error("--thread is required (or use --check)")
     (OUTPUT / "runs").mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(OUTPUT / "runs" / "checkpoints.sqlite", check_same_thread=False)
     graph = build(SqliteSaver(connection))
@@ -725,7 +783,8 @@ def main() -> None:
     elif args.resume and args.reject:
         pending = graph.get_state(run).values
         paths = [p["path"] for p in pending["plan"]["pages"] if p["path"] in pending.get("drafts", {})]
-        chosen = [p for p in paths if not args.pages or any(part in p for part in args.pages.split(","))]
+        wanted = {part.strip().removesuffix(".qmd") for part in (args.pages or "").split(",") if part.strip()}
+        chosen = [p for p in paths if not wanted or Path(p).stem in wanted]   # exact page names only
         state = graph.invoke(Command(resume={"decision": "reject", "comments": args.reject, "pages": chosen}), run)
     elif args.resume:
         state = graph.invoke(Command(resume="approve"), run)
