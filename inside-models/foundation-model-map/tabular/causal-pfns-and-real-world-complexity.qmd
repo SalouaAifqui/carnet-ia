@@ -1,0 +1,141 @@
+---
+title: Causal PFNs and real-world data complexity
+subtitle: Real-world table complexity, and using PFNs to answer causal questions
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-19
+  title: 'Research direction: real-world data complexity'
+  source: L07
+  segments:
+  - S23
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-20
+  title: Observational versus interventional predictions
+  source: L07
+  segments:
+  - S24
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-21
+  title: 'Causal PFNs: learning causal queries from synthetic causal graphs'
+  source: L07
+  segments:
+  - S24
+sources:
+- label: L07
+  platform: DeepLearning.AI
+  title: how are tabular foundation models built
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 07-how-are-tabular-foundation-models-built
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F
+order: 6
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Observe vs. Act&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 120, &quot;text&quot;: &quot;Synthetic causal graphs&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 90, &quot;y&quot;: 200, &quot;r&quot;: 22, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 210, &quot;y&quot;: 180, &quot;r&quot;: 22, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 150, &quot;y&quot;: 300, &quot;r&quot;: 22, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [110, 193], &quot;to&quot;: [188, 184], &quot;bend&quot;: 0, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [100, 221], &quot;to&quot;: [137, 279], &quot;bend&quot;: 0, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [200, 201], &quot;to&quot;: [164, 279], &quot;bend&quot;: 0, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 370, &quot;text&quot;: &quot;the prior&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [260, 240], &quot;to&quot;: [380, 240], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 390, &quot;y&quot;: 180, &quot;w&quot;: 160, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 470, &quot;y&quot;: 335, &quot;text&quot;: &quot;Causal PFN&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 380, &quot;y&quot;: 410, &quot;w&quot;: 180, &quot;h&quot;: 100, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 470, &quot;y&quot;: 535, &quot;text&quot;: &quot;observational data&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [470, 405], &quot;to&quot;: [470, 350], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [570, 220], &quot;to&quot;: [690, 170], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [570, 270], &quot;to&quot;: [690, 330], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 150, &quot;text&quot;: &quot;Causal graph&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 190, &quot;text&quot;: &quot;discovery&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 330, &quot;text&quot;: &quot;P(Y | do(T))&quot;, &quot;size&quot;: 32, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 370, &quot;text&quot;: &quot;effect of acting&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 470, &quot;text&quot;: &quot;P(Y | T) ≠ P(Y | do(T))&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 510, &quot;text&quot;: &quot;still maturing&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A causal PFN learns from synthetic causal worlds so it can read causal graphs and intervention effects off observational data, though the approach is still maturing.&quot;}"></div><figcaption>A causal PFN learns from synthetic causal worlds so it can read causal graphs and intervention effects off observational data, though the approach is still maturing.</figcaption></figure>
+```
+
+::: {.in30}
+- Real tables break simple-model assumptions: grouped, temporal, high-dimensional, relational, imbalanced, text and multimodal data each need care.
+- Prediction answers what we observe; **interventions** ask what happens when we act, and P(Y | T = t) differs from P(Y | do(T = t)).
+- Causal PFNs learn from synthetic causal graphs in the prior, enabling **causal discovery** and **interventional prediction** from observational data, though they are still maturing.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Prior-data fitted network (PFN)`
+
+A network pretrained on synthetic datasets drawn from a prior, then applied to new tables without retraining.
+:::
+::: {.concept}
+`Leakage`
+
+Letting information from the future slip into training, which makes scores look better than they really are.
+:::
+::: {.concept}
+`do operator`
+
+Notation for setting a treatment ourselves, written do(T = t), as opposed to merely observing it.
+:::
+::: {.concept}
+`Causal discovery`
+
+Recovering the causal graph, meaning which variables influence which other variables.
+:::
+::: {.concept}
+`Interventional prediction`
+
+Predicting the effect of an intervention, such as a treatment, using observational data alone.
+:::
+:::
+
+Real tables are messier than the ones in textbooks, and real questions often go beyond prediction. A hospital wants to know not only who will get sick but what happens if it treats a patient. This page covers two open research directions for tabular foundation models: coping with the complexity of real-world data, and answering causal questions with causal PFNs (prior-data fitted networks).
+
+## What makes a real table hard?
+
+A clean benchmark table has two numeric columns, independent rows, no outliers and balanced classes. Real data is rarely like that. Think of patient records pooled from several hospitals, daily sales from a chain of stores, or a bank's transaction log. Each one breaks an assumption that simple models rely on.
+
+Seven kinds of complexity come up again and again:
+
+| Complexity | Typical example | Why it hurts |
+|---|---|---|
+| Grouped data | Several hospitals or stores | Predicting for a new group is much harder than for a known one |
+| Temporal data | Rows with time stamps | Careless use causes leakage; used well, stamps give helpful features |
+| High-dimensional data | Biomedicine, omics | Far more features than data points |
+| Relational data | Many linked tables | The tables must be joined correctly to set up the ML problem |
+| Highly imbalanced data | Fraud detection | Perhaps one row in 1,000 is fraud |
+| Tables with text | Free-text columns | Text needs special treatment |
+| Multimodality | Tables with images, documents | Each modality must be handled properly |
+
+Let us look at a few of these more closely.
+
+**Grouped data.** A model that has seen a hospital can learn its habits. A model facing a new hospital cannot. The same model can look strong on known groups and weak on unseen ones.
+
+**Temporal data.** A time stamp is a trap and a gift. If you let information from the future slip into training, you get leakage, and your scores will be too good to be true. Used correctly, the same stamp yields useful features.
+
+**High-dimensional data.** In omics data, features can far outnumber rows. Finding the signal is like looking for a needle in a haystack.
+
+**Imbalanced data.** If one row in 1,000 is fraud, a model that always answers "not fraud" is right 99.9% of the time and useless.
+
+**Text and multimodal data.** Text columns, and images or documents that sit next to a table, carry information. Treating these modalities properly makes a large difference to performance.
+
+Foundation models are improving quickly on all of these fronts. Still, this is a direction of active research, not a solved problem.
+
+## Why is prediction not enough?
+
+Everything above is still about prediction: given a row, guess a value. Many important questions are about interventions instead. What happens if we give this patient the drug? What if we change this customer's offer?
+
+Here is the surprise. The probability of an outcome given that we observe a treatment differs from the probability when we choose to apply it:
+
+P(Y | T = t) ≠ P(Y | do(T = t))
+
+The left side conditions on what we see. The right side, written with the do operator, asks what happens when we set the treatment ourselves. The two differ because patients who receive a drug are not the same as those who do not. The observed data therefore mixes the drug's effect with differences between the people who got it. A purely predictive model learns the left side.
+
+## What kinds of causal questions exist?
+
+Three kinds of question go beyond prediction:
+
+- **Controlled experiments.** Randomized controlled trials and A/B tests are the reliable way to get do(T). They are expensive, slow and sometimes impossible.
+- **What-if analyses.** Estimate do(T) for a single patient or customer.
+- **Causal discovery.** Recover the causal graph itself, that is, which variables influence which.
+
+The goal is to answer these with as few interventional trials as possible, ideally from observational data alone.
+
+## How can a PFN learn causal queries?
+
+Recall that a PFN is pretrained on synthetic datasets drawn from a prior. The TabPFN prior already samples causal graphs to generate its synthetic data. That makes it natural to train a PFN on such graphs to solve causal problems directly. Two lines of work show this:
+
+- **Causal discovery.** A PFN can learn to discover causal structure (Lorch et al., NeurIPS 2022). The network can be trained to output probabilities for the connections in the causal graph, in addition to the prediction y_test.
+- **Interventional prediction.** Do-PFN (Robertson et al., NeurIPS 2025) simulates interventions inside the prior. At use time it predicts the effect of an intervention from observational data alone.
+
+Think of the prior as a flight simulator. The network sees many worlds where the true graph and the true effect of an intervention are known, so it learns to read the answer off observational data.
+
+## What is the catch?
+
+This line of work still has to mature. Causal PFNs have not yet taken off the way TabPFN has for predictive tasks, though the hope is that they will. Likewise, the seven kinds of real-world complexity remain open challenges, even as foundation models improve on them.
+
+**Takeaway:** treat a predictive model's output as an answer to "what do we observe?", not "what if we act?". When your question is about an intervention, you need either interventional data or a model built for causal queries, such as a causal PFN.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [How are tabular foundation models built](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F)
