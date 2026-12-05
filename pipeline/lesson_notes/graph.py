@@ -725,7 +725,8 @@ def main() -> None:
     elif args.resume and args.reject:
         pending = graph.get_state(run).values
         paths = [p["path"] for p in pending["plan"]["pages"] if p["path"] in pending.get("drafts", {})]
-        chosen = [p for p in paths if not args.pages or any(part in p for part in args.pages.split(","))]
+        wanted = {part.strip().removesuffix(".qmd") for part in (args.pages or "").split(",") if part.strip()}
+        chosen = [p for p in paths if not wanted or Path(p).stem in wanted]   # exact page names only
         state = graph.invoke(Command(resume={"decision": "reject", "comments": args.reject, "pages": chosen}), run)
     elif args.resume:
         state = graph.invoke(Command(resume="approve"), run)
