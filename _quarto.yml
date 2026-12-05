@@ -20,7 +20,6 @@ website:
   bread-crumbs: true
   navbar:
     collapse-below: xl
-    logo: assets/logo.svg
     title: Carnet IA
     left:
     - href: inside-models/index.qmd

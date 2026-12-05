@@ -800,3 +800,13 @@ section.planned::after { content: "coming soon"; }
 /* the maps sit straight on the page's paper */
 .wmap { background: none !important; box-shadow: none !important; }
 .quarto-title-breadcrumbs .breadcrumb, .quarto-title-breadcrumbs .breadcrumb-item { font: 500 1.15rem $hand; }
+
+/* ---------- wordmark and one-line navbar (Saloua, 2026-12-05) ---------- */
+/* « Carnet » handwritten in the accent ink, « IA » in bold: the text stays "Carnet IA" for screen readers */
+.navbar-brand-container, .navbar-brand { max-width: none !important; overflow: visible !important; flex-shrink: 0; }
+.navbar-brand-container { margin-right: 1.1rem; }
+.navbar-brand .navbar-title { font-size: 0 !important; overflow: visible !important; max-width: none !important;
+  display: inline-flex !important; align-items: baseline; white-space: nowrap; text-overflow: clip !important; }
+.navbar-brand .navbar-title::before { content: "Carnet"; font: 700 1.8rem/1 "Caveat", cursive; color: $accent; margin-right: .4rem; }
+.navbar-brand .navbar-title::after { content: "IA"; font: 800 1.15rem/1 "Inter", sans-serif; color: $ink; letter-spacing: -0.01em; }
+.navbar .navbar-nav .nav-link { white-space: nowrap; padding-left: .55rem !important; padding-right: .55rem !important; font-size: .95rem; }
