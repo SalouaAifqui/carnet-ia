@@ -1,0 +1,157 @@
+---
+title: Time series forecasting as tabular regression
+subtitle: Forecasting time series by filling blank rows of a regression table
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: time series'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-7
+  title: Time series forecasting as tabular regression
+  source: L01
+  segments:
+  - S7
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-8
+  title: Time series forecasting as a tabular regression problem
+  source: L03
+  segments:
+  - S1
+  - S6
+  - S16
+  - S18
+  - S19
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-9
+  title: Calendar features for time-series forecasting
+  source: L03
+  segments:
+  - S6
+  - S17
+  - S18
+  - S20
+  - S21
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-12
+  title: 'Example: electricity price forecasting from the clock and calendar'
+  source: L03
+  segments:
+  - S16
+  - S17
+  - S18
+  - S19
+  - S20
+  - S21
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L03
+  platform: DeepLearning.AI
+  title: classification regression forecasting with tabpfn
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 03-classification-regression-forecasting-with-tabpfn
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn
+order: 13
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Forecasting = filling a table&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 130, &quot;w&quot;: 240, &quot;h&quot;: 220, &quot;rows&quot;: 6, &quot;cols&quot;: 2, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 110, &quot;text&quot;: &quot;history: known&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 370, &quot;w&quot;: 240, &quot;h&quot;: 100, &quot;rows&quot;: 3, &quot;cols&quot;: 2, &quot;color&quot;: &quot;gray&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 500, &quot;text&quot;: &quot;future: blank&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [320, 300], &quot;to&quot;: [420, 300], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 430, &quot;y&quot;: 220, &quot;w&quot;: 160, &quot;h&quot;: 160, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 510, &quot;y&quot;: 410, &quot;text&quot;: &quot;regressor&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 510, &quot;y&quot;: 200, &quot;text&quot;: &quot;only sees its table&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [610, 300], &quot;to&quot;: [700, 300], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 850, &quot;y&quot;: 130, &quot;text&quot;: &quot;48 h prices&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[710, 300], [750, 250], [790, 330], [830, 240], [870, 320], [910, 260]], &quot;color&quot;: &quot;yellow&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[710, 350], [750, 300], [790, 380], [830, 290], [870, 370], [910, 310]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 420, &quot;text&quot;: &quot;10–90% band&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 480, &quot;text&quot;: &quot;+ hour_of_day, day_of_week&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 810, &quot;y&quot;: 520, &quot;text&quot;: &quot;= narrower band&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Lay history and future out as a table, let a regressor fill the blanks, and improve the forecast by choosing better columns like hour and weekday.&quot;}"></div><figcaption>Lay history and future out as a table, let a regressor fill the blanks, and improve the forecast by choosing better columns like hour and weekday.</figcaption></figure>
+```
+
+::: {.in30}
+- Treat forecasting as table-filling: history rows have known targets, future rows are blank, and a regressor predicts the blanks.
+- The model only uses what is in its table, so **choosing columns** is how you improve the forecast.
+- Adding calendar features such as **hour_of_day** and **day_of_week** narrowed the 10th–90th band and brought forecasts closer to actual prices.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Tabular regression forecasting`
+
+Treating a time series as a table where future target rows are blank and a regressor fills them in.
+:::
+::: {.concept}
+`Context`
+
+The filled history rows and their columns that the model reads to predict the blank rows.
+:::
+::: {.concept}
+`Horizon`
+
+The set of future time steps that the forecast is asked to predict, here the next 48 hours.
+:::
+::: {.concept}
+`Calendar features`
+
+Columns derived from the timestamp, such as hour of day and day of week, that state daily and weekly patterns directly.
+:::
+::: {.concept}
+`Quantile band`
+
+A forecast range from the 0.1 to 0.9 quantiles, showing the model's uncertainty around the central prediction.
+:::
+:::
+
+Time series forecasting can be treated as a table-filling problem. You list past observations as rows, leave the rows you want to predict empty, and ask a regression model to fill them in. Think of the next 48 hours of electricity prices, or the next 2 years of atmospheric CO2. Each becomes a regression task once you lay the data out as a table.
+
+This matters because it lets you reuse a general-purpose tabular regressor instead of a dedicated forecasting model. It also changes how you improve the forecast: you improve it by choosing the columns.
+
+## What does it mean to forecast with a table?
+
+A time series is a sequence of values ordered in time. In tabular form, each row is one time step. One column holds the timestamp, and one column holds the target, the value you want to predict.
+
+A forecast is then a table whose target rows are empty. The history rows have a timestamp and a known target. The future rows have a timestamp and a blank target. The regressor reads the filled rows as its context and predicts the blanks.
+
+Here is the key constraint. The model only knows what is in its context. If a signal is not in the table, the model cannot use it. Adding informative features may therefore help.
+
+A familiar picture is monthly atmospheric CO2. The observed line rises steadily with seasonal wiggles. The forecast continues it for the next 2 years as a dashed line, with a shaded 80% band around it showing the uncertainty.
+
+## A worked scenario: German electricity prices
+
+Let's walk through one case.
+
+**The data.** The series is hourly day-ahead electricity prices in Germany, in EUR/MWh. You use 336 hours of history as context and hold out the next 48 hours as the horizon to predict. The prices show a clear daily cycle. They also show one sharp dip to about -100 near 2012-01-22. Over the window, prices run from about -100 to 75.
+
+The dataset has more columns than you need at first: the price (`price_eur`), a load forecast, and a renewables forecast. The first three rows, starting at midnight on 2012-01-09, look like this:
+
+| Column | Row 1 | Row 2 | Row 3 |
+|---|---|---|---|
+| price_eur | 34.97 | 33.43 | 32.74 |
+| load_forecast | 16382.0 | 15410.5 | 15595.0 |
+| renewables_forecast | 3569.5 | 3315.3 | 3107.3 |
+
+**Step one: the clock alone.** Fit the regressor with the timestamp (`hour`) as the only feature. Ask it to predict `price_eur` for the 48 future hours. Request the 0.1, 0.5 and 0.9 quantiles, so you get a central forecast and a 10th–90th percentile band.
+
+The result follows the actual future prices well. But the band is fairly wide. The model is right on average, but not very sure.
+
+**Step two: add calendar features.** Derive two new columns from the timestamp:
+
+- `hour_of_day`, the hour of the timestamp.
+- `day_of_week`, the day of the week.
+
+Refit the regressor on these features and predict again.
+
+**What changed.** The 10th–90th band is much narrower, and the forecast sits closer to the actual price. The extra features helped the model be more certain.
+
+Notice what did not change. The model, the history and the horizon stayed the same. Only the table changed.
+
+## Why do calendar features help?
+
+Electricity prices repeat a daily cycle, and they likely differ by weekday. A bare timestamp hides that structure. Hour of day and day of week state it directly as columns. The model no longer has to infer the pattern from raw time. It can read it.
+
+This is the practical meaning of "the model only knows what is in its context." Features are how you put knowledge into that context.
+
+## What the example leaves open
+
+- Only the timestamp-derived features were tried. The load forecast and renewables forecast columns were left unused, so their effect is untested here.
+- The quantile band is a useful signal of confidence.
+- The sharp dip to about -100 is an extreme value in the context, and the example does not show how the model treats it.
+
+## Takeaway
+
+To forecast with a regressor, build a table with filled history rows and empty future rows. Then spend your effort on the columns. Start with calendar features such as hour of day and day of week, and check the quantile band: a narrower band with a forecast closer to the actual values means the new features gave the model something real to use.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [Classification regression forecasting with tabpfn](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn)
