@@ -247,20 +247,6 @@ items; keep everything inside the canvas with a 30 px margin; text must not over
 
 Return JSON only: {"width": 1000, "height": 560, "items": [...], "caption": "<one sentence>"}"""
 
-SITE_SKETCH = """You draw the opening sketch of Carnet IA's home page: a hand-drawn blackboard diagram, like a
-teacher's chalk sketch, that sums up what the site covers and how its parts connect.
-
-You get the site's tracks and sections, and the titles of the pages written so far. Show the big
-picture in one story: data (text, images, tables, time series, event sequences) → foundation
-models → agents built on them → measured and shipped with guardrails. Highlight in yellow the
-families that already have pages. Canvas 1000 x 620; at most 34 items; short labels only.
-Items use the key "kind": text {x, y, text, size, color, bold, rotate, anchor}; arrow {from, to,
-bend, color}; line {points, color, dashed}; circle {x, y, r, color, label}; box {x, y, w, h, color,
-label}; network {x, y, w, h, color}; table {x, y, w, h, rows, cols, color}. Colours: white, blue,
-green, yellow, pink, gray, dim.
-
-Return JSON only: {"width": 1000, "height": 620, "items": [...], "caption": "<one sentence>"}"""
-
 
 ORDER_PAGES = """You set the reading order of the pages of each section of a learning site.
 

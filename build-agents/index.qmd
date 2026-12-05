@@ -24,29 +24,9 @@ listing:
 []{.topic-stats data-stat="topic" data-topic="build-agents"}
 :::
 
-::: {.track-cards}
-::: {.t-agents}
-[**3.1 Foundations** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="foundations"}](#track-foundations)
-:::
-::: {.t-agents}
-[**3.2 Tools & protocols** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="tools-protocols"}](#track-tools-protocols)
-:::
-::: {.t-agents}
-[**3.3 Skills** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="skills"}](#track-skills)
-:::
-::: {.t-agents}
-[**3.4 Memory** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="memory"}](#track-memory)
-:::
-::: {.t-agents}
-[**3.5 Orchestration & control** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="orchestration-control"}](#track-orchestration-control)
-:::
-::: {.t-agents}
-[**3.6.1 Agents on structured data** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="agents-and-data/structured"}](#track-agents-and-data-structured)
-:::
-::: {.t-agents}
-[**3.6.2 Agents on unstructured data** []{.tc-stat data-stat="summary" data-topic="build-agents" data-section="agents-and-data/unstructured"}](#track-agents-and-data-unstructured)
-:::
-:::
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="build-agents" data-root="../"></div></section>
+```
 
 ## 3.1 Foundations {#track-foundations .group-title .planned data-folder="foundations"}
 

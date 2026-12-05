@@ -15,23 +15,9 @@ cross-cutting, outside the learning path: one page per tool, framework or librar
 []{.topic-stats data-stat="topic" data-topic="toolbox"}
 :::
 
-::: {.track-cards}
-::: {.t-daily}
-[**T.1 Frameworks** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="frameworks"}](#track-frameworks)
-:::
-::: {.t-daily}
-[**T.2 Observability** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="observability"}](#track-observability)
-:::
-::: {.t-daily}
-[**T.3 Protocols & SDK** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="protocols-sdk"}](#track-protocols-sdk)
-:::
-::: {.t-daily}
-[**T.4 Ecosystems** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="ecosystems"}](#track-ecosystems)
-:::
-::: {.t-daily}
-[**T.5 Eval & guardrails libraries** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="eval-guardrails-libs"}](#track-eval-guardrails-libs)
-:::
-:::
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="toolbox" data-root="../"></div></section>
+```
 
 ## T.1 Frameworks {#track-frameworks .group-title .planned data-folder="frameworks"}
 

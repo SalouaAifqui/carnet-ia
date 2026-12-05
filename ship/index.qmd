@@ -15,20 +15,9 @@ page-layout: full
 []{.topic-stats data-stat="topic" data-topic="ship"}
 :::
 
-::: {.track-cards}
-::: {.t-guardrails}
-[**5.1 Guardrails** []{.tc-stat data-stat="summary" data-topic="ship" data-section="guardrails"}](#track-guardrails)
-:::
-::: {.t-guardrails}
-[**5.2 Security** []{.tc-stat data-stat="summary" data-topic="ship" data-section="security"}](#track-security)
-:::
-::: {.t-guardrails}
-[**5.3 LLMOps** []{.tc-stat data-stat="summary" data-topic="ship" data-section="llmops"}](#track-llmops)
-:::
-::: {.t-guardrails}
-[**5.4 Governance & compliance** []{.tc-stat data-stat="summary" data-topic="ship" data-section="governance"}](#track-governance)
-:::
-:::
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="ship" data-root="../"></div></section>
+```
 
 ## 5.1 Guardrails {#track-guardrails .group-title .planned data-folder="guardrails"}
 

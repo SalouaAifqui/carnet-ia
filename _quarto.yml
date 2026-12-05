@@ -112,6 +112,7 @@ format:
     - _carnet/notes-data.html
     - _includes/reading.html
     - _includes/sketch.html
+    - _includes/site-map.html
     code-copy: true
     code-overflow: scroll
     highlight-style: dracula

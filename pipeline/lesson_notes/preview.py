@@ -17,10 +17,11 @@ from pathlib import Path
 import yaml
 
 from .config import ROOT
-from .writer import QUARTO, sketch_block
+from .writer import QUARTO
 
 SKELETON = ["assets/theme.scss", "assets/theme-dark.scss", "assets/logo.svg", "_templates/path.ejs",
             "_templates/cards.ejs", "_includes/reading.html", "_filters/carnet.lua", "_scripts/notes_index.py"]
+INCLUDES = ["sketch.html", "site-map.html"]
 COLOURS = {"inside-models": ("t-llms", "$t-llms"), "ground-with-data": ("t-tools", "$t-tools"),
            "build-agents": ("t-agents", "$t-agents"), "measure": ("t-eval", "$t-eval"),
            "ship": ("t-guardrails", "$t-guardrails"), "toolbox": ("t-daily", "$t-daily")}
@@ -41,6 +42,18 @@ def leaf_groups(track: dict) -> list[tuple[dict, dict | None]]:
     return out
 
 
+def topic_map(track_id: str) -> str:
+    """The watercolour map of a topic page: one cloud per section, drawn from the notes index (site-map.html)."""
+    return (f'```{{=html}}\n<section class="wmap-section"><div class="wmap" data-site-map="{track_id}" '
+            f'data-root="../"></div></section>\n```')
+
+
+HOME_MAP = """<section class="wmap-section" id="map" aria-labelledby="map-title">
+  <div class="wmap-head"><h2 id="map-title">The map</h2><span>Every page of the notebook, from the model to the safeguards</span></div>
+  <div class="wmap" data-site-map data-root=""></div>
+</section>"""
+
+
 def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, site_repo: Path,
                   home_sketch: dict | None = None, publish: bool = False, render: bool = True) -> tuple[bool, str]:
     """publish=True: the real site's title, address and wording (for the repository), no "preview"."""
@@ -49,7 +62,8 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
     out.mkdir(parents=True)
     tracks = taxonomy["tracks"]
     (out / "_includes").mkdir(parents=True, exist_ok=True)
-    shutil.copy(Path(__file__).parent / "assets" / "sketch.html", out / "_includes" / "sketch.html")
+    for include in INCLUDES:                                  # sketches in notes, watercolour maps on home and topic pages
+        shutil.copy(Path(__file__).parent / "assets" / include, out / "_includes" / include)
     for path in SKELETON:
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         data = git_file(site_repo, path).decode()
@@ -79,15 +93,13 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
         colour = COLOURS.get(tid, ("t-llms", ""))[0]
         navbar.append({"href": f"{tid}/index.qmd", "text": track["title"]})
         steps.append((number, track, colour))
-        listings, cards, body, side = [], [], [], [f"{tid}/index.qmd"]
+        listings, body, side = [], [], [f"{tid}/index.qmd"]
         for group, parent in leaf_groups(track):
             folder = group["folder"][len(tid) + 1:]
             anchor = re.sub(r"[^a-z0-9]+", "-", folder).strip("-")
             ps = by_group.get(group["id"], [])
             title = f"{group['id']} {group['title']}"
             context = f"{parent['id']} {parent['title']} · " if parent else ""
-            cards.append(f"::: {{.{colour}}}\n[**{title}** []{{.tc-stat data-stat=\"summary\" data-topic=\"{tid}\" "
-                         f"data-section=\"{folder}\"}}](#track-{anchor})\n:::")
             planned = "" if ps else " .planned"
             body.append(f"## {title} {{#track-{anchor} .group-title{planned} data-folder=\"{folder}\"}}\n\n"
                         f"::: {{.group-meta}}\n{context}{group.get('scope', '')}"
@@ -107,7 +119,7 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
             "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n"
             f"::: {{.topic-hero}}\n# {track['title']} {{.topic-h1}}\n\n{intro}\n\n"
             f"[]{{.topic-stats data-stat=\"topic\" data-topic=\"{tid}\"}}\n:::\n\n"
-            "::: {.track-cards}\n" + "\n".join(cards) + "\n:::\n\n" + "\n".join(body))
+            f"{topic_map(tid)}\n\n" + "\n".join(body))
 
     path_html = "\n".join(
         f'<a class="lp-step {c}" href="{t["id"]}/index.html"><span class="lp-n">{n}</span>'
@@ -116,7 +128,6 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
         f'<span class="lp-stat" data-stat="summary" data-topic="{t["id"]}"></span></a>'
         + ('<div class="lp-link" aria-hidden="true"></div>' if n < len(steps) else "")
         for n, t, c in steps)
-    home_html = sketch_block(home_sketch).replace("```{=html}\n", "").replace("\n```\n", "")
     (out / "index.qmd").write_text(f"""---
 pagetitle: "{"Carnet IA" if publish else "Carnet IA · preview"}"
 body-classes: home
@@ -128,7 +139,6 @@ page-layout: full
 ```{{=html}}
 <section class="home-hero">
   <div class="hero-text">
-    {home_html}
     <p class="hero-eyebrow">{"A technology watch on applied AI" if publish else "Preview · pages written by the pipeline on a blank site"}</p>
     <h1 class="hero-title">Understand the models.<br>Build with them.<br>Use them well.</h1>
     <p class="hero-lede">Key concepts of applied AI, synthesised from courses, papers and videos.</p>
@@ -139,6 +149,8 @@ page-layout: full
     {path_html}
   </div>
 </section>
+
+{HOME_MAP}
 ```
 """)
     config = yaml.safe_load(git_file(site_repo, "_quarto.yml"))
@@ -152,7 +164,7 @@ page-layout: full
     web["navbar"]["left"] = navbar
     web["sidebar"] = sidebars
     config["format"]["html"]["include-after-body"] = list(config["format"]["html"].get("include-after-body", [])) \
-        + ["_includes/sketch.html"]
+        + [f"_includes/{include}" for include in INCLUDES]
     (out / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
     if not render:
         return True, ""

@@ -29,7 +29,7 @@ from .adapters import ADAPTERS
 from .judges import critical, found, issues_block, normalise, ocr_text, parse_json, verify
 from .llm import call, call_batch, call_batch_many, cost, key, parts_from_source
 from . import prompts
-from .prompts import PAGE_HEADER, SITE_SKETCH, SKETCH
+from .prompts import PAGE_HEADER, SKETCH
 from .prompts import CLUSTER_CONCEPTS, EXTRACT_CONCEPTS, FIX, JUDGE, PLAN_PAGES, READ_LESSON, SECOND_PASS, WRITE_PAGE
 from .writer import build_site, code_checks, page_file, page_units, units_text, writer_input
 from .plan import label, make_plan, render_md
@@ -576,26 +576,6 @@ def page_sketches(folder: Path, pages: list, drafts: dict, headers: dict, only: 
     return {p["path"]: cache.get(digest[p["path"]]) for p in pages}, costs
 
 
-def site_sketch(folder: Path, taxonomy: dict, pages: list) -> tuple[dict | None, list]:
-    """The home page sketch: the whole site at a glance (Sonnet), cached by the list of pages."""
-    listing = json.dumps({"tracks": [{"title": t["title"], "sections": [s["title"] for s in t["sections"]]}
-                                     for t in taxonomy["tracks"]],
-                          "pages": [{"title": p["title"], "section": p["section"]} for p in pages]}, ensure_ascii=False)
-    digest = hashlib.sha256(listing.encode()).hexdigest()
-    path = folder / "site_sketch.json"
-    if path.exists() and json.loads(path.read_text()).get("digest") == digest:
-        return json.loads(path.read_text())["sketch"], []
-    provider, model, *options = CONFIG["nodes"]["page_sketch"]
-    text, usage = call_batch(model, key(provider), [("text", listing)], SITE_SKETCH, options[0] if options else None)
-    sketch = parse_json(text)
-    path.write_text(json.dumps({"digest": digest, "sketch": sketch}, indent=1, ensure_ascii=False))
-    now = datetime.now().astimezone()
-    return sketch, [{"node": "site_sketch", "unit": "home", "provider": provider, "model": model,
-                     "tokens_in": usage.get("input_tokens", 0), "tokens_out": usage.get("output_tokens", 0),
-                     "cost_usd": cost(provider, model, usage, CONFIG["prices"], now) or 0.0,
-                     "at": now.isoformat(timespec="seconds")}]
-
-
 def render_site(state: RunState) -> dict:
     """Pages assembled (front matter and Sources by code), rendered in a test site, report written."""
     folder = OUTPUT / "runs" / state["thread"]
@@ -613,10 +593,9 @@ def render_site(state: RunState) -> dict:
     ok, log = build_site(folder, pages, files, sections)
     sources = yaml.safe_load(Path(state["sources_file"]).read_text())["site"]
     taxonomy = yaml.safe_load((Path(state["sources_file"]).parent / sources["taxonomy"]).read_text())
-    home_sketch, home_costs = site_sketch(folder, taxonomy, pages)
-    header_costs += home_costs
+    # The home page no longer gets an LLM sketch: its watercolour map is drawn from the notes index (site-map.html).
     build_preview(folder / "preview", taxonomy, pages, files,                 # the final site's look (preview.py)
-                  (Path(state["sources_file"]).parent / sources["path"]).resolve(), home_sketch)
+                  (Path(state["sources_file"]).parent / sources["path"]).resolve())
     unresolved = {path: critical(i) for path, i in state["page_issues"].items() if critical(i)}
     costs = state.get("costs", []) + header_costs
     by_node: dict = {}

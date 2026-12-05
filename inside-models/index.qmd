@@ -40,32 +40,9 @@ listing:
 []{.topic-stats data-stat="topic" data-topic="inside-models"}
 :::
 
-::: {.track-cards}
-::: {.t-llms}
-[**1.1 How LLMs work** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="how-llms-work"}](#track-how-llms-work)
-:::
-::: {.t-llms}
-[**1.2 Training & adaptation** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="training-adaptation"}](#track-training-adaptation)
-:::
-::: {.t-llms}
-[**1.3.1 Unstructured data** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="foundation-model-map/unstructured"}](#track-foundation-model-map-unstructured)
-:::
-::: {.t-llms}
-[**1.3.2 Structured data: tabular** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="foundation-model-map/tabular"}](#track-foundation-model-map-tabular)
-:::
-::: {.t-llms}
-[**1.3.3 Structured data: time series** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="foundation-model-map/time-series"}](#track-foundation-model-map-time-series)
-:::
-::: {.t-llms}
-[**1.3.4 Structured data: event sequences** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="foundation-model-map/event-sequences"}](#track-foundation-model-map-event-sequences)
-:::
-::: {.t-llms}
-[**1.3.5 Structured data: relational / graph** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="foundation-model-map/relational"}](#track-foundation-model-map-relational)
-:::
-::: {.t-llms}
-[**1.4 Choosing a model** []{.tc-stat data-stat="summary" data-topic="inside-models" data-section="choosing-a-model"}](#track-choosing-a-model)
-:::
-:::
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="inside-models" data-root="../"></div></section>
+```
 
 ## 1.1 How LLMs work {#track-how-llms-work .group-title data-folder="how-llms-work"}
 

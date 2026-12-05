@@ -15,17 +15,9 @@ page-layout: full
 []{.topic-stats data-stat="topic" data-topic="ground-with-data"}
 :::
 
-::: {.track-cards}
-::: {.t-tools}
-[**2.1 Prompt & context engineering** []{.tc-stat data-stat="summary" data-topic="ground-with-data" data-section="prompt-context"}](#track-prompt-context)
-:::
-::: {.t-tools}
-[**2.2 RAG foundations** []{.tc-stat data-stat="summary" data-topic="ground-with-data" data-section="rag-foundations"}](#track-rag-foundations)
-:::
-::: {.t-tools}
-[**2.3 Advanced RAG** []{.tc-stat data-stat="summary" data-topic="ground-with-data" data-section="advanced-rag"}](#track-advanced-rag)
-:::
-:::
+```{=html}
+<section class="wmap-section"><div class="wmap" data-site-map="ground-with-data" data-root="../"></div></section>
+```
 
 ## 2.1 Prompt & context engineering {#track-prompt-context .group-title .planned data-folder="prompt-context"}
 
