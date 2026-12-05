@@ -1,0 +1,201 @@
+---
+title: KV cache for real-time TabPFN inference
+subtitle: Caching TabPFN's training context to speed up repeated real-time predictions.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-8
+  title: KV cache for repeated inference with TabPFN
+  source: L01
+  segments:
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-1
+  title: KV cache for TabPFN inference
+  source: L05
+  segments:
+  - S2
+  - S4
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-2
+  title: Inference without the KV cache
+  source: L05
+  segments:
+  - S2
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-5
+  title: Cache build cost at fit time
+  source: L05
+  segments:
+  - S5
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-3
+  title: When to use or skip the KV cache
+  source: L05
+  segments:
+  - S5
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-4
+  title: Model prediction time vs whole request time
+  source: L05
+  segments:
+  - S8
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-6
+  title: 'Single-request comparison: uncached vs cached'
+  source: L05
+  segments:
+  - S8
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-7
+  title: Cached and uncached predictions match
+  source: L05
+  segments:
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-8
+  title: Repeated-request latency benchmark
+  source: L05
+  segments:
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-05-real-time-inference-with-the-kv-cache-9
+  title: Synthetic classification dataset for the KV cache notebook
+  source: L05
+  segments:
+  - S7
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L05
+  platform: DeepLearning.AI
+  title: real time inference with the kv cache
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 05-real-time-inference-with-the-kv-cache
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/9i08ms/real-time-inference-with-the-kv-cache
+order: 11
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;KV cache: read the table once&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 150, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 318, &quot;text&quot;: &quot;fixed training table&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 215], &quot;to&quot;: [360, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 300, &quot;y&quot;: 185, &quot;text&quot;: &quot;fit once&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 370, &quot;y&quot;: 150, &quot;w&quot;: 150, &quot;h&quot;: 130, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 445, &quot;y&quot;: 318, &quot;text&quot;: &quot;TabPFN&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [530, 215], &quot;to&quot;: [640, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 650, &quot;y&quot;: 165, &quot;w&quot;: 130, &quot;h&quot;: 100, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 715, &quot;y&quot;: 222, &quot;text&quot;: &quot;KV cache&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 300, &quot;y&quot;: 255, &quot;text&quot;: &quot;4.61 s → 10.54 s&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 715, &quot;y&quot;: 318, &quot;text&quot;: &quot;stored in memory&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 90, &quot;y&quot;: 440, &quot;text&quot;: &quot;new query&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [160, 440], &quot;to&quot;: [640, 290], &quot;bend&quot;: 0.2, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [790, 215], &quot;to&quot;: [880, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 900, &quot;y&quot;: 180, &quot;text&quot;: &quot;prediction&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 440, &quot;text&quot;: &quot;9.6× model&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 600, &quot;y&quot;: 490, &quot;text&quot;: &quot;2.5× whole request&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 510, &quot;text&quot;: &quot;only for repeated queries&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Encode the fixed training table once into a KV cache, then every later query is predicted much faster, at the price of a slower fit.&quot;}"></div><figcaption>Encode the fixed training table once into a KV cache, then every later query is predicted much faster, at the price of a slower fit.</figcaption></figure>
+```
+
+::: {.in30}
+- The KV cache encodes the fixed training table once, so each later query reuses stored keys and values instead of re-reading the whole table.
+- The cache makes fit slower (4.61 s to 10.54 s in the measured run) because fit now builds it; you pay this once per fixed context.
+- Model prediction got about 9.6× faster and the whole request about 2.5× faster; use it for repeated real-time queries, not one-shot batch runs.
+:::
+
+::: {.concepts}
+::: {.concept}
+`KV cache`
+
+Stored key and value representations of the fixed training context, built once and reused for later predictions.
+:::
+::: {.concept}
+`Training context`
+
+The labelled training rows TabPFN reads alongside each new query, rather than weights learned from them.
+:::
+::: {.concept}
+`fit_mode`
+
+The classifier setting that turns the cache on, via the value "fit_with_cache".
+:::
+::: {.concept}
+`Model prediction vs whole request`
+
+Model prediction is the time TabPFN spends predicting alone; whole request also includes overhead such as networking.
+:::
+:::
+
+A KV cache lets TabPFN read its training table once and reuse what it learned from it for every later prediction. Think of a fraud check on each card payment, a price quote on each new listing, or a risk score each time a patient record arrives. In all three, the training data stays put while queries keep coming. This page explains what the cache stores, what it costs, when it pays off, and what a benchmark shows.
+
+## Why does TabPFN repeat work?
+
+TabPFN uses the training data as context. It does not learn weights from your table and then forget it. At prediction time, it reads the labelled rows and the new row together.
+
+Here is the problem. If you send ten thousand requests against the same training table, the model reads that table ten thousand times. The context never changes, yet each request pays to process it again.
+
+## What does the KV cache store?
+
+A key-value (KV) cache removes that repetition. The model processes the fixed training context once. It keeps the resulting key and value representations in memory. Each later query reuses them instead of rebuilding them from the training table.
+
+Think of it as a reference book you annotate once. After that, you consult your notes and skip rereading the whole book.
+
+The cache is not free of computation per query. Each new row still goes through the model to produce a prediction. What disappears is the repeated work on the context.
+
+The cache is turned on through the classifier's fit_mode setting, and the fit call builds the cache.
+
+## A worked scenario: three requests
+
+Take a small training table with four rows and three features: age, sex and cholesterol, plus a target. The first rows read 63/1/233 with target 0, 37/1/250 with target 0, 41/0/204 with target 1, and 56/1/236 with target 0. Three queries arrive one after another: 57/0/354, then 44/1/263, then 52/1/199. Their targets are unknown.
+
+**Without the cache (default mode).** Each request runs a full forward pass over the four training rows plus the query. The predictions are 1, 0 and 0. The query changes each time. The training table does not. So three forward passes re-read the same context, and most of the work is redundant.
+
+**With the cache.** Step one: the table is read once and encoded into keys and values held in memory. Step two: each query passes through a cached forward pass that reads those stored values. The predictions are the same, but the encoding happened once, followed by cheap reads.
+
+## What does the cache cost?
+
+Notice where the time moves. With the cache on (fit_mode set to "fit_with_cache"), the fit call gets slower, because fit now builds the cache. In the measured run, fit took 4.61 s without the cache and 10.54 s with it. That is roughly 6 seconds more.
+
+This preparation is exactly what speeds up later predictions. You pay it once per fixed context.
+
+## What does it buy you?
+
+A single fit-and-predict comparison, on a synthetic classification set, gives this picture:
+
+| | fit (s) | total predict (s) | model predict (s) |
+|---|---|---|---|
+| no cache (preprocessing only) | 4.61 | 5.94 | 3.54 |
+| KV cache | 10.54 | 3.76 | 1.09 |
+
+The dataset had 30,000 samples and 20 features, of which 10 were informative and 5 redundant. It was split into 20,000 training rows and 10,000 test rows, stratified on the target.
+
+Does the cache change the answers? Not in this example. The largest difference between cached and uncached predicted probabilities was 0.0000, and the cached run scored a test AUC of 0.996. Here the cache is a speed optimisation over the same context, not a change to the model's predictions.
+
+That table is a sample of one, though. Repeated queries are the case that matters for real-time use.
+
+## What happens over repeated requests?
+
+A benchmark ran 20 queries of 1,000 rows each, with and without the cache. It reports medians and the 25th and 75th percentiles. A flag controls whether the benchmark runs live: when set to True, it runs on both the uncached and cached classifiers. Otherwise a precomputed result is shown.
+
+| Timing (ms) | Median | 25th pct | 75th pct |
+|---|---|---|---|
+| Model prediction, no cache | 2625 | 2609 | 2642 |
+| Model prediction, KV cache | 272 | 270 | 276 |
+| Whole request, no cache | 3853 | 3827 | 3889 |
+| Whole request, KV cache | 1524 | 1482 | 1584 |
+
+The ratios of the medians are 9.63× for model prediction and 2.53× for the whole request.
+
+## Why are the two speedups different?
+
+Two timings are worth separating.
+
+- **Model prediction** (server prediction time) is the time TabPFN spends generating predictions alone.
+- **Whole request** is the total time of the call. It adds overhead such as networking.
+
+The cache only shortens the model's own computation. Overhead stays the same. So the model-prediction gain (about 9.6×) is more extreme than the whole-request gain (about 2.5×). The second is still a significant latency gain.
+
+## When should you use it?
+
+The decision is about reuse. How many predictions will you make from the same context before replacing it? More predictions give more chances to recover the build cost.
+
+| Use the cache when | Skip the cache when |
+|---|---|
+| Requests are repeated | The workflow is batch: all test rows are predicted in one go, so the training data is processed only once and there is nothing to save |
+| Latency matters (real-time use) | The training set changes often or is used only once, so rebuilding caches could outweigh the benefit |
+| The training context is fixed or changes slowly | |
+
+## The catch and the takeaway
+
+The catch is the up-front cost. Fit is slower with the cache, and a context that keeps changing forces you to pay that cost again and again. In the benchmark, the gain in whole-request time is also much smaller than the gain in model time, because overhead remains. Timings will also vary from run to run, though they should stay in the same range.
+
+Takeaway: many predictions on the same training set? Cache it. One-shot batch run or a training set that keeps changing? Leave it off.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [Real time inference with the kv cache](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/9i08ms/real-time-inference-with-the-kv-cache)
