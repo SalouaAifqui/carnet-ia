@@ -1,0 +1,170 @@
+---
+title: Embeddings of customers and their uses
+subtitle: How customer embeddings support look-alike search, fraud detection and shared models.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-7
+  title: 'Embedding space: customers as points'
+  source: YouTube
+  segments:
+  - S15
+  - S16
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-8
+  title: Distance from a customer's usual self as a stolen-card signal
+  source: YouTube
+  segments:
+  - S17
+  - S19
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-9
+  title: One shared encoder with small task heads
+  source: YouTube
+  segments:
+  - S18
+  - S19
+  - S20
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-3
+  title: Augmenting existing ML models with transaction embeddings
+  source: NVIDIA blueprint
+  segments:
+  - S1
+  - S2
+  - S3
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-10
+  title: Application scenarios for transaction foundation models
+  source: NVIDIA blueprint
+  segments:
+  - S1
+  - S2
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-11
+  title: Adapting transaction foundation models via APIs or fine-tuning
+  source: NVIDIA blueprint
+  segments:
+  - S1
+sources:
+- label: YouTube
+  platform: YouTube · AI in 60 Seconds
+  title: 'TFM #1: What is a transaction foundation model? Payments read like words'
+  course: null
+  lesson: null
+  url: https://www.youtube.com/watch?v=tpDaJpYkxjg
+- label: NVIDIA blueprint
+  platform: build.nvidia.com
+  title: Build Your Own Transaction Foundation Model Blueprint by NVIDIA | NVIDIA NIM
+  course: null
+  lesson: null
+  url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
+order: 18
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;One embedding, many uses&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 200, &quot;w&quot;: 150, &quot;h&quot;: 120, &quot;rows&quot;: 5, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 350, &quot;text&quot;: &quot;customer history&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [210, 260], &quot;to&quot;: [300, 260], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 310, &quot;y&quot;: 200, &quot;w&quot;: 150, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 385, &quot;y&quot;: 350, &quot;text&quot;: &quot;shared encoder&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [470, 260], &quot;to&quot;: [550, 260], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 620, &quot;y&quot;: 235, &quot;text&quot;: &quot;256 numbers&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 550, &quot;y&quot;: 255, &quot;w&quot;: 140, &quot;h&quot;: 40, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 620, &quot;y&quot;: 325, &quot;text&quot;: &quot;embedding&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [700, 250], &quot;to&quot;: [790, 130], &quot;bend&quot;: -0.2, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [700, 275], &quot;to&quot;: [790, 275], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [700, 300], &quot;to&quot;: [790, 420], &quot;bend&quot;: 0.2, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 800, &quot;y&quot;: 120, &quot;text&quot;: &quot;look-alikes&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 800, &quot;y&quot;: 285, &quot;text&quot;: &quot;fraud: own baseline&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 800, &quot;y&quot;: 430, &quot;text&quot;: &quot;small heads&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 150, &quot;y&quot;: 470, &quot;r&quot;: 22, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [175, 470], &quot;to&quot;: [270, 470], &quot;bend&quot;: -0.3, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 300, &quot;y&quot;: 470, &quot;r&quot;: 22, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 225, &quot;y&quot;: 520, &quot;text&quot;: &quot;jump = alert&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 560, &quot;y&quot;: 490, &quot;text&quot;: &quot;beats current models? untested&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A customer history is encoded once into an embedding that serves look-alike search, fraud detection against one&#x27;s own baseline and many small heads, though its edge over current models is still untested.&quot;}"></div><figcaption>A customer history is encoded once into an embedding that serves look-alike search, fraud detection against one&#x27;s own baseline and many small heads, though its edge over current models is still untested.</figcaption></figure>
+```
+
+::: {.in30}
+- A customer embedding is a list of numbers summarising behaviour, so similar customers land near each other.
+- Fraud is flagged by **deviation from the customer's own baseline**, not from the behaviour of everyone else.
+- One shared encoder can feed many small heads, but whether it beats your current models is **untested** and must be checked on your own tasks.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Customer embedding`
+
+A list of numbers that summarises how one customer behaves, read as a position in a space.
+:::
+::: {.concept}
+`Look-alikes`
+
+Customers whose embeddings sit nearest to a known customer's, found by measuring closeness rather than writing rules.
+:::
+::: {.concept}
+`Head`
+
+A compact model that reads the shared embedding and outputs one answer, such as fraud risk or churn.
+:::
+::: {.concept}
+`Deviation from own baseline`
+
+Fraud signal that asks whether behaviour is unusual for this specific customer, not for everyone.
+:::
+::: {.concept}
+`Encoder`
+
+The model trained once on customer histories to produce the shared embedding, requiring no labels.
+:::
+:::
+
+A customer embedding is a list of numbers that summarises how one customer behaves. Two commuters who tap the same transit card at the same hours end up with similar lists. A family that buys groceries every weekend gets a very different one. Once you have these numbers, you can measure distance between customers, spot a card in the wrong hands, and feed many models from a single representation.
+
+## What does it mean to treat a customer as a point?
+
+Take each customer's embedding and read it as a position in a space. Customers with similar habits land near each other. Groups form without any labels.
+
+Picture a sketch of that space squeezed into three dimensions. It is only a sketch, since the real embedding has many more numbers. In it, you might see clusters you could name: Commuters, Online Gamers, Family Grocery, Frequent Travellers and Small Businesses. Nobody told the model what these groups are. The names are ours, added after the fact.
+
+Distance then becomes a tool. Pick one known customer, say a Family Grocery customer. Its eight nearest points are its "8 nearest look-alikes". You found them with no rule written, only by measuring closeness.
+
+## How can distance reveal a stolen card?
+
+Think of each customer's embedding as a home address. Usually it stays in the same neighbourhood. When it moves far away, something changed.
+
+Here is a worked scenario. Maya's usual position sits inside the Commuters cluster. Then someone else starts using her card. The new behaviour looks nothing like hers, so her point jumps. In the example, the intruder's activity lands at the edge of the Frequent Travellers cluster. The readout "distance from own usual self" reads 37.0.
+
+Notice what the signal compares. It does not ask whether the behaviour is unusual for everyone. It asks whether it is unusual for this customer. That is a deviation from the entity's own baseline.
+
+## How do many tasks share one embedding?
+
+A bank can train one encoder on customer histories and put a small head on top for each task. A head is a compact model that reads the embedding and outputs one answer. Typical tasks are fraud, credit risk and churn. Illustrative outputs would be a fraud risk of 0.07, a credit risk score of 0.82 and a churn probability of 0.21.
+
+The setup works in two stages:
+
+1. The encoder is trained once. This takes GPU-days and needs no labels.
+2. The embedding, 256 numbers per customer, is computed once.
+
+Each new product then trains only its own head. The shared encoder stays as it is. Each head costs hours and one label set.
+
+Here are six heads on one history:
+
+| Head | Model type | Purpose |
+|---|---|---|
+| Fraud | MLP | Deviation from this entity's own baseline |
+| Credit risk | GBM | Affordability and volatility, from cash-flow rhythm |
+| Personalization | kNN | Offers timed to the habit, not the segment |
+| Recommendation | MLP | Next-merchant likelihood from the arc |
+| Loyalty | rule | Habit strength, per merchant |
+| Retention | GBM | The expected next event stops happening |
+
+Notice that the heads do not need to be alike. Some are neural networks, some are tree ensembles, one is a nearest-neighbour search and one is a plain rule.
+
+## Can embeddings improve models you already have?
+
+Yes. You do not have to replace your current models. NVIDIA's transaction foundation model blueprint describes feeding the embeddings it produces as features into existing machine learning models. The aim is to boost accuracy or reduce false positives. The blueprint lists this augmentation as a key feature. In its architecture, the extracted embeddings feed downstream use cases such as fraud detection. It also notes that the interconnected nature of the embeddings lets them serve a variety of use cases.
+
+## Where are these models applied?
+
+The blueprint names these scenarios:
+
+- improving checkout conversion;
+- dynamic risk scoring;
+- fraud detection;
+- personalization, and other use cases.
+
+Its domains are payments, banking and capital markets. It adds that the principles apply to any industry with tabular datasets. It gives scenarios only, not worked examples.
+
+## Do you have to start from scratch?
+
+No. According to the blueprint, developers can adapt the models to a specific use case through APIs or fine-tuning pipelines. Checkout conversion and dynamic risk scoring are given as examples. Its example of fine-tuning uses the NVIDIA NeMo framework.
+
+## What is the catch?
+
+The reuse of one encoder across many tasks is a hypothesis, and it has not been measured yet. The three-dimensional picture of clusters is an illustration, not proof that real embeddings separate so neatly. The illustrative head outputs are not results. The blueprint's application scenarios come without worked examples.
+
+Takeaway: compute a customer embedding once, then use it three ways. Measure distance for look-alikes, track distance from a customer's own baseline for fraud, and feed it to small heads or existing models. Before you rely on it, test whether the shared encoder beats your current models on your own tasks.
+
+## Sources {.sources}
+
+- [TFM #1: What is a transaction foundation model? Payments read like words](https://www.youtube.com/watch?v=tpDaJpYkxjg), YouTube · AI in 60 Seconds
+- [Build Your Own Transaction Foundation Model Blueprint by NVIDIA](https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model), build.nvidia.com
