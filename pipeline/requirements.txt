@@ -10,3 +10,5 @@ beautifulsoup4
 langgraph
 langgraph-checkpoint-sqlite
 rapidfuzz
+pypdf                       # PDF sources
+cairosvg                    # SVG figures on any system (needs the cairo library: brew install cairo)

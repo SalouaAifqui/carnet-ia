@@ -7,6 +7,8 @@
 Videos (DeepLearning.AI lessons, YouTube): one segment per slide or screen, its image and what is
 said while it is shown. Articles (web pages, arXiv): one segment per section, its text and figures.
 Adding a kind of source = adding an adapter here; nothing after step 1 changes.
+PDF files (a paper, a report) go through `article`, which recognises them by their content.
+The type of a source can be left out of sources.yaml: `detect_type` finds it from the URL.
 """
 from __future__ import annotations
 
@@ -28,6 +30,22 @@ from .frames import chapters, mmss
 
 SKIP_SECTIONS = re.compile(r"^(\d+\s+)?(references|bibliography|instructions for reporting errors|"
                            r"terms of use|license)\b", re.I)
+
+
+def detect_type(url: str) -> str:
+    """The adapter for a URL when sources.yaml gives no type."""
+    host = urllib.parse.urlparse(url).netloc.lower()
+    if host.endswith("youtube.com") or host == "youtu.be":
+        return "youtube"
+    if host == "learn.deeplearning.ai" and "/courses/" in url:
+        return "deeplearning_ai"
+    return "article"                                        # web pages, arXiv, PDF files
+
+
+def subtitle_preference(language: str | None) -> list[str]:
+    """Subtitles in the video's own language first (an automatic translation is worse), then English, then French."""
+    lang = (language or "en")[:2].lower()
+    return list(dict.fromkeys([lang, f"{lang}-orig", "en", "en-orig", "fr", "fr-orig"]))
 
 
 def write_source(folder: Path, meta: dict, segments: list[dict]) -> dict:
@@ -80,8 +98,11 @@ def deeplearning_ai(entry: dict, config: dict) -> list[dict]:
 def youtube(entry: dict, config: dict) -> list[dict]:
     """A YouTube video: the video (1080p at most), English subtitles (automatic if needed), chapters."""
     from .__main__ import run_lesson
-    info = json.loads(subprocess.run([sys.executable, "-m", "yt_dlp", "--skip-download", "--dump-json",
-                                      entry["url"]], capture_output=True, text=True, check=True).stdout)
+    found = subprocess.run([sys.executable, "-m", "yt_dlp", "--skip-download", "--dump-json", "--no-playlist",
+                            entry["url"]], capture_output=True, text=True)
+    if found.returncode:
+        raise StepError("YouTube refused or did not find the video: " + found.stderr.strip()[-300:])
+    info = json.loads(found.stdout)
     name = f"{info['id']}-{slug(info['title'])[:60]}"
     folder = cfg.lesson_dir(config, "youtube", name)
     folder.mkdir(parents=True, exist_ok=True)
@@ -89,10 +110,20 @@ def youtube(entry: dict, config: dict) -> list[dict]:
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     if not (folder / "lesson.mp4").exists():
         print(f"  downloading {info['title']}…")
-        subprocess.run([sys.executable, "-m", "yt_dlp", entry["url"], "-f", "bv*[height<=1080]+ba/b[height<=1080]",
-                        "--merge-output-format", "mp4", "--write-subs", "--write-auto-subs", "--sub-langs", "en",
-                        "--sub-format", "vtt", "--no-playlist", "--no-progress",
-                        "-o", str(folder / "lesson.%(ext)s")], check=True, capture_output=True)
+        got = subprocess.run([sys.executable, "-m", "yt_dlp", entry["url"], "-f", "bv*[height<=1080]+ba/b[height<=1080]",
+                              "--merge-output-format", "mp4", "--write-subs", "--write-auto-subs",
+                              "--sub-langs", ",".join(subtitle_preference(info.get("language"))), "--sub-format", "vtt", "--no-playlist",
+                              "--no-progress", "-o", str(folder / "lesson.%(ext)s")], capture_output=True, text=True)
+        if got.returncode or not (folder / "lesson.mp4").exists():
+            raise StepError("The video could not be downloaded: " + got.stderr.strip()[-300:])
+        subtitles = {p.name[len("lesson."):-len(".vtt")]: p for p in folder.glob("lesson.*.vtt")}
+        best = next((subtitles[lang] for lang in subtitle_preference(info.get("language")) if lang in subtitles), None)
+        if not best:
+            (folder / "lesson.mp4").unlink()                # so that a later run tries again
+            raise StepError("This video has no subtitles in its language, English or French (not even automatic "
+                            "ones): nothing to transcribe from.")
+        if best.name != "lesson.en.vtt":                    # the next steps read lesson.en.vtt, whatever its language
+            best.replace(folder / "lesson.en.vtt")
         chapter_list = info.get("chapters") or []
         (folder / "chapters.vtt").write_text("WEBVTT\n\n" + "".join(
             f"{_ts(c['start_time'])} --> {_ts(c['end_time'])}\n{c['title']}\n\n" for c in chapter_list))
@@ -130,7 +161,25 @@ def article(entry: dict, config: dict) -> list[dict]:
     if folder.exists():
         shutil.rmtree(folder)
     figures.mkdir(parents=True)
-    page = _get(url).decode("utf-8", "replace")
+    arxiv = re.match(r"https?://arxiv\.org/(?:abs|pdf)/([0-9.]+(?:v\d+)?)", url)
+    if arxiv:                                   # the HTML version keeps sections and figures, the PDF does not
+        try:
+            html_url = f"https://arxiv.org/html/{arxiv.group(1)}"
+            _get(html_url)
+        except Exception:
+            html_url = None
+        if html_url:
+            shutil.rmtree(folder)
+            unit = article({**entry, "url": html_url}, config)[0]
+            source = Path(unit["folder"]) / "source.json"       # keep the URL of sources.yaml (labels, publisher)
+            data = json.loads(source.read_text())
+            data["meta"]["url"] = unit["meta"]["url"] = url
+            source.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+            return [unit]
+    raw = _get(url)
+    if raw[:5] == b"%PDF-":
+        return [_pdf(raw, url, host, folder)]
+    page = raw.decode("utf-8", "replace")
     soup = BeautifulSoup(page, "html.parser")
     title = (soup.title.string or url).strip() if soup.title else url
     markdown = soup.find("link", rel="alternate", type="text/markdown")
@@ -142,6 +191,28 @@ def article(entry: dict, config: dict) -> list[dict]:
     segments = [s for s in segments if s["text"].strip() or s["images"]]
     meta = {"type": "article", "platform": host, "url": url, "course": None, "lesson": None, "title": title}
     return [write_source(folder, meta, segments)]
+
+
+def _pdf(data: bytes, url: str, host: str, folder: Path) -> dict:
+    """A PDF: one segment per page, its text only (figures are not extracted); the references and
+    what follows them are left out."""
+    import io
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(data))
+    segments = []
+    for n, page in enumerate(reader.pages, 1):
+        text = page.extract_text() or ""
+        stop = re.search(r"^\s*(\d+\s+)?(references|bibliography)\s*$", text, re.I | re.M)
+        if stop:
+            text = text[:stop.start()]
+        if text.strip():
+            segments.append({"start": None, "title": f"Page {n}", "images": [], "text": text.strip(), "kind": "text"})
+        if stop:
+            break
+    title = ((reader.metadata or {}).get("/Title") or next((l.strip() for s in segments[:1]
+                                                             for l in s["text"].splitlines() if l.strip()), url))
+    meta = {"type": "article", "platform": host, "url": url, "course": None, "lesson": None, "title": str(title)[:200]}
+    return write_source(folder, meta, segments)
 
 
 def _markdown_sections(text: str, base: str, figures: Path) -> list[dict]:
@@ -205,7 +276,8 @@ def _html_sections(soup: BeautifulSoup, base: str, figures: Path) -> list[dict]:
 
 
 def _save_figure(url: str, figures: Path) -> str | None:
-    """Download a figure as PNG (SVG rendered with macOS Quick Look), white margins cropped."""
+    """Download a figure as PNG, white margins cropped. SVG figures are rendered with cairosvg (any
+    system, needs the cairo library) or else macOS Quick Look; without either they are left out."""
     if url.startswith("data:") or re.search(r"logo|icon", url, re.I):
         return None
     n = len(list(figures.glob("fig_*.png"))) + 1
@@ -217,12 +289,18 @@ def _save_figure(url: str, figures: Path) -> str | None:
     if url.split("?")[0].endswith(".svg") or data.lstrip()[:5] in (b"<?xml", b"<svg "):
         svg = figures / f"fig_{n:02d}.svg"
         svg.write_bytes(data)
-        subprocess.run(["qlmanage", "-t", "-s", "1600", "-o", str(figures), str(svg)], capture_output=True)
-        rendered = figures / f"fig_{n:02d}.svg.png"
-        if not rendered.exists():
-            return None
-        rendered.rename(target)
+        try:
+            import cairosvg
+            cairosvg.svg2png(bytestring=data, write_to=str(target), output_width=1600)
+        except Exception:                                   # no cairo here: try macOS Quick Look
+            subprocess.run(["qlmanage", "-t", "-s", "1600", "-o", str(figures), str(svg)], capture_output=True)
+            rendered = figures / f"fig_{n:02d}.svg.png"
+            if rendered.exists():
+                rendered.rename(target)
         svg.unlink()
+        if not target.exists():
+            print(f"    figure left out (SVG and no renderer): {url}")
+            return None
     else:
         raw = figures / f"fig_{n:02d}.raw"
         raw.write_bytes(data)
