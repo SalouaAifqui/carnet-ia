@@ -86,12 +86,11 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
                                          + "---" + body)
             by_group.setdefault(p["section"], []).append(p)
 
-    navbar, sidebars, steps = [], [], []
-    for number, track in enumerate(tracks, 1):
+    navbar, sidebars = [], []
+    for track in tracks:
         tid = track["id"]
         colour = COLOURS.get(tid, ("t-llms", ""))[0]
         navbar.append({"href": f"{tid}/index.qmd", "text": track["title"]})
-        steps.append((number, track, colour))
         listings, body, side = [], [], [f"{tid}/index.qmd"]
         for group, parent in leaf_groups(track):
             folder = group["folder"][len(tid) + 1:]
@@ -120,13 +119,6 @@ def build_preview(out: Path, taxonomy: dict, pages: list[dict], files: dict, sit
             f"[]{{.topic-stats data-stat=\"topic\" data-topic=\"{tid}\"}}\n:::\n\n"
             f"{topic_map(tid)}\n\n" + "\n".join(body))
 
-    path_html = "\n".join(
-        f'<a class="lp-step {c}" href="{t["id"]}/index.html"><span class="lp-n">{n}</span>'
-        f'<span class="lp-text"><span class="lp-name">{html.escape(t["title"])}</span>'
-        f'<span class="lp-desc">{html.escape(", ".join(s["title"] for s in t["sections"][:3]))}</span></span>'
-        f'<span class="lp-stat" data-stat="summary" data-topic="{t["id"]}"></span></a>'
-        + ('<div class="lp-link" aria-hidden="true"></div>' if n < len(steps) else "")
-        for n, t, c in steps)
     (out / "index.qmd").write_text(f"""---
 pagetitle: "{"Carnet IA" if publish else "Carnet IA · preview"}"
 body-classes: home
@@ -136,13 +128,6 @@ page-layout: full
 ---
 
 ```{{=html}}
-<section class="home-hero">
-  <div class="learning-path" aria-labelledby="lp-label">
-    <p class="lp-label" id="lp-label">The learning path</p>
-    {path_html}
-  </div>
-</section>
-
 {HOME_MAP}
 ```
 """)

@@ -7,18 +7,6 @@ page-layout: full
 ---
 
 ```{=html}
-<section class="home-hero">
-  <div class="learning-path" aria-labelledby="lp-label">
-    <p class="lp-label" id="lp-label">The learning path</p>
-    <a class="lp-step t-llms" href="inside-models/index.html"><span class="lp-n">1</span><span class="lp-text"><span class="lp-name">Inside Models</span><span class="lp-desc">How LLMs work, Training &amp; adaptation, Foundation model map</span></span><span class="lp-stat" data-stat="summary" data-topic="inside-models"></span></a><div class="lp-link" aria-hidden="true"></div>
-<a class="lp-step t-tools" href="ground-with-data/index.html"><span class="lp-n">2</span><span class="lp-text"><span class="lp-name">Ground with Data</span><span class="lp-desc">Prompt &amp; context engineering, RAG foundations, Advanced RAG</span></span><span class="lp-stat" data-stat="summary" data-topic="ground-with-data"></span></a><div class="lp-link" aria-hidden="true"></div>
-<a class="lp-step t-agents" href="build-agents/index.html"><span class="lp-n">3</span><span class="lp-text"><span class="lp-name">Build Agents</span><span class="lp-desc">Foundations, Tools &amp; protocols, Skills</span></span><span class="lp-stat" data-stat="summary" data-topic="build-agents"></span></a><div class="lp-link" aria-hidden="true"></div>
-<a class="lp-step t-eval" href="measure/index.html"><span class="lp-n">4</span><span class="lp-text"><span class="lp-name">Measure What Matters</span><span class="lp-desc">Evaluating LLMs, Evaluating RAG, Evaluating agents</span></span><span class="lp-stat" data-stat="summary" data-topic="measure"></span></a><div class="lp-link" aria-hidden="true"></div>
-<a class="lp-step t-guardrails" href="ship/index.html"><span class="lp-n">5</span><span class="lp-text"><span class="lp-name">Ship with Guardrails</span><span class="lp-desc">Guardrails, Security, LLMOps</span></span><span class="lp-stat" data-stat="summary" data-topic="ship"></span></a><div class="lp-link" aria-hidden="true"></div>
-<a class="lp-step t-daily" href="toolbox/index.html"><span class="lp-n">6</span><span class="lp-text"><span class="lp-name">Toolbox</span><span class="lp-desc">Frameworks, Observability, Protocols &amp; SDK</span></span><span class="lp-stat" data-stat="summary" data-topic="toolbox"></span></a>
-  </div>
-</section>
-
 <section class="wmap-section" id="map" aria-label="Map of the notebook">
   <div class="wmap" data-site-map data-root=""></div>
 </section>
