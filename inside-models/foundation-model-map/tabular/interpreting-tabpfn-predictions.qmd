@@ -1,0 +1,233 @@
+---
+title: Interpreting TabPFN predictions
+subtitle: Three SHAP and partial dependence tools for explaining TabPFN heart-disease predictions.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-2
+  title: SHAP values and the waterfall plot for a single prediction
+  source: L04
+  segments:
+  - S3
+  - S10
+  - S12
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-3
+  title: 'Example: explaining the highest-risk patient with a waterfall plot'
+  source: L04
+  segments:
+  - S3
+  - S10
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-4
+  title: 'Example: explaining a borderline patient near probability 0.5'
+  source: L04
+  segments:
+  - S11
+  - S12
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-9
+  title: 'Interpreting predictions: dataset-level and individual-level'
+  source: L01
+  segments:
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-1
+  title: Goals of interpreting TabPFN predictions
+  source: L04
+  segments:
+  - S1
+  - S2
+  - S3
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-5
+  title: Global feature importance with the SHAP beeswarm plot
+  source: L04
+  segments:
+  - S4
+  - S13
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-6
+  title: Partial dependence plots for continuous features
+  source: L04
+  segments:
+  - S5
+  - S14
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-7
+  title: 'Heart-disease classification with TabPFN: data split and test AUC'
+  source: L04
+  segments:
+  - S7
+  - S8
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-8
+  title: 'Pitfall: SHAP computation is slow, so explain a subset of rows'
+  source: L04
+  segments:
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-04-interpreting-tabpfn-predictions-9
+  title: Comparing the three methods for interpreting TabPFN predictions
+  source: L04
+  segments:
+  - S5
+  - S15
+sources:
+- label: L04
+  platform: DeepLearning.AI
+  title: interpreting tabpfn predictions
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 04-interpreting-tabpfn-predictions
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/46tz5k/interpreting-tabpfn-predictions
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+order: 10
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Why 92% heart disease?&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 170, &quot;w&quot;: 150, &quot;h&quot;: 120, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 150, &quot;text&quot;: &quot;patient rows&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [210, 230], &quot;to&quot;: [300, 230], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 310, &quot;y&quot;: 170, &quot;w&quot;: 130, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 375, &quot;y&quot;: 150, &quot;text&quot;: &quot;TabPFN&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [450, 230], &quot;to&quot;: [540, 230], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 620, &quot;y&quot;: 240, &quot;text&quot;: &quot;92%&quot;, &quot;size&quot;: 64, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 620, &quot;y&quot;: 280, &quot;text&quot;: &quot;risk&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [700, 230], &quot;to&quot;: [770, 230], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 860, &quot;y&quot;: 170, &quot;text&quot;: &quot;Why?&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -6, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 860, &quot;y&quot;: 215, &quot;text&quot;: &quot;SHAP&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 860, &quot;y&quot;: 250, &quot;text&quot;: &quot;partial dependence&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[40, 330], [960, 330]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 360, &quot;w&quot;: 260, &quot;h&quot;: 120, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 395, &quot;text&quot;: &quot;Waterfall&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 435, &quot;text&quot;: &quot;one patient&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 468, &quot;text&quot;: &quot;0.42 → 0.92&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 370, &quot;y&quot;: 360, &quot;w&quot;: 260, &quot;h&quot;: 120, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 395, &quot;text&quot;: &quot;Beeswarm&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 435, &quot;text&quot;: &quot;10 rows, all features&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 690, &quot;y&quot;: 360, &quot;w&quot;: 260, &quot;h&quot;: 120, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 395, &quot;text&quot;: &quot;Partial dependence&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 435, &quot;text&quot;: &quot;one feature varied&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 520, &quot;text&quot;: &quot;Catch: SHAP is slow, about 6 min&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A TabPFN risk prediction is explained by SHAP waterfall for one patient, beeswarm for the whole sample, and partial dependence for one feature, though SHAP is slow.&quot;}"></div><figcaption>A TabPFN risk prediction is explained by SHAP waterfall for one patient, beeswarm for the whole sample, and partial dependence for one feature, though SHAP is slow.</figcaption></figure>
+```
+
+::: {.in30}
+- A **waterfall plot** explains one prediction: it starts at the average reference and adds each feature's SHAP push up or down to reach the output.
+- A **beeswarm plot** shows which features matter across many rows, with colour marking high or low feature values; the 10 explained rows are a subset.
+- A **partial dependence plot** varies one continuous feature while holding others fixed, showing how the average predicted risk changes; SHAP is slow, so budget compute.
+:::
+
+::: {.concepts}
+::: {.concept}
+`SHAP value`
+
+The estimated contribution of one feature value to a prediction; all contributions add up to the gap from the average output.
+:::
+::: {.concept}
+`Waterfall plot`
+
+A staircase chart for one patient that starts at the reference, with red bars pushing risk up and blue bars pushing it down.
+:::
+::: {.concept}
+`Beeswarm plot`
+
+A chart of all SHAP values for all features across rows, ordered by average absolute contribution, with colour showing feature value.
+:::
+::: {.concept}
+`Partial dependence plot`
+
+A plot of average predicted probability as one continuous feature varies, with all other features held constant.
+:::
+:::
+
+Your TabPFN model says a patient has a 92% chance of heart disease. Why? Interpreting a prediction means opening the box a little: which inputs pushed the number up, which pushed it down, and what patterns the model follows in general. Three tools cover this: SHAP waterfall plots for one prediction, SHAP beeswarm plots for the whole sample, and partial dependence plots for one feature at a time.
+
+The running example is a heart-disease classifier. Its test ROC AUC is 0.915, and a value above 0.9 marks it as a good predictor for this use case. The model was fitted on 200 training rows and scored on 70 test rows, with the categorical columns declared so the model knows which features are categories.
+
+## What does it mean to interpret a prediction?
+
+Picture a table of patient rows with features and a target column. A new row arrives, say (52, 1, 199, ?), and the model returns ŷ = 1. That is the prediction. Interpretation adds a second step that takes the prediction and the data and answers two questions:
+
+- How did the model arrive at this output?
+- What patterns do its predictions reflect?
+
+These questions work at two levels. At the individual level, you ask what drove one prediction. At the dataset level, you ask which features influence predictions across many rows. The three methods below split across these levels.
+
+## What is a SHAP value?
+
+A **SHAP value** is the estimated contribution of one feature value to a model prediction. Each patient starts from a reference prediction, the average output of the model. The SHAP values of all features then add up to the gap between that reference and the patient's actual prediction.
+
+## How do you read a waterfall plot?
+
+Think of a waterfall as a staircase between two numbers. It starts at the reference, written E[f(X)], and ends at the model output f(x).
+
+- Each feature gets one horizontal bar, stacked top to bottom.
+- Each bar starts where the previous one ended.
+- Red bars have positive SHAP values and push the output up.
+- Blue bars have negative SHAP values and push it down.
+
+Together the bars bridge the whole gap. This view helps you investigate unexpected outputs and support decisions.
+
+## Worked scenario: the highest-risk patient
+
+Take the test patient with the highest predicted risk. In one run, the reference is 0.421 (an average risk of 42%) and the output is f(x) = 0.921, a predicted risk of 92%. Another version of the plot shows the same patient at a reference of about 0.445 and an output of 0.981 (98%), with Blocked vessels = 3 as the largest driver at about +0.3, or 30 percentage points upward.
+
+Walk down the 92% waterfall:
+
+1. Thallium scan = reversible defect raises risk by 13.9 points (+0.14).
+2. Exercise angina = yes adds 9.3 points (+0.09).
+3. Chest pain type = asymptomatic adds 9.2 points (+0.09).
+4. ST depression = 3.4 adds 6.9 points (+0.07).
+5. Blocked vessels = 0 lowers risk by 6.0 points (−0.06). It is the only negative bar shown.
+6. Smaller pushes follow: Cholesterol +0.04, Sex +0.04, Max heart rate +0.03, Resting BP +0.03, and four other features together +0.02.
+
+The reading is simple. Four main features drive the high probability, and zero blocked vessels pulls it down.
+
+In the 98% version, the smaller bars were: Chest pain type (asymptomatic) +0.09, Max heart rate (109) +0.06, ST slope (flat) +0.05, Sex (male) +0.04, Thallium scan (normal) −0.03, ST depression (2.4) +0.03, Exercise angina (no) −0.02, Cholesterol (322) +0.01, and four other features +0.01.
+
+## What does a borderline patient look like?
+
+Now pick the test row whose predicted probability is closest to 0.5, by minimising the absolute distance from 0.5. The model gives 69% (f(x) = 0.687) against the same 42% reference.
+
+| Feature value | Effect |
+|---|---|
+| Thallium scan = reversible defect | +0.19 (19.4 points) |
+| Chest pain type = asymptomatic | +0.11 (11.2 points) |
+| Blocked vessels = 0 | −0.09 (9.4 points) |
+| Cholesterol = 299 | +0.09 (9.1 points) |
+| ST slope = upsloping | −0.09 (8.6 points) |
+| Exercise angina | +0.09 |
+| Max heart rate | −0.08 |
+| Sex | +0.04 |
+| Resting ECG | −0.02 |
+| 4 other features | +0.02 |
+
+Thallium scan and Chest pain type drive most of the prediction. Many other contributions cancel out, which leaves a probability near 0.7. Notice the contrast with the first patient. There, a few strong pushes pointed the same way. Here, large pushes oppose each other.
+
+## Which features matter overall? The beeswarm plot
+
+A waterfall covers one patient. To see what the model uses in general, plot all SHAP values for all features together. That is a **beeswarm plot**.
+
+- Each dot is one patient's attribution for one feature.
+- A dot to the right pushes toward higher disease probability. A dot to the left pushes the other way.
+- Features are ordered by average absolute contribution across the rows shown.
+- Colour encodes the feature value, not the prediction. Red is a high value and blue is a low one.
+
+On one version of the plot, the order from top to bottom is Blocked vessels, Chest pain type, Thallium scan, ST slope, Sex, Exercise angina, Max heart rate, ST depression, Resting ECG, Resting BP, Cholesterol, High fasting sugar and Age. The x-axis runs from −0.1 to 0.3. High values of Blocked vessels push probability up. Its low values are mostly blue and cluster near −0.1, with a few red dots far right at 0.15 to 0.3.
+
+Another version ranks them differently: Chest pain type, Blocked vessels, Thallium scan, ST slope, Exercise angina, Max heart rate, Cholesterol, Sex, ST depression, Resting BP, Resting ECG, Age, High fasting sugar. Its x-axis runs from −0.15 to 0.2, and the Thallium scan dots are red and sit far right (0.14 to 0.19).
+
+Max heart rate shows how colour helps. High values (red) push disease probability down. Low values (blue) push it up.
+
+## How does the model respond to one feature? Partial dependence
+
+A **partial dependence plot** shows the relationship between predicted probability and a continuous feature. The method keeps all other feature values constant and varies one selected feature. The plot shows the average predicted risk at each value. Panels share a y-axis, so you can compare steepness directly. Rug marks along the x-axis show where the data actually lie.
+
+A helper picks the top four continuous features by SHAP strength: Blocked vessels, Max heart rate, Cholesterol and ST depression.
+
+- **Blocked vessels (0 to 3):** risk rises from about 0.38 to 0.63.
+- **Max heart rate (110 to 180):** risk falls from about 0.53 to 0.40. A higher maximum heart rate is a sign of good cardiovascular health.
+- **Cholesterol (about 180 to 330, no unit given):** risk rises from about 0.42 to 0.47, with a plateau near 300.
+- **ST depression (0 to 3):** risk rises from about 0.42 to 0.51.
+
+An earlier plot with a y-axis of roughly 0.35 to 0.7 showed the same shapes. Blocked vessels rose from about 0.35 to 0.67 and Max heart rate fell from about 0.52 to 0.39. ST depression had a slight dip near 0.3 at the start, then rose to 0.51. Resting BP (110 to 160) was nearly flat, from about 0.43 to 0.46.
+
+## Which method answers which question?
+
+| Method | Question it answers |
+|---|---|
+| SHAP waterfall | What drove this patient's predicted probability? |
+| SHAP beeswarm | Which features matter across all explained rows? |
+| Partial dependence | How does predicted probability change as one feature changes? |
+
+The two SHAP methods attribute contributions to feature values, for one patient or for the whole sample. Partial dependence instead holds everything else fixed and varies one feature.
+
+## What is the catch?
+
+SHAP is slow. With a permutation explainer built on the fitted classifier and the training data, the run took about 35 s per iteration, 11 iterations, 05:52 in total. So only the first 10 test patients were explained. Both the beeswarm and the single-patient waterfalls come from those 10 rows.
+
+Two more limits follow from this:
+
+- The beeswarm is a summary over the displayed samples. An individual patient can have a different leading contributor than the global ranking suggests.
+- Partial dependence here is applied only to continuous features.
+
+**Takeaway:** use a waterfall to explain one prediction, a beeswarm to see what the model relies on overall, and partial dependence to see how it reacts to one feature. Budget the compute and explain a subset of rows.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Interpreting tabpfn predictions](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/46tz5k/interpreting-tabpfn-predictions), [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction)
