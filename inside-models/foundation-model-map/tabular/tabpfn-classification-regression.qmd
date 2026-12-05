@@ -1,0 +1,236 @@
+---
+title: Classification and regression with TabPFN
+subtitle: Using TabPFN to classify and regress on new rows, and judging the results.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-01-introduction-5
+  title: 'Classification with TabPFN: predicted classes and probabilities'
+  source: L01
+  segments:
+  - S7
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-2
+  title: 'Classification with TabPFN: predict vs predict_proba'
+  source: L03
+  segments:
+  - S3
+  - S8
+  - S9
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-3
+  title: Confusion matrix
+  source: L03
+  segments:
+  - S4
+  - S10
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-4
+  title: Precision and recall
+  source: L03
+  segments:
+  - S4
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-7
+  title: 'Regression evaluation: MAE and R²'
+  source: L03
+  segments:
+  - S14
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-10
+  title: 'Example: heart disease risk classification with TabPFN'
+  source: L03
+  segments:
+  - S3
+  - S7
+  - S8
+  - S9
+  - S10
+  - S11
+- id: tabular-foundation-models-for-data-science-agents-03-classification-regression-forecasting-with-tabpfn-11
+  title: 'Example: house price prediction with uncertainty bands'
+  source: L03
+  segments:
+  - S12
+  - S13
+  - S14
+  - S15
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-15
+  title: Class order in TabPFN probability outputs
+  source: L06
+  segments:
+  - S21
+  - S32
+sources:
+- label: L01
+  platform: DeepLearning.AI
+  title: introduction
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 01-introduction
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+- label: L03
+  platform: DeepLearning.AI
+  title: classification regression forecasting with tabpfn
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 03-classification-regression-forecasting-with-tabpfn
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 7
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;TabPFN: fit once, no training loop&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 130, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 292, &quot;text&quot;: &quot;labelled table&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 330, &quot;text&quot;: &quot;+ new row&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [235, 195], &quot;to&quot;: [345, 195], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 355, &quot;y&quot;: 130, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 292, &quot;text&quot;: &quot;TabPFN&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 328, &quot;text&quot;: &quot;table as context&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [540, 170], &quot;to&quot;: [650, 130], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [540, 220], &quot;to&quot;: [650, 290], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 100, &quot;text&quot;: &quot;Classes&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 140, &quot;text&quot;: &quot;predict_proba: 0.90&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 180, &quot;text&quot;: &quot;label: disease&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 270, &quot;text&quot;: &quot;Numbers&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 310, &quot;text&quot;: &quot;quantiles: $61k–$90k&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 780, &quot;y&quot;: 348, &quot;text&quot;: &quot;mean: $76,814&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[50, 400], [950, 400]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 445, &quot;text&quot;: &quot;Judge on held-out rows&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 490, &quot;text&quot;: &quot;recall 0.90, precision 0.86&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 525, &quot;text&quot;: &quot;missed disease costs most&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 720, &quot;y&quot;: 445, &quot;text&quot;: &quot;Is the band honest?&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 720, &quot;y&quot;: 490, &quot;text&quot;: &quot;10–90 band covers 79%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 720, &quot;y&quot;: 525, &quot;text&quot;: &quot;target 80%, MAE $16.9k, R² 0.92&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;TabPFN reads your labelled table as context and answers new rows with probabilities or quantiles, which you then judge on held-out data with recall, precision and band coverage.&quot;}"></div><figcaption>TabPFN reads your labelled table as context and answers new rows with probabilities or quantiles, which you then judge on held-out data with recall, precision and band coverage.</figcaption></figure>
+```
+
+::: {.in30}
+- TabPFN fits on your labelled table as context, then answers new rows with **no training loop**; use `predict` for decisions and `predict_proba` for confidence.
+- A confusion matrix plus **precision and recall** judges a classifier on held-out rows; missed disease is the costly error, so recall matters most.
+- For regression, use **quantiles** for a range, not just a point estimate, and check that the 10–90 band covers about 80% of actual values.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Context (in-context learning)`
+
+The labelled training table the model reads together with new rows, so no separate training step is needed.
+:::
+::: {.concept}
+`predict_proba`
+
+Returns one probability per class for each row, showing how sure the model is about each label.
+:::
+::: {.concept}
+`Confusion matrix`
+
+A table counting actual versus predicted classes, showing where the classifier gets hits and misses.
+:::
+::: {.concept}
+`Precision and recall`
+
+Precision is the share of flagged cases that are truly positive; recall is the share of truly positive cases caught.
+:::
+::: {.concept}
+`Quantile prediction`
+
+Predicting a value at a chosen percentile, such as 10th or 90th, to give a range instead of one number.
+:::
+::: {.concept}
+`Mean absolute error (MAE)`
+
+The average distance between predicted and actual values, in the same units as the target.
+:::
+:::
+
+Classification predicts a category. Regression predicts a number. Will this patient have heart disease? What will this house sell for? TabPFN handles both with the same workflow: it reads your historical table as context and answers for new rows, with no training step. This page shows how that works, how to read the outputs, and how to judge them.
+
+## How does TabPFN classify a new row?
+
+Think of the historical table as the model's working memory. You hand it rows whose answers are known, plus one row whose answer is not. It reads them together and answers.
+
+Take a patient table with columns age, sex, chest pain, cholesterol and thal. The target column, `disease`, holds 0 for no disease and 1 for disease. Some cells are missing: a chest pain value here, a cholesterol value there. The rows look like this:
+
+- 63, male, typical chest pain, cholesterol 233, thal fixed → 0
+- 54, female, chest pain missing, cholesterol 286, thal missing → 1
+- 41, male, atypical, cholesterol missing, thal normal → 0
+- 58, female, non-anginal, cholesterol missing, thal normal → unknown
+
+The last row is a new patient. The other rows are the context. The model learns the table in context, so there is no training loop. You fit the classifier on your training features and labels, then ask it about new rows. The fit step supplies the context.
+
+You have two ways to ask:
+
+- `predict` returns the label, for example 1.
+- `predict_proba` returns one probability per label, for example 0.81 for label 1.
+
+Which one should you use? Use the label when you need a decision. Use the probabilities when you need to know how sure the model is.
+
+## What does one prediction look like?
+
+The worked example uses a heart-disease dataset of 920 patients. The split is 700 for training and 220 for testing. Each row has 13 features, including age, sex, chest pain type, ST slope, blocked vessels and thallium scan. The target is 0 (no disease) or 1 (disease). Splitting this way means you evaluate on patients the model has not seen. The training features and labels play the role of context features and context labels.
+
+Now take the first test patient: age 60, sex 1, chest pain type 4, ST slope 1, 2 blocked vessels, thallium scan 7. The model predicts 1. The probabilities are 0.10 for healthy (label 0) and 0.90 for disease (label 1). The model is fairly sure. The actual label is 1, so the prediction is correct.
+
+Results can shift slightly if the hosted model behind the client is updated. The open-source package lets you run TabPFN locally instead of through the client.
+
+## In what order do the probabilities come?
+
+`predict_proba` returns one probability per class, so you need to know which column is which class. In a pipeline that records prediction metadata, the order comes from the classes list in that metadata. If the list is absent, the fallback is the natural sort order of the labels. Numeric labels sort numerically. String labels sort alphabetically.
+
+When TabPFN is called through an MCP server, classification runs `predict_proba` by default. You get every class probability for each row.
+
+## How do you read a confusion matrix?
+
+A single prediction tells you little. To judge a classifier, count its hits and misses across the whole test set. A confusion matrix does this. Rows are the actual class, columns the predicted class.
+
+| | Predicted sick | Predicted healthy |
+|---|---|---|
+| **Actually sick** | Caught (true positive) | Missed disease (false negative), the costly one |
+| **Actually healthy** | False alarm (false positive), one extra test | Correct (true negative) |
+
+The costs are not symmetric. A false alarm means one extra test. A missed disease means a sick person goes home.
+
+On the 220 test patients, the cells were:
+
+| | Predicted no disease | Predicted disease |
+|---|---|---|
+| **Actual no disease** | 80 | 18 |
+| **Actual disease** | 12 | 110 |
+
+The matrix is usually drawn as a blue heatmap, with true label on the vertical axis and predicted label on the horizontal axis. Darker blue means a higher count. Here the diagonal holds 80 and 110, so 190 of 220 patients were classified correctly.
+
+## What are precision and recall?
+
+Two ratios summarise the matrix.
+
+- **Precision** asks: of those flagged sick, how many really are? Precision = TP / (TP + FP).
+- **Recall** asks: of those truly sick, how many did we catch? Recall = TP / (TP + FN).
+
+On the heart-disease test set, precision is 0.86 and recall is 0.90. Notice what that means. The model catches 90% of sick patients, and 86% of its alarms are real. Since a missed disease is the costly error, recall deserves close attention here.
+
+## How does regression work?
+
+The workflow is the same. You fit on training features and numeric targets, then predict new rows. The example is house prices. The data has 1,300 training houses and 160 test houses. It has 9 columns, including neighborhood, lot area, year built, full baths, total rooms and garage cars. Training sale prices include 179,900, 144,000 and 293,077.
+
+Take house index 5: MeadowV neighborhood, lot area 1,491 sqft, built in 1972, 1 full bath, 3 rooms, no garage. The default prediction is the mean: $76,814. The actual price was $75,500.
+
+You can also ask for quantiles. For quantiles 0.1, 0.5 and 0.9, the model gives:
+
+- 10th percentile: $61,199
+- median: $77,963
+- 90th percentile: $90,420
+
+So the model is fairly certain the price lies between roughly $61,000 and $90,000. A point estimate gives one number. The quantiles add a range.
+
+## How do you evaluate a regressor?
+
+Compare predicted and actual prices ($1000s) for the first six test houses:
+
+| Predicted | Actual |
+|---|---|
+| 136.0 | 154.5 |
+| 334.0 | 325.0 |
+| 111.0 | 115.0 |
+| 155.0 | 159.0 |
+| 320.0 | 315.5 |
+| 77.0 | 75.5 |
+
+Then summarise over all 160 test houses with two metrics:
+
+- **Mean absolute error (MAE):** the average distance from the actual sale price. Here it is $16,946.
+- **R²:** how well the model explains price variation. 1 is great. 0 means no better than predicting the average each time. Here it is 0.92.
+
+## Is the uncertainty band honest?
+
+A 10–90 band should contain the actual price about 80% of the time. You can check this. Count the share of test houses whose actual price falls inside their band. Here the band covers 79% of the 160 houses, against a target of 80%. The band is close to calibrated on this test set.
+
+## The catch and the takeaway
+
+These numbers come from one split of one dataset each, and the hosted model can change. A single confident prediction, like the 0.90 above, is not proof of accuracy. A good aggregate score can also hide the cost asymmetry between false alarms and missed cases.
+
+Takeaway: fit on your table, then use probabilities and quantiles rather than bare labels and points. Judge the result on held-out rows with a confusion matrix, precision and recall for classes, and MAE, R² and band coverage for numbers.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Introduction](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction), [Classification regression forecasting with tabpfn](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/53ftu2/classification%2C-regression-%26-forecasting-with-tabpfn), [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)
