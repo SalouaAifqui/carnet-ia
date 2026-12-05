@@ -1,0 +1,159 @@
+---
+title: 'Trees versus transaction models: tests and pitfalls'
+subtitle: Testing a transaction foundation model against tuned decision trees, and the pitfalls in reading results.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-10
+  title: 'Tree baseline: XGBoost on hand-built features'
+  source: YouTube
+  segments:
+  - S21
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-11
+  title: Tree models remain hard to beat on tabular data
+  source: YouTube
+  segments:
+  - S22
+  - S23
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-12
+  title: 'Test 1: sequence reading on recommendation datasets (hit rate @10)'
+  source: YouTube
+  segments:
+  - S23
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-13
+  title: 'Test 2: fraud detection on TabFormer (PR-AUC)'
+  source: YouTube
+  segments:
+  - S23
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-16
+  title: Pitfalls when reading TFM results
+  source: YouTube
+  segments:
+  - S18
+  - S19
+  - S23
+  - S24
+sources:
+- label: YouTube
+  platform: YouTube · AI in 60 Seconds
+  title: 'TFM #1: What is a transaction foundation model? Payments read like words'
+  course: null
+  lesson: null
+  url: https://www.youtube.com/watch?v=tpDaJpYkxjg
+order: 19
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Can the TFM beat the tree?&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 170, &quot;w&quot;: 150, &quot;h&quot;: 110, &quot;rows&quot;: 5, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 315, &quot;text&quot;: &quot;73 hand features&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 140, &quot;text&quot;: &quot;Card payments&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [225, 200], &quot;to&quot;: [345, 170], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [225, 260], &quot;to&quot;: [345, 330], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 120, &quot;text&quot;: &quot;Tuned XGBoost&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 355, &quot;y&quot;: 140, &quot;w&quot;: 170, &quot;h&quot;: 70, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 185, &quot;text&quot;: &quot;trees&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 355, &quot;y&quot;: 290, &quot;w&quot;: 170, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 440, &quot;y&quot;: 430, &quot;text&quot;: &quot;TFM alone&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [540, 175], &quot;to&quot;: [670, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [540, 345], &quot;to&quot;: [670, 345], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 190, &quot;text&quot;: &quot;0.942&quot;, &quot;size&quot;: 44, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 360, &quot;text&quot;: &quot;0.736&quot;, &quot;size&quot;: 44, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 230, &quot;text&quot;: &quot;PR-AUC&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 400, &quot;text&quot;: &quot;far behind&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[900, 120], [900, 470]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 960, &quot;y&quot;: 200, &quot;text&quot;: &quot;+ net&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 960, &quot;y&quot;: 240, &quot;text&quot;: &quot;0.971&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 960, &quot;y&quot;: 290, &quot;text&quot;: &quot;+ TFM&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 960, &quot;y&quot;: 330, &quot;text&quot;: &quot;0.974&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 505, &quot;text&quot;: &quot;Loss inflates gains: 18-153% falls to 3-69%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A transaction model alone loses to a tuned tree, and most of the 0.974 comes from the network, not the embeddings.&quot;}"></div><figcaption>A transaction model alone loses to a tuned tree, and most of the 0.974 comes from the network, not the embeddings.</figcaption></figure>
+```
+
+::: {.in30}
+- A transaction foundation model does **not** beat a tuned XGBoost tree on its own: 0.736 against 0.942 PR-AUC on TabFormer.
+- Part of the sequence-model gains come from **training loss**; under the preprint's own loss, gains shrink from 18%–153% to 3%–69%.
+- A plain network without embeddings already reaches 0.971, so most of the 0.974 result comes from the network, not the TFM embeddings.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Transaction foundation model (TFM)`
+
+A model that reads a customer's history as a sequence of events rather than a table of hand-built features.
+:::
+::: {.concept}
+`XGBoost`
+
+A reference model that adds up many decision trees, each built on hand-designed features.
+:::
+::: {.concept}
+`Hit rate @10`
+
+The share of cases where the real next item appears among the model's top 10 guesses.
+:::
+::: {.concept}
+`PR-AUC`
+
+A score near 1 when frauds rank first with few false alarms; used to compare fraud models on TabFormer.
+:::
+::: {.concept}
+`Embeddings`
+
+Numerical summaries of a customer's history produced by the TFM, which can be fed into another model.
+:::
+::: {.concept}
+`Training loss`
+
+The objective a model is optimised against during training; changing it can inflate or shrink reported gains.
+:::
+:::
+
+Your bank already has a fraud model, and it is probably a stack of decision trees. A new kind of model, the transaction foundation model (TFM), reads a customer's history as a sequence of events instead. Does it beat the trees? The tests below say: not on its own, not yet. They also show how easy it is to misread the numbers.
+
+## What is the model to beat?
+
+The reference model is XGBoost. It adds up many decision trees. Each tree asks questions that people wrote, and each question needs a feature someone designed by hand.
+
+Take one payment. Is it more than three times her usual amount? If yes, is the merchant new for her? If yes again, the tree ends on "fraud". If the amount is normal, the tree asks a different question: more than five payments in the last hour? Then it ends on "fine" or "fraud". Every question in that path is a hand-built feature. XGBoost sums many such trees.
+
+This tree is a TFM Lab sketch used for illustration. It is not a trained model.
+
+Banks already run strong models of this kind. They read the table of features, not the story of the customer. That is the gap a TFM claims to fill.
+
+## Why test against a tree at all?
+
+Because trees are hard to beat on tabular data. Grinsztajn, Oyallon and Varoquaux (NeurIPS 2022, Datasets and Benchmarks) report that "tree-based models remain state-of-the-art on medium-sized data (~10K samples)". Their benchmark covers 45 datasets.
+
+So a fair test of a TFM on payments needs a tuned tree as a rival, not only other sequence models.
+
+## Test 1: does the TFM read sequences well?
+
+The first test removes the tree. It uses public recommendation datasets, where the task is to guess what people watch or buy next. Item IDs are read in time order, with fewer fields than a payment has.
+
+The score is the hit rate @10. A "hit" means the real next item is among the model's top 10 guesses. The rival is the best published result, the best model of a T-RoPE preprint. It is not a tree.
+
+| Dataset | Preprint best | TFM | Gain | Gain with the preprint's own loss |
+|---|---|---|---|---|
+| Pixel200K | 7.41 | 18.76 | +153% | +69% |
+| Pixel1M | 13.35 | 23.10 | +73% | +56% |
+| ML-20M | 32.37 | 40.90 | +26% | +3% |
+| Amazon Books | 7.65 | 9.03 | +18% | +9% |
+
+The TFM scores 18% to 153% higher. Look at the last column, though. Part of that gain comes from a different training loss. When the TFM uses the preprint's own loss, the gains shrink to 3% to 69%. Notice what did not change: the TFM still wins everywhere. But the headline gap is partly an effect of how it was trained.
+
+## Test 2: does the TFM beat the tree on payments?
+
+The second test is fraud detection on TabFormer, IBM's public synthetic card data. The models are tested on a later year. The score is PR-AUC, which approaches 1 when frauds rank first with few false alarms.
+
+Two published results give context. Each was measured on its own test period, so they are not strictly comparable with the lab runs:
+
+- NVIDIA (R-GCN embeddings + XGBoost): 0.900.
+- Intel (GraphSAGE embeddings + XGBoost): 0.940.
+
+Then the lab results, all on the same later-year test:
+
+| Model | PR-AUC |
+|---|---|
+| Tuned XGBoost on 73 hand-built features | 0.942 |
+| TFM alone, fine-tuned on fraud labels (encoder and head) | 0.736 |
+| Plain network on the 73 features plus TFM embeddings | 0.974 |
+| Same plain network without embeddings | 0.971 |
+
+Read this table in steps. The TFM alone lands well below the tree. Beating a tuned tree on its own is what it does not do yet. A plain network given the TFM's embeddings does beat the tree, at 0.974. But the same network without embeddings already reaches 0.971. Most of the gain is the network's. The embeddings add a small amount on top.
+
+## What are the pitfalls when reading these results?
+
+- **The tree is not beaten on its own.** 0.736 against 0.942 is a large gap.
+- **The loss inflates sequence gains.** The 18%–153% range falls to 3%–69% under the preprint's own loss.
+- **The fraud data is synthetic, and so far there is one seed.** A single run on synthetic data says little about variance or real-world fraud.
+- **Reusing one encoder across many heads is a hypothesis.** It has not been measured yet.
+- **Some outputs are illustrative.** The head outputs shown for one encoder feeding several heads (fraud risk 0.07, credit risk 0.82, churn 0.21) are examples, not measurements.
+- **External figures are unverified.** The four figures from other institutions are reported numbers that TFM Lab has not verified.
+
+## Takeaway
+
+When you evaluate a transaction model, always include a tuned tree on hand-built features as a rival. Check which loss each model was trained with. Then ask where the gain comes from: the embeddings or the network around them. Today the evidence says the TFM reads sequences well, and its embeddings help a strong network only slightly.
+
+## Sources {.sources}
+
+- [TFM #1: What is a transaction foundation model? Payments read like words](https://www.youtube.com/watch?v=tpDaJpYkxjg), YouTube · AI in 60 Seconds
