@@ -137,12 +137,6 @@ page-layout: full
 
 ```{{=html}}
 <section class="home-hero">
-  <div class="hero-text">
-    <p class="hero-eyebrow">{"A technology watch on applied AI" if publish else "Preview · pages written by the pipeline on a blank site"}</p>
-    <h1 class="hero-title">Understand the models.<br>Build with them.<br>Use them well.</h1>
-    <p class="hero-lede">Key concepts of applied AI, synthesised from courses, papers and videos.</p>
-    <div class="hero-actions"><a class="btn-dark" href="{tracks[0]['id']}/index.html">Start with “{tracks[0]['title']}” →</a></div>
-  </div>
   <div class="learning-path" aria-labelledby="lp-label">
     <p class="lp-label" id="lp-label">The learning path</p>
     {path_html}
