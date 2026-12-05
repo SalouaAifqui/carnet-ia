@@ -1,0 +1,262 @@
+---
+title: Transaction foundation models
+subtitle: How transaction foundation models read payment histories as sequences to produce reusable embeddings
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-1
+  title: Transaction foundation models
+  source: NVIDIA blueprint
+  segments:
+  - S1
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-1
+  title: Transaction foundation model (TFM)
+  source: YouTube
+  segments:
+  - S1
+  - S2
+  - S25
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-2
+  title: Self-supervised next-payment prediction
+  source: YouTube
+  segments:
+  - S2
+  - S3
+  - S11
+  - S12
+  - S13
+  - S14
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-3
+  title: 'Sequence ordering: table versus story'
+  source: YouTube
+  segments:
+  - S4
+  - S5
+  - S21
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-4
+  title: 'TFM inputs: event stream and static profile'
+  source: YouTube
+  segments:
+  - S6
+  - S7
+  - S8
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-6
+  title: TFM encoder architecture and the 256-number embedding
+  source: YouTube
+  segments:
+  - S8
+  - S9
+  - S10
+- id: youtube-tpDaJpYkxjg-tfm-1-what-is-a-transaction-foundation-model-payments-read-l-15
+  title: 'Worked example: one customer''s payments and profile'
+  source: YouTube
+  segments:
+  - S4
+  - S5
+  - S6
+- id: articles-arxiv-org-html-2604-08649v1-3
+  title: How banking histories differ from text
+  source: Revolut PRAGMA
+  segments:
+  - S2
+- id: articles-arxiv-org-html-2604-08649v1-2
+  title: Why serialising banking records as text is inefficient
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S7
+sources:
+- label: NVIDIA blueprint
+  platform: build.nvidia.com
+  title: Build Your Own Transaction Foundation Model Blueprint by NVIDIA | NVIDIA NIM
+  course: null
+  lesson: null
+  url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
+- label: YouTube
+  platform: YouTube · AI in 60 Seconds
+  title: 'TFM #1: What is a transaction foundation model? Payments read like words'
+  course: null
+  lesson: null
+  url: https://www.youtube.com/watch?v=tpDaJpYkxjg
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 14
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 14, &quot;text&quot;: &quot;&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 60, &quot;text&quot;: &quot;Payment history&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 90, &quot;w&quot;: 180, &quot;h&quot;: 150, &quot;rows&quot;: 5, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 275, &quot;text&quot;: &quot;+ time gaps&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 315, &quot;text&quot;: &quot;+ static profile&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [250, 170], &quot;to&quot;: [345, 170], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 350, &quot;y&quot;: 100, &quot;w&quot;: 220, &quot;h&quot;: 140, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 375, &quot;y&quot;: 115, &quot;w&quot;: 170, &quot;h&quot;: 80, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 222, &quot;text&quot;: &quot;Encoder&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 270, &quot;text&quot;: &quot;looks backwards only&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [580, 170], &quot;to&quot;: [690, 170], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 700, &quot;y&quot;: 125, &quot;w&quot;: 250, &quot;h&quot;: 90, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 825, &quot;y&quot;: 182, &quot;text&quot;: &quot;256-number embedding&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 825, &quot;y&quot;: 250, &quot;text&quot;: &quot;reused for many tasks&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [460, 245], &quot;to&quot;: [460, 355], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 460, &quot;y&quot;: 385, &quot;text&quot;: &quot;Learns without labels&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 150, &quot;y&quot;: 410, &quot;w&quot;: 170, &quot;h&quot;: 60, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 235, &quot;y&quot;: 450, &quot;text&quot;: &quot;Guess next&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [325, 440], &quot;to&quot;: [395, 440], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 400, &quot;y&quot;: 410, &quot;w&quot;: 170, &quot;h&quot;: 60, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 485, &quot;y&quot;: 450, &quot;text&quot;: &quot;Check fields&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [575, 440], &quot;to&quot;: [645, 440], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 650, &quot;y&quot;: 410, &quot;w&quot;: 150, &quot;h&quot;: 60, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 725, &quot;y&quot;: 450, &quot;text&quot;: &quot;Nudge model&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 850, &quot;y&quot;: 440, &quot;text&quot;: &quot;head discarded&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -5, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 825, &quot;y&quot;: 330, &quot;text&quot;: &quot;Test on your data!&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -4, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 825, &quot;y&quot;: 365, &quot;text&quot;: &quot;one reference design&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -4, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 150, &quot;y&quot;: 510, &quot;text&quot;: &quot;255 lessons per 256 payments&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;start&quot;}], &quot;caption&quot;: &quot;A transaction foundation model reads ordered payment histories, learns by predicting the next payment, and outputs a reusable 256-number embedding.&quot;}"></div><figcaption>A transaction foundation model reads ordered payment histories, learns by predicting the next payment, and outputs a reusable 256-number embedding.</figcaption></figure>
+```
+
+::: {.in30}
+- A transaction foundation model reads a customer's ordered payment history and compresses it into a 256-number **embedding** reusable across many tasks.
+- It learns without labels by **predicting the next payment**, checking each guess field by field, and only looking backwards in time.
+- The embedding is the valuable output; the prediction head is discarded, and the page's figures come from one reference design, so test on your own data.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Transaction foundation model (TFM)`
+
+A large encoder that reads a customer's payment history as an ordered sequence and compresses it into one embedding.
+:::
+::: {.concept}
+`Embedding`
+
+A short list of numbers, here 256, describing how a customer spends, produced at the encoder's bottleneck.
+:::
+::: {.concept}
+`Event stream`
+
+The customer's payments in time order, each with its fields and the time gap to the previous payment.
+:::
+::: {.concept}
+`Next-payment prediction`
+
+Self-supervised training where the model guesses each following payment, and the actual payment serves as the answer.
+:::
+::: {.concept}
+`Prediction head`
+
+A small network, about 2M parameters, that guesses each field of the next payment during training and is discarded afterwards.
+:::
+:::
+
+A transaction foundation model is a large model that reads payment histories the way a language model reads text, and turns each history into a compact summary that many tasks can reuse. Think of a card's last 256 payments: groceries, fuel, a late-night online order, a pharmacy visit, a flight. Read in order, that sequence says something about how the customer lives. This page covers what such a model takes in, how it learns without labels, what it produces, and why banking data needs its own treatment rather than a plain text model.
+
+## What is a transaction foundation model?
+
+A transaction foundation model (TFM) is an encoder. It reads a customer's payment history as an ordered sequence and compresses it into one embedding, a short list of numbers describing how that customer spends. It learns without labels, by predicting each next payment.
+
+NVIDIA's blueprint describes the wider idea in similar terms. These are large-scale AI systems that understand, process and optimise payment-transaction data. They serve as a backbone for financial tools in areas such as transaction authorization, fraud detection and customer insights.
+
+Three properties follow from that description:
+
+- They aim to generalise across payment networks, banking institutions, currencies and compliance rules.
+- They learn from large datasets of transaction patterns, merchant histories and financial interactions. From these they can predict anomalies, automate routing decisions and personalise user experiences with minimal custom logic.
+- They are used in payments, banking and capital markets. The principles apply to any industry with tabular datasets.
+
+Other card networks and banks also report building similar models.
+
+## Why read a history as a story, not a table?
+
+Here is the tension. Banks already have strong models. But those models read a table of rows, where order carries no meaning. A TFM reads the same payments as one story in time order, like words in a sentence.
+
+The gaps between payments belong to that story. In the example below, the gaps are 13, 16, 11 and 28 hours. A table throws that rhythm away. A sequence keeps it.
+
+## What does the model receive?
+
+Two inputs, with no hand-written rules and no analyst-built features:
+
+- **An event stream.** The payments in time order. Each has its fields (merchant, amount, hour, channel) and the time gap to the previous payment.
+- **A static profile.** Facts that change rarely: age band, tenure, region and account type.
+
+Each event becomes one token per field, so a history is a sequence of such rows of tokens. The encoder reads events and profile together.
+
+### A worked example: Maya
+
+Maya is a fictional customer with five payments:
+
+| When | Category | Amount | Channel |
+|---|---|---|---|
+| Mon 18:00 | Grocery | $38.20 | card |
+| Tue 07:00 | Fuel | $61.40 | card |
+| Tue 23:00 | Online | $17.99 | app |
+| Wed 10:00 | Pharmacy | $12.35 | card |
+| Thu 14:00 | Travel | $412.00 | web |
+
+The gaps are +13h, +16h, +11h and +28h. Amounts are bucketed before the model sees them:
+
+- Grocery, $25–50, 18h, card
+- Fuel, $50–100, 07h, card
+- Online, $10–25, 23h, app
+- Pharmacy, $10–25, 10h, card
+- Travel, $250+, 14h, web
+
+Her profile is: age band 35–44, tenure 6 years, region North, account Current.
+
+Notice what did not change. The five rows are the same in both readings. As a table they have no order. As a story they form a sequence with time gaps, plus a profile that frames it.
+
+## Why not just turn records into text?
+
+You could serialise each record as text and feed it to a standard Transformer. That is a viable baseline, but it has two costs:
+
+- It inflates sequence length. Every field name and delimiter becomes several subword tokens.
+- It splits numbers into digit fragments, which discard magnitude and ordering.
+
+Banking histories also differ from natural text in three ways:
+
+1. Each event is a variable-length record with mixed categorical, numerical and free-text fields.
+2. Histories are long-tailed in length and irregular in time, with strong daily and weekly cycles.
+3. Deployments face strict privacy and regulatory constraints on what can be reported and which features can be used for certain decisions.
+
+Without a shared model, practitioners default to task-specific pipelines with heavy feature engineering. That makes it hard to share statistical strength across domains and products. Revolut's PRAGMA avoids the text route with a key-value-time tokenisation that preserves the structure of tabular event data.
+
+## How does the encoder produce an embedding?
+
+The encoder is a stack of layers. One kind reads across the fields of a single payment (field attention). Another reads back across the history (sequence attention). The stages run left to right: embeddings, field attention ×4, a bridge, sequence attention ×6, a 256-number bottleneck, then heads.
+
+The 256 numbers at the bottleneck are the embedding. In the reference design the encoder has 67.1M parameters:
+
+| Stage | Parameters | Share |
+|---|---|---|
+| Embeddings | 2.02M | 3% |
+| Field attention ×4 | 24.8M | 37% |
+| Bridge | 591K | under 1% |
+| Sequence attention ×6 | 37.2M | 55% |
+| Bottleneck (256 numbers) | 197K | under 1% |
+| Heads | 2.36M | 4% |
+
+Most of the capacity sits in the two attention stacks.
+
+## How does it learn without labels?
+
+It uses self-supervised next-payment prediction. Each payment points to the next one, and that next payment is the answer. Nobody labels anything.
+
+Take a window of 256 payments. Only the last payment has no successor, so one window gives 255 lessons. Every new payment on any card adds one more lesson.
+
+The loop runs like this:
+
+1. At each position, the model guesses the next payment.
+2. It is then shown what actually came next.
+3. Each guess is checked field by field, for example merchant, amount band and hour.
+4. Each miss nudges the encoder a little.
+
+The training loss is the mean of the field errors, taken at every position.
+
+The model may only look backwards. The output at position t has read only events up to t. This keeps the future hidden, as it is when a real payment reaches the bank.
+
+### The prediction head
+
+At each position the 256-number bottleneck feeds a shared trunk of two Linear+ReLU layers. One pass then feeds every head, one per field:
+
+- amount band: 200 outcomes
+- merchant category: 300
+- merchant: 4,096
+- entry mode: 4
+- time since previous: 100
+
+A caveat on the diagram: it is labelled "one head per field, 13 in all", but only five heads are drawn, so the list above shows just those five.
+
+The whole head is about 2M parameters, under 3% of the model. It is small on purpose, so the encoder does the real work. After training, the head is discarded. Only the encoder survives, now practised at reading card histories.
+
+## How is the embedding used?
+
+The embedding can feed small task heads. The lab behind this design tested them against a tuned XGBoost tree model and against published models.
+
+## The catch and the takeaway
+
+The numbers above come from one reference design. Results the lab reports from its own tests are not a guarantee for your data. A TFM also still has to meet the privacy and regulatory limits on which features may be used for certain decisions.
+
+If you hold payment histories, treat them as ordered sequences with time gaps. Pretrain an encoder on next-payment prediction, then reuse its embedding for many tasks instead of building a new feature pipeline for each.
+
+## Sources {.sources}
+
+- [Build Your Own Transaction Foundation Model Blueprint by NVIDIA](https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model), build.nvidia.com
+- [TFM #1: What is a transaction foundation model? Payments read like words](https://www.youtube.com/watch?v=tpDaJpYkxjg), YouTube · AI in 60 Seconds
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
