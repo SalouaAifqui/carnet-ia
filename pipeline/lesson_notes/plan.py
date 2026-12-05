@@ -101,7 +101,8 @@ def make_plan(answer: dict, groups: list, concepts: list, sections: list, thread
         legend.setdefault(label(s), f"{s.get('platform')} · {s.get('course') + ' · lesson ' + s.get('lesson') if s.get('course') else s.get('title')}")
     return {"run": thread, "legend": legend,
             "how_to": "Pages without flags are approved. For a flagged page: fix it (section, title, concepts) "
-                      "and set approved: true, or leave it false to skip it. A skip is final only when approved.",
+                      "and set approved: true, or leave it false to skip it. A skip is final only when approved. "
+                      "`order` is the reading order inside a section: change it to move a page.",
             "run_flags": run_flags + unit_flags, "pages": pages, "skipped": skipped}
 
 
@@ -142,7 +143,7 @@ def render_md(plan: dict, sections: list, concepts_total: int, cost: float) -> s
                                        else "") for f in p["flags"])
         kind = "" if p["kind"] == "notion" else f" _({p['kind']})_"
         n = sum(len(c.get("merges") or [c["id"]]) for c in p["concepts"])
-        out.append(f"- {mark} {p['title']}{kind} · {n} concepts · {' '.join(p['sources'])}"
+        out.append(f"- {mark} {p.get('order')}. {p['title']}{kind} · {n} concepts · {' '.join(p['sources'])}"
                    + (f" · ⚠ {notes}" if notes else ""))
     out += ["", f"## Skipped ({len(plan['skipped'])}): final only if you approve them in plan.yaml", ""]
     out += [f"- {s['title']} · {' '.join(s['from'])} · _{s['reason']}_" for s in plan["skipped"]]

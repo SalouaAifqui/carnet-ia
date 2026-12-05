@@ -57,6 +57,24 @@ def publish(thread: str, paths: list[str], repo: Path, branch: str, title: str, 
     return url
 
 
+def update(thread: str, paths: list[str], repo: Path, branch: str, message: str, with_pipeline: bool = False) -> None:
+    """Push a new version of pages onto an existing pull request branch (after comments or a fix)."""
+    runs = ROOT / "output" / "runs" / thread
+    order = {p["path"]: p["order"] for p in yaml.safe_load((runs / "plan.yaml").read_text())["pages"]}
+    dirty = [l[3:] for l in run(["git", "status", "--porcelain"], repo).splitlines()]
+    if any(not (with_pipeline and d.startswith("pipeline/")) for d in dirty):
+        raise SystemExit("The site repository has uncommitted changes outside pipeline/: stopped.")
+    run(["git", "fetch", "-q", "origin", branch], repo)
+    run(["git", "switch", "-q", branch], repo)
+    run(["git", "pull", "-q", "--ff-only", "origin", branch], repo)
+    for path in paths:
+        (repo / path).write_text(page_text(runs / "site" / path, order[path], path.split("/")[0]))
+    run(["git", "add", *paths, *(["pipeline"] if with_pipeline else [])], repo)
+    run(["git", *AUTHOR, "commit", "-q", "-m", message + TRAILER], repo)
+    run(["git", "push", "-q", "origin", branch], repo)
+    run(["git", "switch", "-q", "main"], repo)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="lesson_notes.publish")
     parser.add_argument("--thread", required=True)

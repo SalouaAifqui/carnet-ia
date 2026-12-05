@@ -2,7 +2,8 @@
 
 Rules (BRIEF.md, « LLM juges »):
 - an issue must quote its evidence; the quote is checked against the real text (rapidfuzz >= 90):
-  missing / misreading → the SOURCE quote must exist; invented / code → the OUTPUT quote must exist.
+  missing / misreading → the SOURCE quote must exist; invented / unattributed / code → the OUTPUT
+  quote must exist.
   An issue whose evidence cannot be found is discarded;
 - only "critical" issues trigger the one allowed correction; "minor" ones are only reported.
 """
@@ -61,7 +62,7 @@ def verify(issues: list[dict], source_corpus: str, output_corpus: str) -> tuple[
     kept, discarded = [], []
     for issue in issues:
         kind = issue.get("type")
-        if kind in ("invented", "code"):
+        if kind in ("invented", "code", "unattributed"):
             ok = found(issue.get("output_quote"), output_corpus)
         else:
             ok = found(issue.get("source_quote"), source_corpus)

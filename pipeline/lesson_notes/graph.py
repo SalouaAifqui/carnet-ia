@@ -1,7 +1,9 @@
-"""The pipeline as a LangGraph graph (phase A: up to the fusion of the concepts).
+"""The pipeline as a LangGraph graph.
 
 START → load_sources → Send (one per unit) → unit subgraph → fusion
-      → build_site_index → cluster_concepts → route_concepts → review_plan (interrupt: plan.yaml) → END
+      → build_site_index → cluster_concepts → route_concepts (plan, then reading order per section)
+      → review_plan (interrupt 1: plan.yaml) → write_pages ⇄ check_pages → render_site
+      → review_diff (interrupt 2: approve → END, reject with comments → write_pages)
 unit subgraph: [cached?] read ⇄ judge_notes → extract ⇄ judge_concepts → finish   (⇄ = one correction at most)
 A unit whose source, prompts and models have not changed is not recomputed (pipeline/cache.json).
 
@@ -29,9 +31,10 @@ from .adapters import ADAPTERS
 from .judges import critical, found, issues_block, normalise, ocr_text, parse_json, verify
 from .llm import call, call_batch, call_batch_many, cost, key, parts_from_source
 from . import prompts
-from .prompts import PAGE_HEADER, SKETCH
+from .prompts import JUDGE_PAGE, ORDER_PAGES, PAGE_HEADER, SKETCH
 from .prompts import CLUSTER_CONCEPTS, EXTRACT_CONCEPTS, FIX, JUDGE, PLAN_PAGES, READ_LESSON, SECOND_PASS, WRITE_PAGE
-from .writer import build_site, code_checks, page_file, page_units, units_text, writer_input
+from .writer import (build_site, code_checks, link_checks, page_file, page_units, section_outline, units_text,
+                     writer_input)
 from .plan import label, make_plan, render_md
 from .preview import build_preview
 from .site_index import build_index
@@ -114,12 +117,13 @@ def source_corpus(unit: dict) -> str:
 
 
 def judge(node: str, unit: dict, source: list, output: str, previous: list | None,
-          source_text: str, output_text: str) -> tuple[list, list, dict]:
-    """(kept issues, discarded issues, cost). Second pass: only the previous issues are re-checked."""
+          source_text: str, output_text: str, system: str = JUDGE) -> tuple[list, list, dict]:
+    """(kept issues, discarded issues, cost). Second pass: only the previous issues are re-checked.
+    Notes and concepts use JUDGE (strict: nothing may be lost); pages use JUDGE_PAGE."""
     content = [("text", "SOURCE:")] + source + [("text", "OUTPUT:\n" + output)]
     if previous:
         content.append(("text", SECOND_PASS + issues_block(previous)))
-    text, spent = llm(node, unit, content, JUDGE)
+    text, spent = llm(node, unit, content, system)
     try:
         issues = parse_json(text).get("issues", [])
     except (ValueError, AttributeError):
@@ -320,7 +324,7 @@ def load_sources(state: RunState) -> dict:
     """Step 1 for every source (skipped when sources.yaml has not changed since the last ingestion)."""
     path = Path(state["sources_file"])
     entries = yaml.safe_load(path.read_text())["sources"]          # only the sources count, not the site settings
-    stamp = hashlib.sha256(json.dumps([{k: v for k, v in e.items() if k != "label"} for e in entries],
+    stamp = hashlib.sha256(json.dumps([{k: v for k, v in e.items() if k not in ("label", "publisher")} for e in entries],
                                       sort_keys=True).encode()).hexdigest()
     labels = {e["url"]: e["label"] for e in entries if e.get("label")}
     done = OUTPUT / "ingestion.json"
@@ -391,6 +395,49 @@ def cluster_concepts(state: RunState) -> dict:
     return {"groups": groups, "costs": [spent]}
 
 
+def publishers(sources_file: str):
+    """who(source) → the `publisher` that sources.yaml gives for that source, or None. A course entry
+    covers all its lessons (matched on the course name in its URL). Read at writing time, so the
+    cached notes and concepts stay valid."""
+    entries = yaml.safe_load(Path(sources_file).read_text())["sources"]
+
+    def who(source: dict):
+        for e in entries:
+            if e.get("publisher") and (e["url"] == source.get("url") or
+                                       (source.get("course") and f"/courses/{source['course']}/" in e["url"])):
+                return e["publisher"]
+        return None
+    return who
+
+
+def order_pages(plan: dict) -> tuple[dict, dict | None]:
+    """Reading order inside each section (one small call): a page comes after the pages whose
+    concepts it needs. The planner's order is kept where the model gives nothing usable."""
+    by_section: dict = {}
+    for p in plan["pages"]:
+        if p.get("section"):
+            by_section.setdefault(p["section"], []).append(p)
+    asked = {s: [{"path": p["path"], "title": p["title"], "kind": p.get("kind"),
+                  "concepts": [c.get("title") for c in p["concepts"]]} for p in ps]
+             for s, ps in by_section.items() if len(ps) > 1}
+    spent = None
+    answer = {}
+    if asked:
+        try:
+            answer, spent = run_llm("order_pages", [("text", json.dumps(asked, ensure_ascii=False))], ORDER_PAGES)
+        except (RuntimeError, ValueError):
+            answer = {}
+    for section, ps in by_section.items():
+        paths = [q for q in (answer.get(section) or []) if isinstance(q, str)] if isinstance(answer, dict) else []
+        rank = {path: n for n, path in enumerate(dict.fromkeys(paths))}
+        ps.sort(key=lambda p: (rank.get(p["path"], len(rank)), p["order"]))     # unknown pages keep their place, last
+        for n, p in enumerate(ps, 1):
+            p["order"] = n
+    sections = list(dict.fromkeys(p.get("section") for p in plan["pages"]))
+    plan["pages"].sort(key=lambda p: (sections.index(p.get("section")), p["order"]))
+    return plan, spent
+
+
 def route_concepts(state: RunState) -> dict:
     """Step 6: groups → pages in the taxonomy's sections (batch planning on a blank site, D16)
     → plan.yaml (to edit) and plan.md (to read)."""
@@ -406,12 +453,13 @@ def route_concepts(state: RunState) -> dict:
     answer, spent = run_llm("route_concepts", content, PLAN_PAGES)
     plan = make_plan(answer, state["groups"], state.get("concepts", []), sections, state["thread"],
                      [{"unit": f["unit"], "kind": f["kind"], "detail": f["detail"]} for f in state.get("flags", [])])
+    plan, order_spent = order_pages(plan)
     folder = OUTPUT / "runs" / state["thread"]
     (folder / "plan.yaml").write_text(yaml.safe_dump(plan, sort_keys=False, allow_unicode=True, width=110))
     planning_cost = sum(c["cost_usd"] for c in state.get("costs", []) if c["node"] in ("cluster_concepts",)) \
-        + spent["cost_usd"]
+        + spent["cost_usd"] + (order_spent["cost_usd"] if order_spent else 0)
     (folder / "plan.md").write_text(render_md(plan, sections, len(state.get("concepts", [])), planning_cost))
-    return {"plan": plan, "plan_file": str(folder / "plan.yaml"), "costs": [spent]}
+    return {"plan": plan, "plan_file": str(folder / "plan.yaml"), "costs": [spent] + ([order_spent] if order_spent else [])}
 
 
 def review_plan(state: RunState) -> dict:
@@ -431,15 +479,16 @@ def write_pages(state: RunState) -> dict:
     pages = [p for p in state["plan"]["pages"] if p.get("approved") and p.get("section") in sections]
     wanted = set(review.get("pages") or [p["path"] for p in pages]) if review else None
     requests = {}
+    who = publishers(state["sources_file"])
     written = set(state.get("last_written") or [p["path"] for p in pages])
     for n, page in enumerate(pages):
         if tries and (page["path"] not in written or not critical(state["page_issues"].get(page["path"], []))):
             continue                                 # a correction only for the pages written in this round
         if wanted is not None and not tries and page["path"] not in wanted:
             continue
-        units = page_units(page, concepts)
-        siblings = [q["title"] for q in pages if q["section"] == page["section"] and q is not page]
-        content = [("text", writer_input(page, units, sections[page["section"]]["path"], siblings))]
+        units = page_units(page, concepts, who)
+        content = [("text", writer_input(page, units, sections[page["section"]]["path"],
+                                         section_outline(page, pages)))]
         if tries:
             content += [("text", "YOUR PREVIOUS OUTPUT:\n" + state["drafts"][page["path"]]),
                         ("text", FIX + issues_block(critical(state["page_issues"][page["path"]])))]
@@ -481,16 +530,19 @@ def check_pages(state: RunState) -> dict:
     previous = state.get("page_issues", {})
     written = set(state.get("last_written") or pages)
     todo = [path for path in pages if path in written and (tries == 1 or critical(previous.get(path, [])))]
+    who = publishers(state["sources_file"])
+    approved = [p for p in state["plan"]["pages"] if p.get("approved") and p.get("section")]
 
     def one(path):
-        units = page_units(pages[path], concepts)
+        units = page_units(pages[path], concepts, who)
         body = state["drafts"][path]
         source = units_text(units)
-        issues = code_checks(body)
+        outline = {q["file"] for q in section_outline(pages[path], approved) if not q["current"]}
+        issues = code_checks(body) + link_checks(body, outline)
         try:
             kept, discarded, spent = judge("check_pages", {"key": path}, [("text", source)], body,
                                            critical(previous.get(path, [])) if tries == 2 else None,
-                                           normalise(source), normalise(body))
+                                           normalise(source), normalise(body), JUDGE_PAGE)
         except RuntimeError as error:
             return path, issues, [], None, str(error)
         return path, issues + kept, discarded, spent, None

@@ -2,7 +2,8 @@
 
 Taken from the video « More Skills, Dumber AI: Why Your AI Agent Gets Worse » (AI Odyssey,
 https://www.youtube.com/watch?v=9KsUhAiXqxQ), chosen by Saloua on 2026-12-05 as the model voice.
-The rules below are in the WRITE_PAGE prompt (lesson_notes/prompts.py).
+The rules below are in the WRITE_PAGE prompt (lesson_notes/prompts.py), used as a toolbox (see the
+changes at the end).
 
 What the video does, and the rule we take from it:
 
@@ -18,3 +19,25 @@ What the video does, and the rule we take from it:
 | "Here's the problem." "Step one…" "Notice what did not change." | Signpost the structure in plain words. |
 | "A new study led from the University of Illinois Chicago measured exactly this." | Attribute a result to whoever produced it, never to the material we read. |
 | "But there's a catch the headline hides." | End with the limits or the catch, then one practical takeaway. |
+
+## Changes after reading the first pages (2026-12-05)
+
+The first seven pages followed every rule on every page, and it showed. What changed in WRITE_PAGE:
+
+- **A toolbox, not a checklist.** The rules above are used when the page needs them. Headings mix
+  statements and questions; a stock phrase ("Think of…", "Notice what did not change", "Here is the
+  problem", "Step one…") appears at most once per page.
+- **Keep what changes understanding.** Every number, condition, caveat and example that changes what
+  the reader understands stays; implementation detail (file names, script options, token ids, row
+  numbers, lists of alternative datasets) goes. The page judge (JUDGE_PAGE) counts an illustrative
+  detail left out as minor, never critical. The notes judge stays strict.
+- **Say who claims what.** Comparisons, benchmark results and verdicts on other approaches are
+  attributed, and the maker of the product a claim favours is named as such (`publisher` in
+  sources.yaml). A strong claim from a single commercial source gets a word of caution in the catch.
+- **The header boxes add, they do not repeat.** "In 30 seconds" gives conclusions, the key concepts
+  give definitions, and the introduction sets up the question instead of summarising the page.
+- **Only what the reader can see, only numbers that are written.** A page never describes a chart,
+  slide or diagram as if the reader could see it ("the tallest bar"), and never gives a value
+  estimated from a picture. The code checks reject both, like a sentence that announces a next step.
+- **A section reads as one course.** Pages are ordered (ORDER_PAGES), each writer gets the section
+  outline, does not redefine what earlier pages cover, links to them, and carries on a shared example.
