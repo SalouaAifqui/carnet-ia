@@ -1,0 +1,187 @@
+---
+title: 'Adapting a pretrained encoder: probe vs LoRA vs scratch'
+subtitle: Comparing frozen-embedding probes, LoRA adaptation and scratch training for a pretrained encoder.
+date: '2026-12-05'
+site-section: Inside Models › Training & adaptation
+kind: notion
+concepts:
+- id: articles-arxiv-org-html-2604-08649v1-26
+  title: Embedding probing
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S13
+  - S17
+- id: articles-arxiv-org-html-2604-08649v1-27
+  title: LoRA fine-tuning of the PRAGMA backbone
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S13
+  - S18
+- id: articles-arxiv-org-html-2604-08649v1-32
+  title: LoRA fine-tuning versus training from scratch
+  source: Revolut PRAGMA
+  segments:
+  - S23
+- id: articles-arxiv-org-html-2604-08649v1-33
+  title: LoRA versus embedding-only probe
+  source: Revolut PRAGMA
+  segments:
+  - S24
+sources:
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 2
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Adapting a pretrained encoder&quot;, &quot;size&quot;: 36, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 110, &quot;y&quot;: 150, &quot;text&quot;: &quot;Customer history&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 175, &quot;w&quot;: 120, &quot;h&quot;: 90, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 4, &quot;cols&quot;: 3}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [185, 220], &quot;to&quot;: [290, 220], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 300, &quot;y&quot;: 170, &quot;w&quot;: 140, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 370, &quot;y&quot;: 150, &quot;text&quot;: &quot;Pretrained encoder&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [450, 200], &quot;to&quot;: [600, 130], &quot;bend&quot;: -0.15, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [450, 225], &quot;to&quot;: [600, 260], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [450, 250], &quot;to&quot;: [600, 390], &quot;bend&quot;: 0.15, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 125, &quot;text&quot;: &quot;Probe: frozen&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 160, &quot;text&quot;: &quot;fast, ranks ideas&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 265, &quot;text&quot;: &quot;LoRA: 2-4 % weights&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 300, &quot;text&quot;: &quot;matches or beats scratch&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 395, &quot;text&quot;: &quot;Scratch: no encoder&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 430, &quot;text&quot;: &quot;task model alone&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[880, 110], [900, 110], [900, 320], [880, 320]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [905, 215], &quot;to&quot;: [960, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 930, &quot;y&quot;: 260, &quot;text&quot;: &quot;+72.9 %&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 930, &quot;y&quot;: 295, &quot;text&quot;: &quot;PR-AUC&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 505, &quot;text&quot;: &quot;Catch: gains vary by task, one system only (PRAGMA)&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A frozen probe is a quick, cheap signal, but LoRA on 2-4 % of weights delivers the real gains, up to +72.9 % PR-AUC, though results come from Revolut&#x27;s PRAGMA alone.&quot;}"></div><figcaption>A frozen probe is a quick, cheap signal, but LoRA on 2-4 % of weights delivers the real gains, up to +72.9 % PR-AUC, though results come from Revolut&#x27;s PRAGMA alone.</figcaption></figure>
+```
+
+::: {.in30}
+- A frozen-embedding probe is fast and useful for ranking features, checkpoints and tasks, but it performs well below LoRA.
+- LoRA updates about 2-4 % of weights and matches or beats scratch training on every PRAGMA-M task, with the largest gain on communication engagement.
+- Gains over the probe are large and task-dependent, from +72.9 % PR-AUC on engagement (Small) down to a few percent on lifetime value; results come from Revolut's PRAGMA alone.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Embedding probe`
+
+A lightweight head trained on frozen encoder vectors, with the backbone left unchanged.
+:::
+::: {.concept}
+`LoRA (Low-Rank Adaptation)`
+
+Updates a small share of encoder weights, about 2-4 %, while the rest of the backbone stays frozen.
+:::
+::: {.concept}
+`Scratch model`
+
+A task-specific model trained from zero, ignoring the pretrained encoder.
+:::
+::: {.concept}
+`[USR] and [EVT] tokens`
+
+Representations taken from the History Encoder output that the probe can be trained on.
+:::
+::: {.concept}
+`PR-AUC`
+
+A metric summarising precision-recall performance, used to compare models across tasks on this page.
+:::
+:::
+
+You have a pretrained encoder that turns a customer's history into vectors. Now you need it to do a job: predict whether someone opens a message, flag a risky credit applicant, or suggest the next product. You have three options. Freeze the encoder and train a small head on its embeddings (a probe). Adapt a small slice of its weights with LoRA. Or ignore the encoder and train a task model from scratch.
+
+The choice matters. Revolut reports that on its PRAGMA encoder, LoRA beats a frozen-embedding probe on every task and scale, by as much as +72.9 % PR-AUC on communication engagement for the Small model. This page explains what each option does, what it costs, and when to use it.
+
+## What is an embedding probe?
+
+An embedding probe freezes the backbone and trains a lightweight head on the vectors it produces. Nothing inside the encoder changes.
+
+Think of the encoder as a camera that has already taken the photograph. The probe only asks how much of what you need is visible in it.
+
+Here is how Revolut's PRAGMA probe works, step by step:
+
+1. Take predefined train, validation and test partitions.
+2. Forward each record through the frozen encoder. The vector comes from the History Encoder output.
+3. Get a fixed-size vector per record.
+4. Train a linear probe (logistic or linear regression) on the training partition.
+
+Three representations were tested: the [USR] token, the final [EVT] token, and a combination of both.
+
+Some practical details:
+
+- The architecture is pre-norm, so embeddings are standard-scaled before fitting.
+- The L-BFGS optimiser gave the best results and converged quickly.
+- Results are robust to hyper-parameter choice, and fitting typically takes a couple of minutes.
+- A GBDT also performs well on lower-dimensional embeddings (for example 192-d). But it needs per-task tuning and longer fitting, so it is less practical for rapid evaluation.
+
+## What is a probe good for?
+
+Speed. A probe lets you iterate before you commit to heavier adaptation. Typical uses:
+
+- Check whether a new feature brings the expected gain.
+- Select a checkpoint after a pre-training run.
+- Decide whether a task is worth pursuing as a downstream target at all.
+
+A probe is a fast measurement tool. As the numbers below show, it is not the strongest way to get performance.
+
+## What does LoRA change?
+
+Low-Rank Adaptation (LoRA) updates a small share of the weights and leaves the rest frozen. In PRAGMA, about 2-4 % of weights are updated, which is the parameter overhead. The backbone stays mostly frozen, which reduces catastrophic forgetting. The backbone is also shared across tasks.
+
+The setup, as Revolut describes it:
+
+- LoRA is applied to the QKV projections and MLP layers inside the encoder layers. This is common practice.
+- Default rank is 8 and alpha is 8. On smaller datasets, rank was also swept over {4, 8, 16}.
+- The optimiser is Adam.
+- Training typically takes about 1/8 of the pre-training wall-clock time. It converges in 12 hours to a few days, depending on dataset size.
+
+LoRA bridges the general representations learned in pre-training and the needs of a specific task.
+
+## How does LoRA compare with training from scratch?
+
+On PRAGMA-M, LoRA matches or exceeds a task-specific model trained from scratch on all tasks. Gains of LoRA over scratch:
+
+| Task | Metric | LoRA vs. scratch |
+|---|---|---|
+| Comm. engagement | PR-AUC | +18.6 % |
+| | ROC-AUC | +5.0 % |
+| Credit scoring | PR-AUC | +13.0 % |
+| | ROC-AUC | +1.6 % |
+| Product rec. | mAP | +10.3 % |
+| Recurrent txns | F1 | +0.6 % |
+| Lifetime value | PR-AUC | +0.4 % |
+| | ROC-AUC | +0.3 % |
+
+Notice where the gain is largest: communication engagement. The interpretation is that the pre-trained backbone captures diverse event patterns that are hard to learn from a single downstream task.
+
+Notice also where it is small. For recurrent transactions and lifetime value, scratch baselines already capture most of the task structure. LoRA keeps parity without regression.
+
+The production implication is that several independent, high-maintenance models can be consolidated into one shared system. Accuracy holds, and the trainable parameter footprint is much smaller.
+
+## How does LoRA compare with the probe?
+
+Here the gaps are larger. Gains of LoRA over the embedding-only reference, for the Small, Medium and Large models:
+
+| Task | Metric | S | M | L |
+|---|---|---|---|---|
+| Product rec. | mAP | +57.2 % | +68.4 % | +68.1 % |
+| External fraud | Precision | +30.8 % | +29.8 % | +23.8 % |
+| | Recall | +27.4 % | +24.5 % | +13.3 % |
+| Comm. engagement | PR-AUC | +72.9 % | +49.7 % | +54.1 % |
+| | ROC-AUC | +16.9 % | +11.2 % | +13.5 % |
+| Credit scoring | PR-AUC | +18.0 % | +20.4 % | +10.3 % |
+| | ROC-AUC | +0.2 % | +2.4 % | +1.5 % |
+| Recurrent txns | F1 | +4.5 % | +3.2 % | +2.3 % |
+| Lifetime value | PR-AUC | +3.6 % | +2.4 % | +2.9 % |
+| | ROC-AUC | +4.7 % | +3.4 % | +3.9 % |
+
+The pattern:
+
+- LoRA wins on every task and every scale.
+- The largest gain is communication engagement, +72.9 % PR-AUC at Small, with significant leads at M and L.
+- Credit scoring peaks at +20.4 % PR-AUC for M. LoRA layers are especially effective at this scale for complex classification.
+- Recurrent transactions and lifetime value gains are modest, between +2.3 % and +4.7 %.
+
+Revolut's reading is that LoRA captures task-specific nuances that fixed embeddings may miss.
+
+## What is the catch?
+
+These numbers come from one system, PRAGMA, on Revolut's own tasks. The gains vary a lot by task: huge for engagement and product recommendation, small for recurrent transactions and lifetime value. A probe is also not a stand-in for the final score. It sits well below LoRA, so its value is as a cheap signal for ranking features, checkpoints and candidate tasks.
+
+## Takeaway
+
+Use the probe to decide quickly whether a feature, a checkpoint or a task deserves attention. Use LoRA to get the performance, since it matches or beats scratch training with a small share of trainable weights. Expect the biggest payoff on tasks where event patterns are diverse and hard to learn from one objective alone.
+
+## Sources {.sources}
+
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org

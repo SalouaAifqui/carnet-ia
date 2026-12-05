@@ -54,7 +54,7 @@ def code_checks(body: str) -> list[dict]:
         issues.append({"type": "code", "severity": "critical", "explanation": "a line of code in the text",
                        "source_quote": None, "output_quote": None})
     meta = re.findall(r"\b(?:the )?(?:instructor|speaker|lecturer|narrator)s?\b|\b(?:in|this|the|previous|next) "
-                      r"(?:lesson|course|video|slide|notebook)s?\b|\[[^\]]*\bS\d+\b[^\]]*\]|\bL\d{2}\b", body, re.I)
+                      r"(?:lesson|course|video|slide)s?\b|\b(?:the|this) notebook\b|\[[^\]]*\bS\d+\b[^\]]*\]|\bL\d{2}\b", body, re.I)
     if meta:
         issues.append({"type": "format", "severity": "critical",
                        "explanation": "the page refers to the teaching material or cites segments: "
