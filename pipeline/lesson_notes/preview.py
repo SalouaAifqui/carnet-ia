@@ -140,6 +140,7 @@ page-layout: full
         web["title"] = "Carnet IA · preview"
         web.pop("site-url", None)
     web["navbar"]["left"] = navbar
+    web.get("page-footer", {}).pop("left", None)                    # no tagline in the footer
     web["sidebar"] = sidebars
     config["format"]["html"]["include-after-body"] = list(config["format"]["html"].get("include-after-body", [])) \
         + [f"_includes/{include}" for include in INCLUDES]
