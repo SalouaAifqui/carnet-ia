@@ -58,7 +58,6 @@
   .wnotes li { position: relative; padding: .02rem 0 .02rem .95rem; font: 500 1.12rem/1.18 var(--hand); }
   .wnotes li::before { content: "~"; position: absolute; left: 0; color: var(--tink); font-weight: 700; }
   .wstring { width: 0; height: 26px; margin: 6px auto; border-left: 1.5px dashed var(--pencil); }
-  .wlegend { margin: 1.4rem 0 0; text-align: right; font: 500 1.05rem var(--hand); color: var(--ink-dim); }
   /* home: topics side by side, arrows between them, the toolbox underneath */
   .wflow { display: grid; align-items: start; }
   .wcol { min-width: 0; display: flex; flex-direction: column; }
@@ -278,7 +277,6 @@
         map.appendChild(aside);
       });
     }
-    map.appendChild(el("p", "wlegend", (only ? "dashed" : "faded") + " = coming soon · click any title"));
     draw();
     if (window.ResizeObserver) new ResizeObserver(draw).observe(map);
     else window.addEventListener("resize", draw);
