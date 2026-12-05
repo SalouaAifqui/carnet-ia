@@ -1,0 +1,168 @@
+---
+title: 'Case study: NVIDIA transaction foundation model blueprint'
+subtitle: NVIDIA's reference pipeline turning transactions into reusable embeddings for fraud and personalization.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: case-study
+concepts:
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-4
+  title: Transaction foundation model pipeline architecture
+  source: NVIDIA blueprint
+  segments:
+  - S2
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-5
+  title: Key features of the transaction foundation model blueprint
+  source: NVIDIA blueprint
+  segments:
+  - S3
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-7
+  title: NVIDIA NeMo framework and NeMo Automodel
+  source: NVIDIA blueprint
+  segments:
+  - S1
+  - S2
+  - S3
+  - S5
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-8
+  title: NVIDIA RAPIDS (cuDF, cuML)
+  source: NVIDIA blueprint
+  segments:
+  - S1
+  - S2
+  - S5
+- id: articles-build-nvidia-com-nvidia-build-your-own-transaction-foundation-model-9
+  title: Third-party software stack of the blueprint
+  source: NVIDIA blueprint
+  segments:
+  - S5
+sources:
+- label: NVIDIA blueprint
+  platform: build.nvidia.com
+  title: Build Your Own Transaction Foundation Model Blueprint by NVIDIA | NVIDIA NIM
+  course: null
+  lesson: null
+  url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
+order: 22
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Transaction foundation model&quot;, &quot;size&quot;: 36, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 130, &quot;w&quot;: 120, &quot;h&quot;: 90, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 110, &quot;y&quot;: 250, &quot;text&quot;: &quot;Transactions&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 240, &quot;y&quot;: 150, &quot;w&quot;: 140, &quot;h&quot;: 60, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 310, &quot;y&quot;: 188, &quot;text&quot;: &quot;Tokenizer&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 310, &quot;y&quot;: 240, &quot;text&quot;: &quot;RAPIDS (GPU)&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 450, &quot;y&quot;: 120, &quot;w&quot;: 140, &quot;h&quot;: 110, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 520, &quot;y&quot;: 260, &quot;text&quot;: &quot;Pretrained model&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 520, &quot;y&quot;: 290, &quot;text&quot;: &quot;NeMo&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 170, &quot;text&quot;: &quot;[0.2, 0.9, ...]&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 210, &quot;text&quot;: &quot;Embeddings&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [180, 175], &quot;to&quot;: [235, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [385, 175], &quot;to&quot;: [445, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [595, 175], &quot;to&quot;: [665, 175], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [760, 235], &quot;to&quot;: [760, 330], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 620, &quot;y&quot;: 340, &quot;w&quot;: 280, &quot;h&quot;: 60, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 380, &quot;text&quot;: &quot;Fraud detection&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 440, &quot;text&quot;: &quot;+ XGBoost features&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 760, &quot;y&quot;: 475, &quot;text&quot;: &quot;personalization&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[240, 330], [240, 345], [590, 345], [590, 330]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 385, &quot;text&quot;: &quot;Same path for training and inference&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 490, &quot;text&quot;: &quot;Catch: tied to NVIDIA GPU stack&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Raw transactions are tokenized the same way in training and inference, fed to a pretrained model, and the resulting embeddings boost tasks like fraud detection.&quot;}"></div><figcaption>Raw transactions are tokenized the same way in training and inference, fed to a pretrained model, and the resulting embeddings boost tasks like fraud detection.</figcaption></figure>
+```
+
+::: {.in30}
+- The blueprint turns raw **transactions** into reusable numeric **embeddings** via a five-stage pipeline: Data, Tokenizer, Foundation Model, Embeddings, Use Cases.
+- Training and inference share the same **processing and tokenization** steps, so the model sees consistent inputs at inference as it did in training.
+- RAPIDS handles GPU data processing and tokenization, while NeMo (with Automodel) handles pretraining; the embeddings can augment existing models such as XGBoost fraud classifiers.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Embedding`
+
+A vector of numbers summarising what the model has learned about a transaction or a history.
+:::
+::: {.concept}
+`Foundation model`
+
+A model pretrained once on large volumes of historical transactions, then reused for downstream tasks.
+:::
+::: {.concept}
+`Tokenization`
+
+The GPU step that converts tabular transactions into tokens the model can process.
+:::
+::: {.concept}
+`RAPIDS`
+
+NVIDIA's GPU-accelerated libraries (cuDF, cuML) that handle data processing and tokenization in the pipeline.
+:::
+::: {.concept}
+`NeMo Automodel`
+
+The NeMo library used for training the foundation model at scale.
+:::
+::: {.concept}
+`Augmentation`
+
+Adding embedding-based features to an existing machine learning model, such as a fraud classifier.
+:::
+:::
+
+NVIDIA's transaction foundation model blueprint shows how to turn raw payment records into reusable numeric representations, called embeddings, and how to feed them to tasks such as fraud detection or personalization. It is a reference pipeline: data processing, tokenization, pretraining, embedding extraction, downstream use. This page walks through that pipeline, its main features and the software it relies on.
+
+## What problem does the blueprint address?
+
+Think of a table of transactions. Each row is one transaction, and your model needs a useful numeric summary of it.
+
+A foundation model takes a particular route. It is pretrained once on large volumes of historical transactions, then reused. The reusable part is the embedding: a vector that summarises what the model has learned about a transaction or a history.
+
+The blueprint is NVIDIA's recipe for building that whole chain on GPUs. It gives you a ready-to-use embedding recipe instead of leaving you to assemble every piece yourself.
+
+## How does the pipeline flow?
+
+The architecture has five stages, read left to right: Data, Tokenizer, Foundation Model, Embeddings, Use Cases.
+
+Follow one transaction through it.
+
+- **Historical path (training).** Historical transactions enter a training pipeline. They go through GPU data processing (NVIDIA RAPIDS Data Processing), then GPU tokenization (NVIDIA RAPIDS Tokenization). The tokens feed NeMo pretraining, which produces the pretrained model.
+- **Current path (inference).** A current transaction enters an inference pipeline. It goes through the same data processing and the same tokenization. The tokens now go straight to the pretrained model.
+- **Embeddings.** The pretrained model outputs embeddings through an extraction step.
+- **Use cases.** The embeddings feed fraud detection first, then personalization and other uses.
+
+Notice what did not change between training and inference: the processing and tokenization steps. Only the data source and the model's role differ. Reusing the same path keeps the inputs consistent, so the model sees at inference the same kind of tokens it saw in training.
+
+## What does the blueprint offer?
+
+Its key features are:
+
+- A ready-to-use recipe that makes creating embeddings easy.
+- Hands-on techniques showing how to tokenize tabular transactions.
+- Use of the NeMo framework to build the embeddings.
+- Training at scale with the NeMo Automodel library.
+- Optimization for speed and performance at scale.
+- The ability to augment existing machine learning models with features based on the new embeddings.
+
+The last point matters in practice. You can add the embeddings as extra features to your existing models.
+
+## Which NVIDIA tools do what?
+
+Two tool families split the work.
+
+**RAPIDS (cuDF, cuML)** handles GPU-accelerated data processing and tokenization. It is the front of the pipeline, for both historical and current transactions. The example relies on NVIDIA CUDA-X libraries for this data processing.
+
+**NeMo (with NeMo Automodel)** handles foundation model training and inference. In the architecture it covers pretraining and supplies the pretrained model used at inference. Automodel is the library used for training at scale. The example also uses the NeMo framework for model fine-tuning.
+
+Think of RAPIDS as the kitchen that prepares the ingredients quickly, and NeMo as the oven that turns them into the finished model.
+
+## Which other software does the blueprint use?
+
+The blueprint also depends on third-party libraries.
+
+| Library | Role in the blueprint |
+|---|---|
+| PyTorch 2.x | Deep learning framework |
+| HuggingFace Transformers | Model checkpointing and loading |
+| XGBoost | Gradient-boosted trees for fraud detection |
+| scikit-learn | Classical ML preprocessing, metrics, baseline utilities |
+| pandas | CPU dataframe operations, interoperability with GPU pipelines |
+| NumPy | Array operations across preprocessing and inference |
+| CuPy | GPU array operations for tokenizer and embedding workflows |
+| matplotlib | Static visualizations |
+| seaborn | Statistical plotting for dataset exploration |
+| plotly | Interactive 3D embedding visualization |
+| tqdm | Progress bars in notebook inference workflows |
+| ipywidgets | Notebook widget support |
+| torchdata | Stateful data loading for model training |
+
+XGBoost is worth a second look. It supplies the gradient-boosted trees used for fraud detection, and the blueprint's embeddings can augment such models with extra features.
+
+## What is the catch?
+
+The blueprint is a pipeline description and a toolset. It names the stages, features and libraries, but it does not give performance figures here. You cannot conclude from the architecture alone that embeddings beat a well-tuned tree model on your data. It is also tied to NVIDIA's GPU stack (RAPIDS, NeMo, CuPy), so adopting it means adopting that ecosystem.
+
+**Takeaway:** keep one processing and tokenization path for training and inference, pretrain once, then use the embeddings as extra features for your existing models, such as a fraud classifier.
+
+## Sources {.sources}
+
+- [Build Your Own Transaction Foundation Model Blueprint by NVIDIA](https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model), build.nvidia.com
