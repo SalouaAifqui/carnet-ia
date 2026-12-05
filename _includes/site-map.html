@@ -44,6 +44,18 @@
   .wcloud.soon > .wshape { filter: url(#wmap-pencil); mix-blend-mode: normal; }
   .wcloud.soon > .wshape path { fill: none; stroke: var(--pencil); stroke-dasharray: 4 6; stroke-width: 1.3; stroke-opacity: .8; }
   .wcloud > :not(.wshape) { position: relative; }
+  /* indigo paper (the default theme): the map lies on the page itself, light ink, brighter pigments */
+  body.quarto-dark .wmap { background: transparent; box-shadow: none;
+    --ink: #f3ecdf; --ink-dim: #b9b3cf; --pencil: #8f8ac0; --sepia: #f0b36a; }
+  body.quarto-dark .wmap .w-inside-models    { --t: #e8a948; --tink: #f4c470; }
+  body.quarto-dark .wmap .w-ground-with-data { --t: #d98aa3; --tink: #f2a7bf; }
+  body.quarto-dark .wmap .w-build-agents     { --t: #8f84f0; --tink: #b9b1ff; }
+  body.quarto-dark .wmap .w-measure          { --t: #df7d5c; --tink: #f5a585; }
+  body.quarto-dark .wmap .w-ship             { --t: #3fb8a2; --tink: #7fe0c9; }
+  body.quarto-dark .wmap .w-toolbox          { --t: #a3b04a; --tink: #cbd47a; }
+  body.quarto-dark .wcloud > .wshape { mix-blend-mode: normal; }
+  body.quarto-dark .wcloud > .wshape path { fill-opacity: .26; }
+  body.quarto-dark .wcloud.whead > .wshape path { fill-opacity: .4; }
   /* the pieces */
   .whead { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 18px 16px 0; padding: .5rem .8rem .6rem; transition: transform .2s; }
   .whead:hover { transform: translateY(-3px) rotate(-1deg); }

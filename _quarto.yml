@@ -88,14 +88,14 @@ website:
     right: Built with [Quarto](https://quarto.org) · [GitHub](https://github.com/SalouaAifqui/carnet-ia)
 format:
   html:
-    theme:
-      light:
-      - cosmo
-      - assets/theme.scss
+    theme:                          # dark (indigo paper) first: it is the default, light is the toggle
       dark:
       - cosmo
       - assets/theme.scss
       - assets/theme-dark.scss
+      light:
+      - cosmo
+      - assets/theme.scss
     toc: true
     toc-title: On this page
     toc-location: right

@@ -44,5 +44,5 @@ nav.page-navigation .nav-page-next a, .learning-path .lp-n, .compare > .col.soli
 
 /* the night notebook: washes glow a little on indigo paper instead of darkening it */
 :root { --wash-blend: normal; --wash-k: .8; }
-/* maps keep their cream paper at night, like the synthesis sketches */
-.wmap { background: #fbf6ec !important; border-radius: 8px; padding-inline: clamp(1rem, 2.5vw, 2.25rem) !important; }
+/* maps lie on the indigo page itself (Saloua's choice, 2026-12-05); the synthesis sketches keep their cream paper */
+.wmap { background: transparent !important; box-shadow: none !important; }
