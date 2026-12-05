@@ -48,8 +48,7 @@ def topic_map(track_id: str) -> str:
             f'data-root="../"></div></section>\n```')
 
 
-HOME_MAP = """<section class="wmap-section" id="map" aria-labelledby="map-title">
-  <div class="wmap-head"><h2 id="map-title">The map</h2><span>Every page of the notebook, from the model to the safeguards</span></div>
+HOME_MAP = """<section class="wmap-section" id="map" aria-label="Map of the notebook">
   <div class="wmap" data-site-map data-root=""></div>
 </section>"""
 

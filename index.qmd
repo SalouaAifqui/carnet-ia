@@ -25,8 +25,7 @@ page-layout: full
   </div>
 </section>
 
-<section class="wmap-section" id="map" aria-labelledby="map-title">
-  <div class="wmap-head"><h2 id="map-title">The map</h2><span>Every page of the notebook, from the model to the safeguards</span></div>
+<section class="wmap-section" id="map" aria-label="Map of the notebook">
   <div class="wmap" data-site-map data-root=""></div>
 </section>
 ```
