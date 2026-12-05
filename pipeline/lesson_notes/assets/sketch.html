@@ -1,94 +1,137 @@
-<!-- Carnet IA blackboard sketches: each <div class="sketch" data-spec='{...}'> is drawn by hand (rough.js)
-     on a dark board with a handwritten font. The spec is written by the pipeline (lesson_notes, SKETCH prompt). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<!-- Carnet IA synthesis sketches: each <div class="sketch" data-spec='{...}'> is drawn in the browser as a
+     watercolour page of the notebook: ink lines drawn by hand (rough.js), shapes filled with a pigment wash,
+     handwritten labels. The spec is written by the pipeline (lesson_notes, SKETCH prompt) and is unchanged:
+     its colour names (white, blue, green, yellow, pink, orange, gray, dim) are mapped to ink and pigments here. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap">
 <style>
-  .sketch-figure { margin: 0 0 1.6rem; border-radius: 14px; overflow: hidden; background: #0d0d0f; border: 1px solid #222; }
+  .sketch-figure {
+    margin: 0 0 1.6rem; border-radius: 6px; overflow: hidden;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E"),
+      #fbf6ec;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 36px -30px rgba(60, 40, 20, .5);
+  }
   .sketch-figure .sketch svg { display: block; width: 100%; height: auto; }
-  .sketch-figure figcaption, .sketch-figure .sketch-caption { color: #9aa0a6; font-size: .85rem; padding: .55rem 1rem .8rem; border-top: 1px solid #1f1f23; }
-  .home-hero .sketch-figure { margin-bottom: 1.8rem; }
+  .sketch-figure figcaption, .sketch-figure .sketch-caption {
+    color: #a5652f; font: 500 1.15rem/1.3 Caveat, "Segoe Print", cursive; padding: .2rem 1.2rem .9rem;
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
 <script>
 (function () {
-  var COLOURS = { white: "#f1f1f1", blue: "#7aa7ff", green: "#8ee08a", yellow: "#ffd866", pink: "#ff8fb1",
-                  orange: "#ffb070", gray: "#8b8f96", dim: "#4a4d52" };
-  var NS = "http://www.w3.org/2000/svg";
-  function col(c) { return COLOURS[c] || COLOURS.white; }
+  /* spec colour → [ink for lines and text, pigment for washes] */
+  var COLOURS = {
+    white:  ["#2b2540", "#8f87a6"],   /* ink */
+    blue:   ["#3a2ea8", "#5a4bd6"],   /* Majorelle blue */
+    green:  ["#0f6b5c", "#1f9e8a"],   /* zellige green */
+    yellow: ["#9a5f00", "#e39a1f"],   /* saffron: what is already written */
+    pink:   ["#9c3558", "#d9708f"],   /* Marrakech rose */
+    orange: ["#9c3a1d", "#d4623f"],   /* terracotta */
+    gray:   ["#6e6782", "#b9b3cf"],
+    dim:    ["#a8a2bd", "#d6d1e2"]
+  };
+  var NS = "http://www.w3.org/2000/svg", n = 0;
+  function ink(c) { return (COLOURS[c] || COLOURS.white)[0]; }
+  function pigment(c) { return (COLOURS[c] || COLOURS.white)[1]; }
   function draw(holder) {
     var spec;
     try { spec = JSON.parse(holder.getAttribute("data-spec")); } catch (e) { return; }
-    var w = spec.width || 1000, h = spec.height || 560;
+    var w = spec.width || 1000, h = spec.height || 560, id = "sk-wash-" + (n++);
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", spec.caption || "Sketch");
+    /* the wash: ragged edges, uneven pigment, darker rim */
+    svg.innerHTML = '<defs><filter id="' + id + '" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="' + (3 + n) + '" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feGaussianBlur in="d" stdDeviation="1.1" result="b"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="21" result="m"/>' +
+      '<feColorMatrix in="m" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.25" result="ma"/>' +
+      '<feComposite in="b" in2="ma" operator="in" result="bloom"/>' +
+      '<feMorphology in="b" operator="erode" radius="2" result="er"/><feComposite in="b" in2="er" operator="out" result="rim"/>' +
+      '<feMerge><feMergeNode in="bloom"/><feMergeNode in="rim"/></feMerge></filter></defs>';
     holder.innerHTML = "";
     holder.appendChild(svg);
+    var washes = document.createElementNS(NS, "g");
+    washes.setAttribute("filter", "url(#" + id + ")");
+    washes.setAttribute("style", "mix-blend-mode:multiply");
+    svg.appendChild(washes);
     var rc = rough.svg(svg);
     var seed = 7;
     function opts(c, extra) {
-      var o = { stroke: col(c), strokeWidth: 2.2, roughness: 1.4, bowing: 1.2, seed: seed++ };
+      var o = { stroke: ink(c), strokeWidth: 1.7, roughness: 1.1, bowing: 1, seed: seed++ };
       for (var k in (extra || {})) o[k] = extra[k];
       return o;
     }
+    function wash(tag, attrs, c, opacity) {      /* a pigment wash under a shape */
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      e.setAttribute("fill", pigment(c));
+      e.setAttribute("fill-opacity", opacity || 0.3);
+      washes.appendChild(e);
+    }
     function arrowHead(x1, y1, x2, y2, c) {
-      var a = Math.atan2(y2 - y1, x2 - x1), l = 16;
+      var a = Math.atan2(y2 - y1, x2 - x1), l = 15;
       svg.appendChild(rc.line(x2, y2, x2 - l * Math.cos(a - 0.45), y2 - l * Math.sin(a - 0.45), opts(c)));
       svg.appendChild(rc.line(x2, y2, x2 - l * Math.cos(a + 0.45), y2 - l * Math.sin(a + 0.45), opts(c)));
     }
-    function label(text, x, y, c, size) {             // a label inside a box or a circle
+    function text(s, x, y, c, size, bold, anchor, rotate) {
       var t = document.createElementNS(NS, "text");
-      t.setAttribute("x", x); t.setAttribute("y", y + (size || 26) * 0.35);
-      t.setAttribute("fill", col(c)); t.setAttribute("font-family", "Caveat, 'Comic Sans MS', cursive");
-      t.setAttribute("font-size", size || 26); t.setAttribute("text-anchor", "middle");
-      t.textContent = text; svg.appendChild(t);
+      t.setAttribute("x", x); t.setAttribute("y", y);
+      t.setAttribute("fill", ink(c));
+      t.setAttribute("font-family", "Caveat, 'Segoe Print', cursive");
+      t.setAttribute("font-size", size);
+      t.setAttribute("font-weight", bold ? 700 : 500);
+      t.setAttribute("text-anchor", anchor || "middle");
+      if (rotate) t.setAttribute("transform", "rotate(" + rotate + " " + x + " " + y + ")");
+      t.textContent = s;
+      svg.appendChild(t);
     }
     (spec.items || []).forEach(function (it) { try {
       it.kind = it.kind || it.type;                    // tolerate "type" for "kind"
       var c = it.color || "white";
       if (it.kind === "text") {
-        var t = document.createElementNS(NS, "text");
-        t.setAttribute("x", it.x); t.setAttribute("y", it.y);
-        t.setAttribute("fill", col(c));
-        t.setAttribute("font-family", "Caveat, 'Comic Sans MS', cursive");
-        t.setAttribute("font-size", it.size || 30);
-        t.setAttribute("font-weight", it.bold ? 700 : 500);
-        t.setAttribute("text-anchor", it.anchor || "middle");
-        if (it.rotate) t.setAttribute("transform", "rotate(" + it.rotate + " " + it.x + " " + it.y + ")");
-        t.textContent = it.text;
-        svg.appendChild(t);
+        text(it.text, it.x, it.y, c, it.size || 30, it.bold, it.anchor, it.rotate);
       } else if (it.kind === "arrow") {
         var f = it.from, to = it.to, bend = it.bend || 0;
         var mx = (f[0] + to[0]) / 2 - (to[1] - f[1]) * bend, my = (f[1] + to[1]) / 2 + (to[0] - f[0]) * bend;
         svg.appendChild(rc.curve([f, [mx, my], to], opts(c)));
         arrowHead(mx, my, to[0], to[1], c);
       } else if (it.kind === "line") {
-        svg.appendChild(rc.linearPath(it.points, opts(c, it.dashed ? { strokeLineDash: [8, 8] } : {})));
+        svg.appendChild(rc.linearPath(it.points, opts(c, it.dashed ? { strokeLineDash: [7, 8], strokeWidth: 1.3 } : {})));
       } else if (it.kind === "circle") {
-        svg.appendChild(rc.circle(it.x, it.y, (it.r || 20) * 2, opts(c)));
-        if (it.label) label(it.label, it.x, it.y, c);
+        var r = it.r || 20;
+        wash("circle", { cx: it.x, cy: it.y, r: r * 1.04 }, c, 0.32);
+        svg.appendChild(rc.circle(it.x, it.y, r * 2, opts(c)));
+        if (it.label) text(it.label, it.x, it.y + 9, c, 26);
       } else if (it.kind === "box") {
+        wash("rect", { x: it.x - 3, y: it.y - 3, width: it.w + 6, height: it.h + 6, rx: 10 }, c, 0.3);
         svg.appendChild(rc.rectangle(it.x, it.y, it.w, it.h, opts(c)));
-        if (it.label) label(it.label, it.x + it.w / 2, it.y + it.h / 2, c);
+        if (it.label) text(it.label, it.x + it.w / 2, it.y + it.h / 2 + 9, c, 26);
       } else if (it.kind === "network") {               // a small neural network icon
         var cols = [3, 4, 3], gx = it.w / (cols.length - 1), pts = [];
-        cols.forEach(function (n, i) {
+        wash("ellipse", { cx: it.x + it.w / 2, cy: it.y + it.h / 2, rx: it.w * 0.62, ry: it.h * 0.62 }, c, 0.22);
+        cols.forEach(function (k, i) {
           pts.push([]);
-          for (var j = 0; j < n; j++) pts[i].push([it.x + i * gx, it.y + (j + 0.5) * it.h / n]);
+          for (var j = 0; j < k; j++) pts[i].push([it.x + i * gx, it.y + (j + 0.5) * it.h / k]);
         });
         for (var i = 0; i < cols.length - 1; i++) pts[i].forEach(function (a) { pts[i + 1].forEach(function (b) {
-          svg.appendChild(rc.line(a[0], a[1], b[0], b[1], opts("gray", { strokeWidth: 1, roughness: 0.8 }))); }); });
+          svg.appendChild(rc.line(a[0], a[1], b[0], b[1], opts("gray", { strokeWidth: 0.9, roughness: 0.7 }))); }); });
         pts.forEach(function (layer) { layer.forEach(function (p) {
-          svg.appendChild(rc.circle(p[0], p[1], 14, opts(c, { fill: "#0d0d0f", fillStyle: "solid" }))); }); });
+          svg.appendChild(rc.circle(p[0], p[1], 14, opts(c, { fill: "#fbf6ec", fillStyle: "solid" }))); }); });
       } else if (it.kind === "table") {                 // a small grid: rows x cols
-        var r = it.rows || 3, k = it.cols || 4;
+        var rows = it.rows || 3, k = it.cols || 4;
+        wash("rect", { x: it.x - 2, y: it.y - 2, width: it.w + 4, height: it.h / rows + 4 }, c, 0.38);   // header row
+        wash("rect", { x: it.x - 2, y: it.y - 2, width: it.w + 4, height: it.h + 4 }, c, 0.14);
         svg.appendChild(rc.rectangle(it.x, it.y, it.w, it.h, opts(c)));
-        for (var a = 1; a < r; a++) svg.appendChild(rc.line(it.x, it.y + a * it.h / r, it.x + it.w, it.y + a * it.h / r, opts(c, { strokeWidth: 1.2 })));
-        for (var b = 1; b < k; b++) svg.appendChild(rc.line(it.x + b * it.w / k, it.y, it.x + b * it.w / k, it.y + it.h, opts(c, { strokeWidth: 1.2 })));
+        for (var a = 1; a < rows; a++) svg.appendChild(rc.line(it.x, it.y + a * it.h / rows, it.x + it.w, it.y + a * it.h / rows, opts(c, { strokeWidth: 1 })));
+        for (var b = 1; b < k; b++) svg.appendChild(rc.line(it.x + b * it.w / k, it.y, it.x + b * it.w / k, it.y + it.h, opts(c, { strokeWidth: 1 })));
       }
     } catch (e) { /* one malformed item never blanks the whole sketch */ } });
   }
   function all() { if (window.rough) document.querySelectorAll(".sketch[data-spec]").forEach(draw); }
+  window.carnetSketches = all;
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all); else window.addEventListener("load", all);
 })();
 </script>
