@@ -684,3 +684,10 @@ body.all-notes #quarto-content > main.content { max-width: 1240px; }
 
 /* ---------- footer ---------- */
 .nav-footer { border-top: 1px solid $line; font-family: $ui; font-size: .875rem; color: $muted; min-height: 64px; }
+
+.navbar .nav-link[href*="inside-models/"] { --dot: #{$t-llms}; }
+.navbar .nav-link[href*="ground-with-data/"] { --dot: #{$t-tools}; }
+.navbar .nav-link[href*="build-agents/"] { --dot: #{$t-agents}; }
+.navbar .nav-link[href*="measure/"] { --dot: #{$t-eval}; }
+.navbar .nav-link[href*="ship/"] { --dot: #{$t-guardrails}; }
+.navbar .nav-link[href*="toolbox/"] { --dot: #{$t-daily}; }

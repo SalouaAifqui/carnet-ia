@@ -1,0 +1,12 @@
+yt-dlp
+pyyaml
+pytest
+imagehash
+Pillow
+opencv-python-headless<5    # 5.x dropped the Haar face detector
+pytesseract
+numpy
+beautifulsoup4
+langgraph
+langgraph-checkpoint-sqlite
+rapidfuzz

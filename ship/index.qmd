@@ -1,0 +1,55 @@
+---
+title: Ship with Guardrails
+body-classes: topic t-guardrails tracks
+path: tracks
+toc: false
+sidebar: false
+page-layout: full
+---
+
+::: {.topic-hero}
+# Ship with Guardrails {.topic-h1}
+
+
+
+[]{.topic-stats data-stat="topic" data-topic="ship"}
+:::
+
+::: {.track-cards}
+::: {.t-guardrails}
+[**5.1 Guardrails** []{.tc-stat data-stat="summary" data-topic="ship" data-section="guardrails"}](#track-guardrails)
+:::
+::: {.t-guardrails}
+[**5.2 Security** []{.tc-stat data-stat="summary" data-topic="ship" data-section="security"}](#track-security)
+:::
+::: {.t-guardrails}
+[**5.3 LLMOps** []{.tc-stat data-stat="summary" data-topic="ship" data-section="llmops"}](#track-llmops)
+:::
+::: {.t-guardrails}
+[**5.4 Governance & compliance** []{.tc-stat data-stat="summary" data-topic="ship" data-section="governance"}](#track-governance)
+:::
+:::
+
+## 5.1 Guardrails {#track-guardrails .group-title .planned data-folder="guardrails"}
+
+::: {.group-meta}
+runtime validators on inputs and outputs · No page yet.
+:::
+
+## 5.2 Security {#track-security .group-title .planned data-folder="security"}
+
+::: {.group-meta}
+red teaming, prompt injection, tool permissions · No page yet.
+:::
+
+## 5.3 LLMOps {#track-llmops .group-title .planned data-folder="llmops"}
+
+::: {.group-meta}
+deployment, cost, caching, prompt versioning · No page yet.
+:::
+
+## 5.4 Governance & compliance {#track-governance .group-title .planned data-folder="governance"}
+
+::: {.group-meta}
+EU AI Act, model risk, auditability · No page yet.
+:::

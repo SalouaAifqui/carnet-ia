@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOPICS = ["llms", "agents", "evaluation", "guardrails"]       # navbar order
+TOPICS = ['inside-models', 'ground-with-data', 'build-agents', 'measure', 'ship', 'toolbox']       # navbar order
 WORDS_PER_MINUTE = 200
 SECTION = re.compile(r'^## (.+?) \{([^}]*\.group-title[^}]*)\}\s*$', re.M)
 

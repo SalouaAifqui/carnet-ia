@@ -1,0 +1,18 @@
+# Sources of one pipeline run (phase A test, 2026-11-29)
+site:
+  path: ..                    # the site repository (this pipeline lives in pipeline/)
+  language: en
+  taxonomy: taxonomy.yaml       # closed list of sections
+  blank: true                   # test on an empty site: existing pages are ignored
+sources:
+  - type: deeplearning_ai          # the whole course, found from any of its lesson pages
+    url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/x74gwf/introduction
+    lessons: all
+  - type: article
+    url: https://build.nvidia.com/nvidia/build-your-own-transaction-foundation-model
+    label: NVIDIA blueprint
+  - type: article
+    url: https://arxiv.org/html/2604.08649v1
+    label: Revolut PRAGMA
+  - type: youtube
+    url: https://www.youtube.com/watch?v=tpDaJpYkxjg

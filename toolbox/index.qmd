@@ -1,0 +1,64 @@
+---
+title: Toolbox
+body-classes: topic t-daily tracks
+path: tracks
+toc: false
+sidebar: false
+page-layout: full
+---
+
+::: {.topic-hero}
+# Toolbox {.topic-h1}
+
+cross-cutting, outside the learning path: one page per tool, framework or library
+
+[]{.topic-stats data-stat="topic" data-topic="toolbox"}
+:::
+
+::: {.track-cards}
+::: {.t-daily}
+[**T.1 Frameworks** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="frameworks"}](#track-frameworks)
+:::
+::: {.t-daily}
+[**T.2 Observability** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="observability"}](#track-observability)
+:::
+::: {.t-daily}
+[**T.3 Protocols & SDK** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="protocols-sdk"}](#track-protocols-sdk)
+:::
+::: {.t-daily}
+[**T.4 Ecosystems** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="ecosystems"}](#track-ecosystems)
+:::
+::: {.t-daily}
+[**T.5 Eval & guardrails libraries** []{.tc-stat data-stat="summary" data-topic="toolbox" data-section="eval-guardrails-libs"}](#track-eval-guardrails-libs)
+:::
+:::
+
+## T.1 Frameworks {#track-frameworks .group-title .planned data-folder="frameworks"}
+
+::: {.group-meta}
+LangChain, LangGraph, LlamaIndex · No page yet.
+:::
+
+## T.2 Observability {#track-observability .group-title .planned data-folder="observability"}
+
+::: {.group-meta}
+LangSmith, Langfuse · No page yet.
+:::
+
+## T.3 Protocols & SDK {#track-protocols-sdk .group-title .planned data-folder="protocols-sdk"}
+
+::: {.group-meta}
+MCP SDK and useful servers, Claude Agent SDK, OpenAI Agents SDK · No page yet.
+:::
+
+## T.4 Ecosystems {#track-ecosystems .group-title .planned data-folder="ecosystems"}
+
+::: {.group-meta}
+skills ecosystems, vendor platforms and blueprints · No page yet.
+:::
+
+## T.5 Eval & guardrails libraries {#track-eval-guardrails-libs .group-title .planned data-folder="eval-guardrails-libs"}
+
+::: {.group-meta}
+Ragas, DeepEval, Guardrails AI, NeMo Guardrails · No page yet.
+:::

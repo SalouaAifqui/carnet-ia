@@ -4,119 +4,26 @@ body-classes: home
 sidebar: false
 toc: false
 page-layout: full
-listing:
-  - id: start-here
-    contents:
-      - "llms/how-llms-work/how-transformer-llms-work.qmd"
-      - "agents/foundations/what-is-an-agent.qmd"
-      - "evaluation/llms/test-cases-and-benchmarks.qmd"
-      - "evaluation/guardrails/guardrails-for-llm-apps.qmd"
-    template: _templates/cards.ejs
-    sort: false
-    fields: [title, subtitle, image, date]
-  - id: latest
-    contents:
-      - "agents/*/*.qmd"
-      - "llms/*/*.qmd"
-      - "evaluation/*/*.qmd"
-      - "toolbox/*/*.qmd"
-    template: _templates/cards.ejs
-    sort: ["date desc", "title"]
-    max-items: 3
-    fields: [title, subtitle, image, date]
-    template-params:
-      show-date: true
 ---
 
 ```{=html}
 <section class="home-hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">A learning notebook on applied AI</p>
-    <h1 class="hero-title">Understand the models.<br>Build with them.<br>Use them well.</h1>
-    <p class="hero-lede">Notes, code and practical tips, written while learning: how LLMs work, how to build agents, and how to evaluate and safeguard them. Each note opens with one picture that sums it up.</p>
-    <div class="hero-actions">
-      <a class="btn-dark" href="llms/index.html">Start with “Inside LLMs” →</a>
-      <a class="btn-light" href="#topics">Browse the learning path</a>
-    </div>
-  </div>
+    <figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 620, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 38, &quot;text&quot;: &quot;Carnet IA: from data to shipped agents&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 110, &quot;y&quot;: 90, &quot;text&quot;: &quot;DATA&quot;, &quot;size&quot;: 20, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 30, &quot;y&quot;: 110, &quot;w&quot;: 160, &quot;h&quot;: 50, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Text&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 30, &quot;y&quot;: 172, &quot;w&quot;: 160, &quot;h&quot;: 50, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Images&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 30, &quot;y&quot;: 234, &quot;w&quot;: 160, &quot;h&quot;: 50, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Tables&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 30, &quot;y&quot;: 296, &quot;w&quot;: 160, &quot;h&quot;: 50, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Time series&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 30, &quot;y&quot;: 358, &quot;w&quot;: 160, &quot;h&quot;: 50, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Event sequences&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 400, &quot;y&quot;: 90, &quot;text&quot;: &quot;INSIDE MODELS&quot;, &quot;size&quot;: 20, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 280, &quot;y&quot;: 110, &quot;w&quot;: 240, &quot;h&quot;: 60, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;LLMs vs tabular FMs&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 280, &quot;y&quot;: 185, &quot;w&quot;: 240, &quot;h&quot;: 50, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Training &amp; adaptation&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 280, &quot;y&quot;: 250, &quot;w&quot;: 240, &quot;h&quot;: 60, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Foundation model map&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 280, &quot;y&quot;: 325, &quot;w&quot;: 240, &quot;h&quot;: 50, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Choosing a model&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 400, &quot;y&quot;: 410, &quot;text&quot;: &quot;Ground with data: prompts, RAG&quot;, &quot;size&quot;: 16, &quot;color&quot;: &quot;green&quot;, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 280, &quot;y&quot;: 425, &quot;w&quot;: 240, &quot;h&quot;: 50, &quot;color&quot;: &quot;green&quot;, &quot;label&quot;: &quot;Context &amp; RAG&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 90, &quot;text&quot;: &quot;BUILD AGENTS&quot;, &quot;size&quot;: 20, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;circle&quot;, &quot;x&quot;: 770, &quot;y&quot;: 200, &quot;r&quot;: 65, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Agent&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 620, &quot;y&quot;: 290, &quot;w&quot;: 100, &quot;h&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Tools&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 730, &quot;y&quot;: 290, &quot;w&quot;: 100, &quot;h&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Memory&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 840, &quot;y&quot;: 290, &quot;w&quot;: 100, &quot;h&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;label&quot;: &quot;Skills&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 620, &quot;y&quot;: 345, &quot;w&quot;: 320, &quot;h&quot;: 40, &quot;color&quot;: &quot;yellow&quot;, &quot;label&quot;: &quot;Agents and data: churn scoring&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 300, &quot;y&quot;: 525, &quot;w&quot;: 190, &quot;h&quot;: 60, &quot;color&quot;: &quot;pink&quot;, &quot;label&quot;: &quot;Measure: evals&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 520, &quot;y&quot;: 525, &quot;w&quot;: 190, &quot;h&quot;: 60, &quot;color&quot;: &quot;pink&quot;, &quot;label&quot;: &quot;Ship: guardrails&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 740, &quot;y&quot;: 525, &quot;w&quot;: 200, &quot;h&quot;: 60, &quot;color&quot;: &quot;gray&quot;, &quot;label&quot;: &quot;Toolbox&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [190, 260], &quot;to&quot;: [280, 260], &quot;color&quot;: &quot;white&quot;, &quot;bend&quot;: 0}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [520, 250], &quot;to&quot;: [705, 215], &quot;color&quot;: &quot;white&quot;, &quot;bend&quot;: 0.1}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [400, 475], &quot;to&quot;: [705, 235], &quot;color&quot;: &quot;green&quot;, &quot;bend&quot;: -0.2}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [780, 390], &quot;to&quot;: [640, 525], &quot;color&quot;: &quot;pink&quot;, &quot;bend&quot;: 0.2}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [490, 555], &quot;to&quot;: [520, 555], &quot;color&quot;: &quot;pink&quot;, &quot;bend&quot;: 0}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [710, 555], &quot;to&quot;: [740, 555], &quot;color&quot;: &quot;gray&quot;, &quot;bend&quot;: 0}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 90, &quot;y&quot;: 450, &quot;text&quot;: &quot;Yellow = pages written&quot;, &quot;size&quot;: 16, &quot;color&quot;: &quot;yellow&quot;, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Data flows into foundation models, which are grounded and turned into agents that are then measured and shipped with guardrails, with yellow marking the families already written.&quot;}"></div><figcaption>Data flows into foundation models, which are grounded and turned into agents that are then measured and shipped with guardrails, with yellow marking the families already written.</figcaption></figure>
 
+    <p class="hero-eyebrow">A technology watch on applied AI</p>
+    <h1 class="hero-title">Understand the models.<br>Build with them.<br>Use them well.</h1>
+    <p class="hero-lede">Key concepts of applied AI, synthesised from courses, papers and videos.</p>
+    <div class="hero-actions"><a class="btn-dark" href="inside-models/index.html">Start with “Inside Models” →</a></div>
+  </div>
   <div class="learning-path" aria-labelledby="lp-label">
     <p class="lp-label" id="lp-label">The learning path</p>
-    <a class="lp-step t-llms" href="llms/index.html">
-      <span class="lp-n">1</span>
-      <span class="lp-text"><span class="lp-name">Inside LLMs</span><span class="lp-desc">Architectures, comparisons, models</span></span>
-      <span class="lp-stat" data-stat="summary" data-topic="llms"></span>
-    </a>
-    <div class="lp-link" aria-hidden="true"></div>
-    <a class="lp-step t-agents" href="agents/index.html">
-      <span class="lp-n">2</span>
-      <span class="lp-text"><span class="lp-name">Build Agents</span><span class="lp-desc">Tools, skills, memory</span></span>
-      <span class="lp-stat" data-stat="summary" data-topic="agents"></span>
-    </a>
-    <div class="lp-link" aria-hidden="true"></div>
-    <a class="lp-step t-eval" href="evaluation/index.html">
-      <span class="lp-n">3</span>
-      <span class="lp-text"><span class="lp-name">Measure What Matters</span><span class="lp-desc">Evaluate LLMs and agents</span></span>
-      <span class="lp-stat" data-stat="summary" data-topic="evaluation"></span>
-    </a>
-    <div class="lp-link" aria-hidden="true"></div>
-    <a class="lp-step t-guardrails" href="guardrails/index.html">
-      <span class="lp-n">4</span>
-      <span class="lp-text"><span class="lp-name">Ship with Guardrails</span><span class="lp-desc">Build the right safeguards</span></span>
-      <span class="lp-stat" data-stat="summary" data-topic="guardrails"></span>
-    </a>
+    <a class="lp-step t-llms" href="inside-models/index.html"><span class="lp-n">1</span><span class="lp-text"><span class="lp-name">Inside Models</span><span class="lp-desc">How LLMs work, Training &amp; adaptation, Foundation model map</span></span><span class="lp-stat" data-stat="summary" data-topic="inside-models"></span></a><div class="lp-link" aria-hidden="true"></div>
+<a class="lp-step t-tools" href="ground-with-data/index.html"><span class="lp-n">2</span><span class="lp-text"><span class="lp-name">Ground with Data</span><span class="lp-desc">Prompt &amp; context engineering, RAG foundations, Advanced RAG</span></span><span class="lp-stat" data-stat="summary" data-topic="ground-with-data"></span></a><div class="lp-link" aria-hidden="true"></div>
+<a class="lp-step t-agents" href="build-agents/index.html"><span class="lp-n">3</span><span class="lp-text"><span class="lp-name">Build Agents</span><span class="lp-desc">Foundations, Tools &amp; protocols, Skills</span></span><span class="lp-stat" data-stat="summary" data-topic="build-agents"></span></a><div class="lp-link" aria-hidden="true"></div>
+<a class="lp-step t-eval" href="measure/index.html"><span class="lp-n">4</span><span class="lp-text"><span class="lp-name">Measure What Matters</span><span class="lp-desc">Evaluating LLMs, Evaluating RAG, Evaluating agents</span></span><span class="lp-stat" data-stat="summary" data-topic="measure"></span></a><div class="lp-link" aria-hidden="true"></div>
+<a class="lp-step t-guardrails" href="ship/index.html"><span class="lp-n">5</span><span class="lp-text"><span class="lp-name">Ship with Guardrails</span><span class="lp-desc">Guardrails, Security, LLMOps</span></span><span class="lp-stat" data-stat="summary" data-topic="ship"></span></a><div class="lp-link" aria-hidden="true"></div>
+<a class="lp-step t-daily" href="toolbox/index.html"><span class="lp-n">6</span><span class="lp-text"><span class="lp-name">Toolbox</span><span class="lp-desc">Frameworks, Observability, Protocols &amp; SDK</span></span><span class="lp-stat" data-stat="summary" data-topic="toolbox"></span></a>
   </div>
-</section>
-
-<section class="home-section" aria-labelledby="start-here-title">
-  <div class="home-section-head">
-    <h2 id="start-here-title">Start here</h2>
-    <span>Four notes, one per section</span>
-  </div>
-```
-
-::: {#start-here}
-:::
-
-```{=html}
-</section>
-
-<section class="home-section" id="topics" aria-labelledby="topics-title">
-  <div class="home-section-head"><h2 id="topics-title">Topics</h2></div>
-  <div class="topic-cards">
-    <div class="topic-card t-llms">
-      <a class="tc-head" href="llms/index.html"><span class="tc-name">Inside LLMs</span><span class="tc-count" data-stat="count" data-topic="llms"></span></a>
-      <span class="tc-desc">Architectures, comparison boards, open-source and foundation models.</span>
-      <ul data-first-notes="llms"></ul>
-    </div>
-    <div class="topic-card t-agents">
-      <a class="tc-head" href="agents/index.html"><span class="tc-name">Build Agents</span><span class="tc-count" data-stat="count" data-topic="agents"></span></a>
-      <span class="tc-desc">What agents are and how to build them: tools, skills, memory, and a human who stays in control.</span>
-      <ul data-first-notes="agents"></ul>
-    </div>
-    <div class="topic-card t-eval">
-      <a class="tc-head" href="evaluation/index.html"><span class="tc-name">Measure What Matters</span><span class="tc-count" data-stat="count" data-topic="evaluation"></span></a>
-      <span class="tc-desc">Evaluation frameworks, then how to evaluate LLMs and agents.</span>
-      <ul data-first-notes="evaluation"></ul>
-    </div>
-    <div class="topic-card t-guardrails">
-      <a class="tc-head" href="guardrails/index.html"><span class="tc-name">Ship with Guardrails</span><span class="tc-count" data-stat="count" data-topic="guardrails"></span></a>
-      <span class="tc-desc">Build the right guardrails, and stop bad answers before anyone sees them.</span>
-      <ul data-first-notes="guardrails"></ul>
-    </div>
-  </div>
-</section>
-
-<section class="home-section" aria-labelledby="latest-title">
-  <div class="home-section-head">
-    <h2 id="latest-title">Latest notes</h2>
-    <a href="all-notes.html">All notes →</a>
-  </div>
-```
-
-::: {#latest}
-:::
-
-```{=html}
 </section>
 ```

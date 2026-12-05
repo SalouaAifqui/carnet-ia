@@ -1,16 +1,15 @@
 project:
   type: website
   output-dir: _site
+  pre-render: _scripts/notes_index.py
   render:
   - '*.qmd'
   - '**/*.qmd'
-  - '!agent/'
-  - '!reference/'
+  - '!pipeline/'
   - '!docs/'
-  pre-render: _scripts/notes_index.py
 website:
   title: Carnet IA
-  description: Notes on how LLMs work, how to build agents, and how to evaluate and safeguard them.
+  description: Key concepts of applied AI, synthesised from courses, papers and videos.
   site-url: https://salouaaifqui.github.io/carnet-ia/
   repo-url: https://github.com/SalouaAifqui/carnet-ia
   favicon: assets/logo.svg
@@ -24,61 +23,67 @@ website:
     logo: assets/logo.svg
     title: Carnet IA
     left:
-    - href: llms/index.qmd
-      text: Inside LLMs
-    - href: agents/index.qmd
+    - href: inside-models/index.qmd
+      text: Inside Models
+    - href: ground-with-data/index.qmd
+      text: Ground with Data
+    - href: build-agents/index.qmd
       text: Build Agents
-    - href: evaluation/index.qmd
+    - href: measure/index.qmd
       text: Measure What Matters
-    - href: guardrails/index.qmd
+    - href: ship/index.qmd
       text: Ship with Guardrails
+    - href: toolbox/index.qmd
+      text: Toolbox
     right:
     - icon: github
       href: https://github.com/SalouaAifqui/carnet-ia
       aria-label: GitHub
   sidebar:
-  - id: llms
-    title: Inside LLMs
+  - id: inside-models
+    title: Inside Models
     style: docked
     collapse-level: 1
     contents:
-    - llms/index.qmd
-    - section: Architectures
-      contents: llms/how-llms-work/*.qmd
-  - id: agents
+    - inside-models/index.qmd
+    - section: 1.1 How LLMs work
+      contents: inside-models/how-llms-work/*.qmd
+    - section: '1.3.2 Structured data: tabular'
+      contents: inside-models/foundation-model-map/tabular/*.qmd
+    - section: '1.3.4 Structured data: event sequences'
+      contents: inside-models/foundation-model-map/event-sequences/*.qmd
+  - id: ground-with-data
+    title: Ground with Data
+    style: docked
+    collapse-level: 1
+    contents:
+    - ground-with-data/index.qmd
+  - id: build-agents
     title: Build Agents
     style: docked
     collapse-level: 1
     contents:
-    - agents/index.qmd
-    - section: Agents, tools and skills
-      contents: agents/foundations/*.qmd
-    - section: Give agents a memory
-      contents: agents/memory/*.qmd
-    - section: Stay in control
-      contents: agents/control/*.qmd
-    - section: Tools in practice
-      contents:
-      - toolbox/tools/anthropic-skills-ecosystem.qmd
-      - toolbox/tools/claude-skills-in-apis-and-sdks.qmd
-  - id: evaluation
+    - build-agents/index.qmd
+    - section: 3.6.1 Agents on structured data
+      contents: build-agents/agents-and-data/structured/*.qmd
+  - id: measure
     title: Measure What Matters
     style: docked
     collapse-level: 1
     contents:
-    - evaluation/index.qmd
-    - section: Evaluating LLMs
-      contents: evaluation/llms/*.qmd
-    - section: Evaluating agents
-      contents: evaluation/agents/*.qmd
-  - id: guardrails
+    - measure/index.qmd
+  - id: ship
     title: Ship with Guardrails
     style: docked
     collapse-level: 1
     contents:
-    - guardrails/index.qmd
-    - section: Build the right guardrails
-      contents: evaluation/guardrails/*.qmd
+    - ship/index.qmd
+  - id: toolbox
+    title: Toolbox
+    style: docked
+    collapse-level: 1
+    contents:
+    - toolbox/index.qmd
   page-footer:
     left: Carnet IA · notes written while learning
     right: Built with [Quarto](https://quarto.org) · [GitHub](https://github.com/SalouaAifqui/carnet-ia)
@@ -106,6 +111,7 @@ format:
     include-after-body:
     - _carnet/notes-data.html
     - _includes/reading.html
+    - _includes/sketch.html
     code-copy: true
     code-overflow: scroll
     highlight-style: dracula

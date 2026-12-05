@@ -1,0 +1,147 @@
+---
+title: 'Case study: Prior Labs TabPFN'
+subtitle: How TabPFN became a standard tabular model, its row-limit growth, and ways to use it.
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: tabular'
+kind: case-study
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-14
+  title: TabPFN row limit growth over time
+  source: L02
+  segments:
+  - S14
+- id: tabular-foundation-models-for-data-science-agents-07-how-are-tabular-foundation-models-built-18
+  title: 'Research direction: scaling up TabPFN''s row limit'
+  source: L07
+  segments:
+  - S22
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-13
+  title: TabPFN v2 publication and recognition
+  source: L02
+  segments:
+  - S13
+- id: tabular-foundation-models-for-data-science-agents-02-what-are-tabular-foundation-models-15
+  title: TabPFN access options (OSS, API/VPC, MCP)
+  source: L02
+  segments:
+  - S15
+sources:
+- label: L02
+  platform: DeepLearning.AI
+  title: what are tabular foundation models
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 02-what-are-tabular-foundation-models
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F
+- label: L07
+  platform: DeepLearning.AI
+  title: how are tabular foundation models built
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 07-how-are-tabular-foundation-models-built
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F
+order: 2
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;TabPFN: a foundation model for tables&quot;, &quot;size&quot;: 36, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 60, &quot;y&quot;: 150, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;rows&quot;: 5, &quot;cols&quot;: 4, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 315, &quot;text&quot;: &quot;past examples&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 345, &quot;text&quot;: &quot;+ new rows&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 215], &quot;to&quot;: [355, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 365, &quot;y&quot;: 150, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 450, &quot;y&quot;: 315, &quot;text&quot;: &quot;TabPFN&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 450, &quot;y&quot;: 345, &quot;text&quot;: &quot;default settings&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [545, 215], &quot;to&quot;: [660, 215], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 190, &quot;text&quot;: &quot;missing column&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 230, &quot;text&quot;: &quot;predicted&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 770, &quot;y&quot;: 275, &quot;text&quot;: &quot;beats tuned trees&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[60, 400], [940, 400]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: true}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 100, &quot;y&quot;: 450, &quot;text&quot;: &quot;10,000&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 100, &quot;y&quot;: 485, &quot;text&quot;: &quot;v2 rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [170, 450], &quot;to&quot;: [520, 450], &quot;bend&quot;: -0.15, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 345, &quot;y&quot;: 510, &quot;text&quot;: &quot;x10 per release&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 610, &quot;y&quot;: 450, &quot;text&quot;: &quot;10 million&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 610, &quot;y&quot;: 485, &quot;text&quot;: &quot;TabPFN-4 rows&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 850, &quot;y&quot;: 450, &quot;text&quot;: &quot;catch:&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 850, &quot;y&quot;: 485, &quot;text&quot;: &quot;free = non-commercial&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Give TabPFN a table of examples and it predicts the missing column, beating tuned trees with default settings while its row limit grows 1000x, though the free version is non-commercial.&quot;}"></div><figcaption>Give TabPFN a table of examples and it predicts the missing column, beating tuned trees with default settings while its row limit grows 1000x, though the free version is non-commercial.</figcaption></figure>
+```
+
+::: {.in30}
+- TabPFN v2 was reported as the first model to clearly outperform gradient-boosted trees on tabular data.
+- TabPFN 2.5 with default settings beats tuned LightGBM, XGBoost and CatBoost on normalized ROC AUC, per the page's benchmark.
+- The row limit grew from **10,000** in v2 to **10 million** in the projected TabPFN-4, and the free open-source route is non-commercial only.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Tabular data`
+
+Information organized in rows and columns, such as spreadsheets of past examples with a column to predict.
+:::
+::: {.concept}
+`Gradient-boosted trees`
+
+The usual reference models for tabular data, named here as LightGBM, XGBoost and CatBoost.
+:::
+::: {.concept}
+`Normalized ROC AUC`
+
+The benchmark score used on this page to compare TabPFN against the tree-based models.
+:::
+::: {.concept}
+`Row limit`
+
+The maximum number of rows a TabPFN version can handle, which has grown with each release.
+:::
+::: {.concept}
+`Open-weight model`
+
+A model whose trained weights are published so people can download and run it themselves.
+:::
+:::
+
+TabPFN is a foundation model for tables. You give it a spreadsheet of past examples, and it predicts the missing column for new rows. Think of customer churn, house prices, or whether a payment is fraudulent. TabPFN v2 became a standard tool for data scientists. This page follows that path: what the paper achieved, how fast the model has scaled, and how you can run it yourself.
+
+## What made TabPFN v2 a breakthrough?
+
+Gradient-boosted trees such as LightGBM, XGBoost and CatBoost are the usual reference points for tabular data. So what changed?
+
+In January 2025, TabPFN v2 appeared in Nature under the title "Accurate predictions on small data with a tabular foundation model" (Nature 637, 319–326, published 8 January 2025). The authors are Noah Hollmann, Samuel Müller, Lennart Purucker, Arjun Krishnakumar, Max Körfer, Shi Bin Hoo, Robin Tibor Schirrmeister and Frank Hutter.
+
+It was described as the first model to clearly outperform gradient-boosted trees on tabular data. That claim is what made the paper a breakthrough moment for tabular data.
+
+## How was it received?
+
+The numbers show a rapid uptake:
+
+| Indicator | Figure |
+|---|---|
+| Article accesses | 432k |
+| Citations | 438 |
+| Altmetric score | 515 |
+| GitHub stars | 6K+ |
+| Downloads | 3M+ |
+
+It was also reported as the most-cited paper published in Nature in 2025, alongside DeepSeek-R1. AlphaFold held that position for 2024. DeepSeek-R1 appeared in Nature in late 2025 and is also highly cited.
+
+Adoption followed the citations. TabPFN became a standard tool for data scientists. A tweet by Alejandro Saucedo (KubeCon 2025 AI Day Keynote), referring to the release of TabPFN 2.5, called it "the ImageNet moment for Tabular Data".
+
+## What does the benchmark show?
+
+The comparison uses normalized ROC AUC. On one side are LightGBM, XGBoost and CatBoost, each shown both tuned for one hour and with default settings. On the other is TabPFN 2.5 with default settings only.
+
+Notice what the comparison implies. TabPFN 2.5 is the tallest bar, at roughly 0.85, and it gets there without any tuning. The tree models get an hour of tuning and still sit lower.
+
+## How fast has the row limit grown?
+
+Initially TabPFN was limited to small datasets. Here is how the maximum number of rows changed:
+
+| Version | Date | Row limit |
+|---|---|---|
+| TabPFN v2 | Jan 2025 | 10,000 |
+| TabPFN-2.5 | Nov 2025 | 100,000 |
+| TabPFN-3 | May 2026 | 1,000,000 |
+| TabPFN-4 | Late 2026 | 10,000,000 |
+
+Each release multiplies the limit by ten. Plot it on a log scale and the points form a straight line. Overall that is a 1000x increase, from 10,000 to 10 million rows, in less than two years. Scaling the row limit is one of the clearest research directions for the model.
+
+## How can you use TabPFN?
+
+Like an open-weight language model, TabPFN can be reached in several ways.
+
+- **Open source, non-commercial.** Download the weights from Hugging Face, or install it with pip, and run it on your own machine.
+- **API (PRIOR).** Calls run on PRIOR's GPUs.
+- **VPC (PRIOR).** The model runs inside your own trusted cloud.
+- **MCP (PRIOR).** Agents talk to PRIOR's MCP server.
+
+The open-source route is for non-commercial use.
+
+## What is the catch?
+
+The row limit has grown a great deal, but the larger limits belong to newer versions, so check which version you are using. The free open-source route is non-commercial only.
+
+Your takeaway: if you work with a table, try TabPFN with default settings next to a tuned tree model and compare the results.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [What are tabular foundation models](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/8bjh0e/what-are-tabular-foundation-models%3F), [How are tabular foundation models built](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/dep1n9/how-are-tabular-foundation-models-built%3F)

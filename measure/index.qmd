@@ -1,0 +1,55 @@
+---
+title: Measure What Matters
+body-classes: topic t-eval tracks
+path: tracks
+toc: false
+sidebar: false
+page-layout: full
+---
+
+::: {.topic-hero}
+# Measure What Matters {.topic-h1}
+
+
+
+[]{.topic-stats data-stat="topic" data-topic="measure"}
+:::
+
+::: {.track-cards}
+::: {.t-eval}
+[**4.1 Evaluating LLMs** []{.tc-stat data-stat="summary" data-topic="measure" data-section="evaluating-llms"}](#track-evaluating-llms)
+:::
+::: {.t-eval}
+[**4.2 Evaluating RAG** []{.tc-stat data-stat="summary" data-topic="measure" data-section="evaluating-rag"}](#track-evaluating-rag)
+:::
+::: {.t-eval}
+[**4.3 Evaluating agents** []{.tc-stat data-stat="summary" data-topic="measure" data-section="evaluating-agents"}](#track-evaluating-agents)
+:::
+::: {.t-eval}
+[**4.4 Observability** []{.tc-stat data-stat="summary" data-topic="measure" data-section="observability"}](#track-observability)
+:::
+:::
+
+## 4.1 Evaluating LLMs {#track-evaluating-llms .group-title .planned data-folder="evaluating-llms"}
+
+::: {.group-meta}
+test cases and benchmarks, LLM judges, validating evaluators · No page yet.
+:::
+
+## 4.2 Evaluating RAG {#track-evaluating-rag .group-title .planned data-folder="evaluating-rag"}
+
+::: {.group-meta}
+retrieval metrics, faithfulness, context relevance · No page yet.
+:::
+
+## 4.3 Evaluating agents {#track-evaluating-agents .group-title .planned data-folder="evaluating-agents"}
+
+::: {.group-meta}
+agent evaluation workflow, action and tool-use evaluation, improvement experiments · No page yet.
+:::
+
+## 4.4 Observability {#track-observability .group-title .planned data-folder="observability"}
+
+::: {.group-meta}
+traces and run inspection, production monitoring · No page yet.
+:::
