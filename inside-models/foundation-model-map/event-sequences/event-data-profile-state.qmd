@@ -1,0 +1,194 @@
+---
+title: 'Event data: events, profile state and histories'
+subtitle: How event histories and profile state form model inputs, and how windows shape them
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: articles-arxiv-org-html-2604-08649v1-5
+  title: Multi-source event history dataset
+  source: Revolut PRAGMA
+  segments:
+  - S3
+- id: articles-arxiv-org-html-2604-08649v1-6
+  title: Event definition and event sources
+  source: Revolut PRAGMA
+  segments:
+  - S4
+- id: articles-arxiv-org-html-2604-08649v1-7
+  title: Profile state as static contextual attributes
+  source: Revolut PRAGMA
+  segments:
+  - S3
+  - S5
+- id: articles-arxiv-org-html-2604-08649v1-8
+  title: Life-long events for long histories
+  source: Revolut PRAGMA
+  segments:
+  - S5
+  - S10
+- id: articles-arxiv-org-html-2604-08649v1-9
+  title: Choosing the pre-training time range
+  source: Revolut PRAGMA
+  segments:
+  - S6
+- id: articles-arxiv-org-html-2604-08649v1-28
+  title: Preparing downstream datasets
+  source: Revolut PRAGMA
+  segments:
+  - S19
+- id: articles-arxiv-org-html-2604-08649v1-44
+  title: Illustrative synthetic user timeline
+  source: Revolut PRAGMA
+  segments:
+  - S3
+sources:
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 15
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;One customer = one input record&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 200, &quot;y&quot;: 110, &quot;text&quot;: &quot;History of events&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 140, &quot;w&quot;: 120, &quot;h&quot;: 50, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 110, &quot;y&quot;: 173, &quot;text&quot;: &quot;top-up&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 190, &quot;y&quot;: 140, &quot;w&quot;: 120, &quot;h&quot;: 50, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 173, &quot;text&quot;: &quot;card pay&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 210, &quot;w&quot;: 120, &quot;h&quot;: 50, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 110, &quot;y&quot;: 243, &quot;text&quot;: &quot;app screen&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 190, &quot;y&quot;: 210, &quot;w&quot;: 120, &quot;h&quot;: 50, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 250, &quot;y&quot;: 243, &quot;text&quot;: &quot;trade&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 300, &quot;text&quot;: &quot;keys differ per source&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 200, &quot;y&quot;: 400, &quot;text&quot;: &quot;Profile state&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 80, &quot;y&quot;: 420, &quot;w&quot;: 240, &quot;h&quot;: 90, &quot;rows&quot;: 3, &quot;cols&quot;: 2, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 200, &quot;y&quot;: 530, &quot;text&quot;: &quot;plan, region, balance&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [340, 200], &quot;to&quot;: [450, 270], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [340, 450], &quot;to&quot;: [450, 330], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 460, &quot;y&quot;: 240, &quot;w&quot;: 180, &quot;h&quot;: 120, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 550, &quot;y&quot;: 390, &quot;text&quot;: &quot;model&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [660, 300], &quot;to&quot;: [740, 300], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 750, &quot;y&quot;: 120, &quot;w&quot;: 210, &quot;h&quot;: 70, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 855, &quot;y&quot;: 165, &quot;text&quot;: &quot;window cuts old&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 855, &quot;y&quot;: 240, &quot;text&quot;: &quot;first_topup lost?&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [855, 260], &quot;to&quot;: [855, 330], &quot;bend&quot;: 0, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 855, &quot;y&quot;: 380, &quot;text&quot;: &quot;life-long events&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 855, &quot;y&quot;: 425, &quot;text&quot;: &quot;first-time stamps kept&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;A model reads a customer&#x27;s event history plus profile state at one evaluation point, and life-long events keep early milestones that window truncation would erase.&quot;}"></div><figcaption>A model reads a customer&#x27;s event history plus profile state at one evaluation point, and life-long events keep early milestones that window truncation would erase.</figcaption></figure>
+```
+
+::: {.in30}
+- An event is a timestamp plus key-value pairs, and each source type has its own schema, so keys differ across events.
+- A model input pairs a **history** of events with **profile state** describing the customer at the evaluation point.
+- Truncating long histories can drop early milestones, so **life-long events** keep first-occurrence timestamps outside the window.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Event`
+
+A created timestamp plus a set of key-value pairs, such as a card payment with direction, amount and currency.
+:::
+::: {.concept}
+`Profile state`
+
+Descriptive key-value pairs, such as plan, region or balance quantile, timestamped at the evaluation point.
+:::
+::: {.concept}
+`Life-long events`
+
+Profile pairs carrying a first-occurrence timestamp, so milestones survive even when their original events are truncated.
+:::
+::: {.concept}
+`Evaluation point`
+
+The moment a record is anchored to; only data from before this point goes into the record.
+:::
+::: {.concept}
+`Truncation`
+
+Cutting a long event history to a fixed context window, which tends to drop the oldest events.
+:::
+::: {.concept}
+`Pre-training window`
+
+The 25-month span from 2023 to 2025 that PRAGMA uses, balancing coverage, recency and consistency.
+:::
+:::
+
+Event data describes a customer as a stream of things that happened, plus a snapshot of who they are. A top-up, a card payment, a screen opened in an app, an email the customer interacted with: each is an event. Together they form a history, and a model can learn from it. This page covers how that data is defined and organised, and why choices about window length and truncation matter. The examples come from Revolut's PRAGMA, a foundation model pre-trained on this kind of data.
+
+## What is an event?
+
+An event is a created timestamp plus a set of key-value pairs. A card payment, for instance, carries a direction such as "out", an amount, a currency and a merchant category code.
+
+Events come from broad source types, loosely grouped into four families:
+
+- transactions
+- app activity
+- trading
+- communication
+
+Revolut says these were selected for their high expected impact on downstream tasks. Each source has its own schema. A trading event has a Symbol key, for example, and no other source has one. Standard use of a platform produces streams across all these services: account funding, payments, in-app navigation, service communications. Aggregated, these histories capture population-level patterns that serve analytical and predictive tasks.
+
+## What is profile state?
+
+An event history misses context. It does not tell you the customer's plan, region or balance band. Profile state fills the gap.
+
+Profile state is a set of descriptive key-value pairs in an event-like format. Examples are balance quantile, plan, insurance state and service region. It is timestamped at the designated evaluation point. During pre-training it is timestamped at the cut-off date instead.
+
+The model therefore sees two things: a history of what happened, and a description of the customer at the moment of prediction. This lets it capture sequential patterns and time-invariant features, such as account currency.
+
+## A worked example: one synthetic user
+
+All values below are synthetic. Follow the timeline in order after account creation:
+
+1. A top-up of 100.00 gbp comes in (20-11-02 12:09:04).
+2. A card payment of 14.99 gbp goes out, described as "metal plan", merchant code 6012 (20-11-02 12:19:54).
+3. Two app events: the user views a p2p_amount screen, then a confirm_p2p_dialog five seconds later (22-12-25 09:13).
+4. A P2P transfer of 150.00 eur goes out (22-12-25 09:13:48).
+5. A trading buy of 100 swda at 74.1945 gbx, as a market order (24-04-07 19:24:02).
+6. An email about the product stocks_shares_isa, which the user interacted with (24-04-07 19:20:18).
+7. An app event on the screen junior_transfer (25-07-22 13:49:29).
+
+At the evaluation point, the profile reads: region uk, plan metal, balance 6,012.54, currency gbp, age 25-35, device iphone18,2.
+
+Notice the mix. Events have different keys depending on their source. The gaps between them run from seconds to years. The profile adds facts that no single event states. This whole bundle is one input record.
+
+## How is the dataset organised?
+
+Each observation is a pseudonymised event history tied to an evaluation point, together with contextual attributes. All data is anonymised and holds no personally identifiable information.
+
+PRAGMA's pre-training set is large:
+
+| Quantity | Value |
+|---|---|
+| User records | 26 M |
+| Countries | 111 |
+| Events | 24 B |
+| Tokens | 207 B |
+
+Revolut applies no statistical filtering beyond anonymisation, de-identification and standard eligibility criteria. It does no outlier removal and no vocabulary pruning. The aim is for the model to capture the full heterogeneity of production data.
+
+## What happens when a history is too long?
+
+High-activity users can generate tens of thousands of interactions. That exceeds computational bounds, so the history is cut to a fixed context window.
+
+Here is the problem. Truncation tends to drop the oldest events, and those often hold milestones such as account age.
+
+PRAGMA's fix is **life-long events**. These are profile key-value pairs that each carry their own timestamp for first occurrence, such as first_topup. The model uses the temporal distance from that timestamp to the evaluation point to encode when the milestone happened. In the example above, first_topup at 20-11-02 12:09:04 gives such a distance.
+
+In the profile state encoder, each life-long pair's coordinate is its log-seconds since that event. Pairs that are not life-long get 0. The milestone survives even when the original event has been cut from the window.
+
+## How far back should pre-training data go?
+
+It is tempting to use everything. Revolut finds this often impractical and sub-optimal, for several reasons:
+
+- Older events may reflect obsolete patterns, product features or system dynamics. That creates a distribution mismatch at inference.
+- Highly heterogeneous events over long spans make pre-training harder and slow convergence.
+- Transformers have a limited effective context span, set by design and hardware.
+
+Going too short has a cost too. Downstream tasks may predict on events much earlier or later than the pre-training range. Insufficient exposure to recent and rare historical patterns can hurt out-of-distribution performance.
+
+PRAGMA settles on a 25-month window, from 2023 to 2025. It balances historical coverage, recency, distribution consistency and tractable sequence modelling.
+
+## How are downstream datasets prepared?
+
+Downstream data follows the same shape as pre-training data:
+
+- Each record has a unique identifier, typically a profile id plus an evaluation point.
+- The event history and profile attributes immediately preceding that point are gathered.
+- Pre-defined folds and splits are used for each task.
+- The collection mirrors the pre-training collection.
+
+Only data from before the evaluation point goes into the record. That keeps the input to what was known at prediction time.
+
+## The catch and the takeaway
+
+Raw, unfiltered events keep production's full heterogeneity, but they make learning harder. Long histories need truncation, and truncation can erase the facts that matter most. Any time window is a compromise between coverage and relevance.
+
+When you design event data, define each record as a history plus a profile state at one evaluation point. Keep the first-occurrence milestones outside the truncated window. Choose the time range deliberately, and build downstream records the same way as pre-training ones.
+
+## Sources {.sources}
+
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
