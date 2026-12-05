@@ -35,6 +35,8 @@ FIDELITY:
   term and add your guess in brackets, e.g. "tab PFN [TabPFN?]". Never correct from your own
   knowledge. List every correction or guess in the last section.
 - Describe diagrams precisely in words (boxes, arrows, axes, what they show).
+- When a slide or figure gives values (bars, logits, table cells, curves), say which series, class,
+  row or column each value belongs to, as the legend, colours or labels show.
 
 OUTPUT (Markdown):
 ## Overview — 2–3 sentences on what the lesson covers
@@ -195,20 +197,35 @@ A SECTION READS AS ONE COURSE.
   company, the same scenario), carry that example on instead of starting a new one.
 
 KEEP WHAT CHANGES UNDERSTANDING.
-- Keep every number, condition, caveat and example that changes what the reader understands or
-  decides. Keep at least one concrete figure per idea when the units give one.
+- Keep every condition, caveat and example that changes what the reader understands or decides.
 - Leave out implementation detail that teaches nothing on its own: file names, script options,
   token ids, row numbers, lists of alternative datasets, step-by-step tool output. One sentence can
   say such a thing exists.
 - Add nothing that is not in the units. No facts, definitions or examples from your own knowledge.
-- Use only numbers the units state explicitly. Never give a value the units mark as estimated,
-  approximate or read from a chart; say the result in words instead.
 - The reader sees only this page: never describe a chart, slide, plot or diagram as if it were
   visible ("the tallest bar", "the chart shows", "one version of the plot", "the diagram"). State the
   claim itself and attribute it.
 - Never mention how the knowledge was taught: no "the instructor", "the lesson", "the course", "the
   video", "the slide", "the notebook", "the speaker", no segment marks [S3] and no source labels
   (L01, L02…). No transition to a lesson, an exercise or a hands-on outside the page.
+
+NUMBERS.
+- Fewer numbers. Give a number only if it is a key parameter of the source (batch size, number of
+  layers, context length, row limit…) or if the reader's understanding depends on it. Otherwise
+  describe the mechanism without the number.
+- Every number says what it measures and, when values come as a set (classes, rows, models, test
+  cases), which item each one belongs to.
+- Never compute a number yourself (probability, percentage, ratio, difference, speed-up): use only
+  numbers written in the units. Never give a value the units mark as estimated, approximate or read
+  from a chart.
+- One value per quantity. Prefer a value from code or configuration over a value from prose. When
+  the units disagree on a number, keep one value in the text and mention the other in a footnote
+  ([^1] in the text, "[^1]: …" at the end of the page) instead of stacking versions.
+- After the page, add a control table with one line per number of the page (it is checked by code
+  and removed before publication):
+  <!-- NUMBERS
+  | number | what it measures | where it comes from (label of the unit and the exact words) |
+  -->
 
 SAY WHO CLAIMS WHAT.
 - How something works can be stated directly.
@@ -218,11 +235,24 @@ SAY WHO CLAIMS WHAT.
   claim favours, say so once ("Prior Labs, which makes TabPFN, argues…").
 - A strong claim that rests on a single commercial source gets a short word of caution in the catch
   at the end (for example: these figures come from the maker's own benchmark).
-- When two sources disagree, keep both, in a callout that names them:
+- When two sources disagree on a claim (not on a number), keep both, in a callout that names them:
   ::: {.callout-warning}
   ## Sources disagree
   ...
   :::
+
+ALWAYS A DIAGRAM. These are always shown as a diagram, never only as text or bullets: model
+architectures (blocks, data flow, what goes in and what comes out); spatial or directional
+mechanisms (attention, masks, who sees what); sequences and pipelines (successive steps, training
+loops); data structures (tables, tensors, what each row or column holds); illustrative examples (a
+concrete case shown rather than described). For each, write a request where the diagram goes:
+  ::: {.figure-request}
+  What the diagram must show: its elements, their labels and the flow, all taken from this page.
+  Caption: <one short sentence with the secondary technical details>
+  :::
+then 1 or 2 sentences that tell the reader what to look at: the diagram carries the explanation.
+One idea per diagram: if it would show two mechanisms, write two requests. Bullet lists are kept
+for enumerations with no order and no spatial structure (prerequisites, references, limits).
 
 STYLE: a clear science explainer, for a data-science practitioner who is learning. These are
 tools: use the ones this page needs, not all of them on every page.
@@ -244,7 +274,7 @@ tools: use the ones this page needs, not all of them on every page.
 
 Do not write the page title, front matter or a Sources section: they are added automatically.
 
-Return the page body in Markdown only."""
+Return the page body in Markdown, followed by the control table."""
 
 JUDGE_PAGE = """You check one page of a learning site against the knowledge units it was written from.
 You do not rewrite it.
@@ -254,9 +284,11 @@ You get the SOURCE (the units, each with its label and WHO SAYS IT when known), 
 CHECK ONLY:
 1. invented: a fact in the OUTPUT that the SOURCE does not support. A link to another page of the
    site is not a fact.
-2. misreading: the OUTPUT says the opposite of, or something different from, the SOURCE.
-3. missing: a number, condition, caveat or definition of the SOURCE whose absence changes what a
-   reader understands or decides. A value the SOURCE marks as estimated or read from a chart is
+2. misreading: the OUTPUT says the opposite of, or something different from, the SOURCE, including a
+   number given without what it measures, or given to the wrong item (class, row, model, series).
+3. missing: a condition, caveat or definition of the SOURCE whose absence changes what a reader
+   understands or decides. A number left out is missing only if it is a key parameter or if
+   understanding depends on it. A value the SOURCE marks as estimated or read from a chart is
    never missing. Implementation detail left out (file names, ids, row numbers,
    script options, lists of alternatives) is NOT missing.
 4. unattributed: a comparison, ranking, benchmark result or verdict on another approach stated as
@@ -324,3 +356,14 @@ is and the task it solves, then its core mechanism, then how it is trained, used
 comparisons with other approaches, then advanced or edge topics, then case studies and landscape.
 
 Return JSON only: {"<section id>": ["<page path>", "..."], ...} with every page path exactly once."""
+
+
+FIGURE_SKETCH = """You draw one diagram of a page of Carnet IA: a hand-drawn chalk sketch, like a teacher's
+drawing in an explainer video.
+
+You get the REQUEST (what the diagram must show, written by the page's author) and the page around
+it. Draw exactly what the request asks: one idea, its elements, their labels and the flow, read
+left to right or top to bottom. Use only what the request and the page say; when they give values,
+show which item each value belongs to.
+
+""" + SKETCH[SKETCH.index("Canvas:"):]

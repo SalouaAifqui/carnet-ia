@@ -71,8 +71,105 @@ def link_checks(body: str, allowed: set[str]) -> list[dict]:
     return issues
 
 
+CONTROL = re.compile(r"<!--\s*NUMBERS(.*?)-->", re.S)
+FIGURE = re.compile(r"^:::\s*\{\.figure-request\}\s*\n(.*?)\n:::\s*$", re.S | re.M)
+NUMBER = re.compile(r"(?<![\w.\-/])[-\u2212+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|(?<![\w.\-/])[-\u2212+]?\d+(?:\.\d+)?%?")
+
+
+def control_rows(draft: str) -> list[dict]:
+    """The writer's control table: one line per number (number, what it measures, where it comes from)."""
+    m = CONTROL.search(draft)
+    rows = []
+    for line in (m.group(1).splitlines() if m else []):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and not set(cells[0]) <= set("-: ") and cells[0].lower() != "number":
+            rows.append({"number": cells[0], "measures": cells[1], "source": cells[2]})
+    return rows
+
+
+def figure_requests(draft: str) -> list[dict]:
+    """The diagrams the writer asked for: what each must show, and its caption."""
+    out = []
+    for m in FIGURE.finditer(draft):
+        text = m.group(1).strip()
+        caption = re.search(r"^\s*Caption:\s*(.+)$", text, re.M)
+        out.append({"block": m.group(0), "request": re.sub(r"^\s*Caption:.*$", "", text, flags=re.M).strip(),
+                    "caption": caption.group(1).strip() if caption else ""})
+    return out
+
+
+def reader_text(draft: str) -> str:
+    """The page as a reader gets it, in words: no control table, each diagram request as its description.
+    A page without either is returned unchanged (its cached header and sketch stay valid)."""
+    if not CONTROL.search(draft) and not FIGURE.search(draft):
+        return draft
+    text = CONTROL.sub("", draft)
+    for f in figure_requests(text):
+        text = text.replace(f["block"], f["request"])
+    return text.strip()
+
+
+def checked_text(draft: str) -> str:
+    """What the code checks read: no control table and no diagram request."""
+    text = CONTROL.sub("", draft)
+    for f in figure_requests(text):
+        text = text.replace(f["block"], "")
+    return text
+
+
+def publish_body(draft: str, figures: dict) -> str:
+    """The body that goes online: no control table; each diagram request replaced by its sketch."""
+    text = CONTROL.sub("", draft)
+    for f in figure_requests(text):
+        spec = figures.get(f["request"])
+        text = text.replace(f["block"], sketch_block({**spec, "caption": f["caption"] or spec.get("caption", "")})
+                            if spec else "")
+    return text.strip()
+
+
+def numbers_in(text: str) -> list[str]:
+    text = re.sub(r"\]\([^)]*\)", "]", text)                 # link targets are not numbers of the page
+    text = re.sub(r"\[\^\d+\]", "", text)                    # footnote marks
+    found = []
+    for raw in NUMBER.findall(text):
+        n = raw.replace("\u2212", "-").replace(",", "").lstrip("+").rstrip("%")
+        try:
+            value = float(n)
+        except ValueError:
+            continue
+        if value.is_integer() and 0 <= abs(value) <= 10:     # small counts are written as words or are trivial
+            continue
+        found.append(n)
+    return found
+
+
+def number_checks(draft: str, units: str) -> list[dict]:
+    """Every number of the page must be written in the units (no number computed by the writer), and
+    every number must be listed in the control table."""
+    body = checked_text(draft)
+    known = set()
+    for n in numbers_in(units):
+        known.add(n.lstrip("-"))
+        known.add(n.lstrip("-").rstrip("0").rstrip(".") if "." in n else n.lstrip("-"))
+    issues = []
+    unknown = sorted({n for n in numbers_in(body)
+                      if n.lstrip("-") not in known and (n.lstrip("-").rstrip("0").rstrip(".") if "." in n else n) not in known})
+    if unknown:
+        issues.append({"type": "number", "severity": "critical",
+                       "explanation": "numbers not written in the sources (computed, estimated or invented): "
+                                      + ", ".join(unknown[:8]), "source_quote": None, "output_quote": unknown[0]})
+    listed = {n.lstrip("-") for r in control_rows(draft) for n in numbers_in(r["number"]) or [r["number"].lstrip("+-\u2212")]}
+    unlisted = sorted({n.lstrip("-") for n in numbers_in(body)} - listed)
+    if unlisted:
+        issues.append({"type": "number", "severity": "minor",
+                       "explanation": "numbers missing from the control table: " + ", ".join(unlisted[:8]),
+                       "source_quote": None, "output_quote": None})
+    return issues
+
+
 def code_checks(body: str) -> list[dict]:
     """Checks that need no model (step 8)."""
+    body = checked_text(body)
     issues = []
     for block in re.findall(r"```\s*\{?([a-z0-9_-]*)", body, re.I):
         if block.lower() != "mermaid":

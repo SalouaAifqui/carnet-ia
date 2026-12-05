@@ -32,10 +32,10 @@ from .adapters import ADAPTERS, detect_type
 from .judges import critical, found, issues_block, normalise, ocr_text, parse_json, verify
 from .llm import call, call_batch, call_batch_many, cost, key, parts_from_source
 from . import prompts
-from .prompts import JUDGE_PAGE, ORDER_PAGES, PAGE_HEADER, SKETCH
+from .prompts import FIGURE_SKETCH, JUDGE_PAGE, ORDER_PAGES, PAGE_HEADER, SKETCH
 from .prompts import CLUSTER_CONCEPTS, EXTRACT_CONCEPTS, FIX, JUDGE, PLAN_PAGES, READ_LESSON, SECOND_PASS, WRITE_PAGE
-from .writer import (build_site, code_checks, link_checks, page_file, page_units, section_outline, units_text,
-                     writer_input)
+from .writer import (build_site, checked_text, code_checks, figure_requests, link_checks, number_checks, page_file,
+                     page_units, publish_body, reader_text, section_outline, units_text, writer_input)
 from .plan import label, make_plan, render_md
 from .preview import build_preview
 from .site_index import build_index
@@ -589,11 +589,12 @@ def check_pages(state: RunState) -> dict:
         body = state["drafts"][path]
         source = units_text(units)
         outline = {q["file"] for q in section_outline(pages[path], approved) if not q["current"]}
-        issues = code_checks(body) + link_checks(body, outline)
+        issues = code_checks(body) + link_checks(checked_text(body), outline) + number_checks(body, source)
+        read = reader_text(body)                                   # the judge reads the page as a reader would
         try:
-            kept, discarded, spent = judge("check_pages", {"key": path}, [("text", source)], body,
+            kept, discarded, spent = judge("check_pages", {"key": path}, [("text", source)], read,
                                            critical(previous.get(path, [])) if tries == 2 else None,
-                                           normalise(source), normalise(body), JUDGE_PAGE)
+                                           normalise(source), normalise(read), JUDGE_PAGE)
         except RuntimeError as error:
             return path, issues, [], None, str(error)
         return path, issues + kept, discarded, spent, None
@@ -679,20 +680,60 @@ def page_sketches(folder: Path, pages: list, drafts: dict, headers: dict, only: 
     return {p["path"]: cache.get(digest[p["path"]]) for p in pages}, costs
 
 
+def page_figures(folder: Path, pages: list, drafts: dict) -> tuple[dict, list]:
+    """The diagrams the writer asked for inside each page (Sonnet, one batch), cached by request."""
+    cache_path = folder / "figures.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    wanted = {}
+    for p in pages:
+        for f in figure_requests(drafts[p["path"]]):
+            digest = hashlib.sha256((p["title"] + "\0" + f["request"]).encode()).hexdigest()
+            if digest not in cache:
+                wanted[digest] = [("text", f"REQUEST:\n{f['request']}\n\nPAGE: {p['title']}\n\n"
+                                           + reader_text(drafts[p["path"]]))]
+    costs = []
+    if wanted:
+        provider, model, *options = CONFIG["nodes"]["page_sketch"]
+        ids = {f"f{n}": d for n, d in enumerate(wanted)}
+        results = call_batch_many(model, key(provider), {cid: wanted[d] for cid, d in ids.items()}, FIGURE_SKETCH,
+                                  options[0] if options else None)
+        now = datetime.now().astimezone()
+        for cid, result in results.items():
+            if isinstance(result, Exception):
+                continue
+            text, usage = result
+            try:
+                cache[ids[cid]] = parse_json(text)
+            except ValueError:
+                continue
+            costs.append({"node": "page_figure", "unit": ids[cid][:12], "provider": provider, "model": model,
+                          "tokens_in": usage.get("input_tokens", 0), "tokens_out": usage.get("output_tokens", 0),
+                          "cost_usd": cost(provider, model, usage, CONFIG["prices"], now) or 0.0,
+                          "at": now.isoformat(timespec="seconds")})
+        cache_path.write_text(json.dumps(cache, indent=1, ensure_ascii=False))
+    out = {}
+    for p in pages:
+        out[p["path"]] = {f["request"]: cache.get(hashlib.sha256((p["title"] + "\0" + f["request"]).encode()).hexdigest())
+                          for f in figure_requests(drafts[p["path"]])}
+    return out, costs
+
+
 def render_site(state: RunState) -> dict:
     """Pages assembled (front matter and Sources by code), rendered in a test site, report written."""
     folder = OUTPUT / "runs" / state["thread"]
     concepts = {c["id"]: c for c in state.get("concepts", [])}
     sections = {s["id"]: s for s in state["site_index"]["sections"]}
     pages = [p for p in state["plan"]["pages"] if p["path"] in state["drafts"]]
-    headers, header_costs = page_headers(folder, pages, state["drafts"])
-    sketches, sketch_costs = page_sketches(folder, pages, state["drafts"], headers,
+    texts = {path: reader_text(d) for path, d in state["drafts"].items()}   # no control table, requests as words
+    headers, header_costs = page_headers(folder, pages, texts)
+    sketches, sketch_costs = page_sketches(folder, pages, texts, headers,
                                            set(state.get("last_written") or []) or None)
-    header_costs += sketch_costs
+    figures, figure_costs = page_figures(folder, pages, state["drafts"])
+    header_costs += sketch_costs + figure_costs
     today = datetime.now().date().isoformat()
-    files = {p["path"]: page_file(p, state["drafts"][p["path"]], page_units(p, concepts), concepts,
-                                  sections[p["section"]]["path"], headers.get(p["path"]), today,
-                                  sketches.get(p["path"])) for p in pages}
+    files = {p["path"]: page_file(p, publish_body(state["drafts"][p["path"]], figures.get(p["path"], {})),
+                                  page_units(p, concepts), concepts, sections[p["section"]]["path"],
+                                  headers.get(p["path"]), today, sketches.get(p["path"])) for p in pages}
     ok, log = build_site(folder, pages, files, sections)
     sources = yaml.safe_load(Path(state["sources_file"]).read_text())["site"]
     taxonomy = yaml.safe_load((Path(state["sources_file"]).parent / sources["taxonomy"]).read_text())

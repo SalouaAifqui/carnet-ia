@@ -41,3 +41,27 @@ The first seven pages followed every rule on every page, and it showed. What cha
   estimated from a picture. The code checks reject both, like a sentence that announces a next step.
 - **A section reads as one course.** Pages are ordered (ORDER_PAGES), each writer gets the section
   outline, does not redefine what earlier pages cover, links to them, and carries on a shared example.
+
+## Numbers and diagrams (2026-12-05)
+
+After an error on the first rewritten pages: a page said that logits of +1.4 and −1.2 give 0.93
+"while +0.9 and −0.4 give 0.21". The numbers were right, but the larger logit of the second pair
+belonged to the other class, and the page did not say so.
+
+- **Fewer numbers.** A number appears only if it is a key parameter of the source (batch size,
+  number of layers, row limit…) or if understanding depends on it. Otherwise the page stays
+  qualitative.
+- **Every number says what it measures**, and to which item it belongs when values come as a set
+  (class, row, model). The notes do the same for the values of a figure (READ_LESSON).
+- **No number computed in the writer's head.** Every number of a page must be written in the
+  sources: the code checks reject any other (a probability, a ratio, a difference computed by the
+  model).
+- **One value per quantity.** Code or configuration is preferred to prose; when sources disagree, one
+  value stays in the text and the other goes in a footnote.
+- **A control table.** The writer lists every number with what it measures and where it comes from.
+  The code checks it, then removes it before publication.
+- **Always a diagram** for model architectures, directional mechanisms (attention, masks), pipelines
+  and training loops, data structures, and illustrative examples. The writer places a request where
+  the diagram goes, and FIGURE_SKETCH draws it. One idea per diagram, 1–2 sentences around it, the
+  secondary details in its caption. Bullet lists are kept for enumerations without order or
+  spatial structure: prerequisites, references, limits.
