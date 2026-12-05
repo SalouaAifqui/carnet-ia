@@ -1,0 +1,324 @@
+---
+title: 'Case study: Revolut PRAGMA'
+subtitle: 'PRAGMA: Revolut''s banking foundation model, how it is built, trained and tested.'
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: case-study
+concepts:
+- id: articles-arxiv-org-html-2604-08649v1-1
+  title: PRAGMA foundation model family overview
+  source: Revolut PRAGMA
+  segments:
+  - S1
+  - S2
+  - S8
+- id: articles-arxiv-org-html-2604-08649v1-15
+  title: 'PRAGMA architecture: three encoder blocks'
+  source: Revolut PRAGMA
+  segments:
+  - S8
+- id: articles-arxiv-org-html-2604-08649v1-16
+  title: Profile State Encoder
+  source: Revolut PRAGMA
+  segments:
+  - S10
+- id: articles-arxiv-org-html-2604-08649v1-17
+  title: Event Encoder
+  source: Revolut PRAGMA
+  segments:
+  - S11
+- id: articles-arxiv-org-html-2604-08649v1-18
+  title: History Encoder
+  source: Revolut PRAGMA
+  segments:
+  - S12
+- id: articles-arxiv-org-html-2604-08649v1-21
+  title: Two-level data storage and event-count sharding
+  source: Revolut PRAGMA
+  segments:
+  - S14
+- id: articles-arxiv-org-html-2604-08649v1-22
+  title: Sequence packing, dynamic batching and varlen attention
+  source: Revolut PRAGMA
+  segments:
+  - S14
+- id: articles-arxiv-org-html-2604-08649v1-23
+  title: Truncating histories to a fixed context window
+  source: Revolut PRAGMA
+  segments:
+  - S5
+  - S14
+- id: articles-arxiv-org-html-2604-08649v1-24
+  title: PRAGMA pre-training recipe and compute
+  source: Revolut PRAGMA
+  segments:
+  - S14
+- id: articles-arxiv-org-html-2604-08649v1-25
+  title: Relative-improvement reporting
+  source: Revolut PRAGMA
+  segments:
+  - S1
+  - S15
+- id: articles-arxiv-org-html-2604-08649v1-29
+  title: Six downstream banking tasks and their metrics
+  source: Revolut PRAGMA
+  segments:
+  - S20
+- id: articles-arxiv-org-html-2604-08649v1-30
+  title: Main results across six banking tasks
+  source: Revolut PRAGMA
+  segments:
+  - S1
+  - S21
+- id: articles-arxiv-org-html-2604-08649v1-31
+  title: Effect of model scale (S, M, L)
+  source: Revolut PRAGMA
+  segments:
+  - S22
+- id: articles-arxiv-org-html-2604-08649v1-34
+  title: 'Profile-state ablation: full versus event-only'
+  source: Revolut PRAGMA
+  segments:
+  - S25
+- id: articles-arxiv-org-html-2604-08649v1-35
+  title: Communication engagement as uplift modelling
+  source: Revolut PRAGMA
+  segments:
+  - S26
+- id: articles-arxiv-org-html-2604-08649v1-36
+  title: Pre-trained text encoder extension (Nemotron)
+  source: Revolut PRAGMA
+  segments:
+  - S27
+- id: articles-arxiv-org-html-2604-08649v1-37
+  title: 'Limitation on relational tasks: anti-money laundering'
+  source: Revolut PRAGMA
+  segments:
+  - S28
+  - S34
+- id: articles-arxiv-org-html-2604-08649v1-43
+  title: Practical takeaways from PRAGMA
+  source: Revolut PRAGMA
+  segments:
+  - S34
+- id: articles-arxiv-org-html-2604-08649v1-47
+  title: Model scale and efficiency trade-off
+  source: Revolut PRAGMA
+  segments:
+  - S22
+  - S34
+sources:
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 21
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;PRAGMA: one backbone, many tasks&quot;, &quot;size&quot;: 38, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 40, &quot;y&quot;: 130, &quot;w&quot;: 170, &quot;h&quot;: 70, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 175, &quot;text&quot;: &quot;Profile state&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 40, &quot;y&quot;: 240, &quot;w&quot;: 170, &quot;h&quot;: 110, &quot;rows&quot;: 4, &quot;cols&quot;: 3, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 125, &quot;y&quot;: 385, &quot;text&quot;: &quot;Event history&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [220, 165], &quot;to&quot;: [330, 240], &quot;bend&quot;: 0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [220, 300], &quot;to&quot;: [330, 290], &quot;bend&quot;: -0.1, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 335, &quot;y&quot;: 200, &quot;w&quot;: 200, &quot;h&quot;: 170, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 435, &quot;y&quot;: 405, &quot;text&quot;: &quot;Encoder Transformer&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 435, &quot;y&quot;: 440, &quot;text&quot;: &quot;10M to 1B&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [545, 285], &quot;to&quot;: [630, 285], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 235, &quot;text&quot;: &quot;Embedding&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 640, &quot;y&quot;: 255, &quot;w&quot;: 120, &quot;h&quot;: 60, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [770, 270], &quot;to&quot;: [860, 170], &quot;bend&quot;: -0.2, &quot;color&quot;: &quot;yellow&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [770, 285], &quot;to&quot;: [860, 285], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [770, 300], &quot;to&quot;: [860, 400], &quot;bend&quot;: 0.2, &quot;color&quot;: &quot;pink&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 910, &quot;y&quot;: 165, &quot;text&quot;: &quot;Credit +130%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 910, &quot;y&quot;: 205, &quot;text&quot;: &quot;PR-AUC&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 905, &quot;y&quot;: 290, &quot;text&quot;: &quot;LTV ~ baseline&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 905, &quot;y&quot;: 410, &quot;text&quot;: &quot;AML -47%&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 905, &quot;y&quot;: 450, &quot;text&quot;: &quot;records isolated&quot;, &quot;size&quot;: 22, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;PRAGMA turns a customer&#x27;s profile and event history into reusable embeddings that win big on rare-positive tasks like credit scoring but fail on AML, where links between records matter.&quot;}"></div><figcaption>PRAGMA turns a customer&#x27;s profile and event history into reusable embeddings that win big on rare-positive tasks like credit scoring but fail on AML, where links between records matter.</figcaption></figure>
+```
+
+::: {.in30}
+- PRAGMA is an encoder-only Transformer that reads profile state and event histories to produce reusable embeddings for many banking tasks.
+- Gains are largest on **PR-AUC** for rare-positive tasks like credit scoring, while LTV and recurrent transactions stay close to baselines.
+- It fails on **AML**, where relational signals across records matter, because each event history is processed in isolation.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Masked modelling`
+
+Pre-training objective that hides parts of the input and trains the model to reconstruct them from context.
+:::
+::: {.concept}
+`[USR] and [EVT] tokens`
+
+Summary tokens: [USR] gives the profile-level representation, and each [EVT] gives an event's aggregate representation.
+:::
+::: {.concept}
+`LoRA fine-tuning`
+
+Adapting a pre-trained backbone by updating only a small fraction of its parameters, here 2-4 %.
+:::
+::: {.concept}
+`Dynamic batching and packing`
+
+Grouping variable-length records under a fixed token budget so padding is removed and GPU throughput rises.
+:::
+::: {.concept}
+`Relative improvement`
+
+Reported gain computed as (x / baseline - 1) %, since Revolut withholds absolute metrics.
+:::
+:::
+
+PRAGMA is a family of foundation models that Revolut built for banking data. It reads a customer's event history plus static profile facts, and turns them into an embedding that many tasks can reuse. Credit scoring, fraud detection and lifetime value prediction can all start from the same backbone. This page covers how the model is built, how it is trained at scale, and where it wins and loses.
+
+A note on the numbers. Revolut reports only relative improvements, written as (x / baseline - 1) %, against a task-specific reference. Absolute metrics are commercially sensitive. The examples in the paper are synthetic, not real production data.
+
+## What is PRAGMA, in one paragraph?
+
+PRAGMA is an encoder-only Transformer, pre-trained with masked modelling on multi-source banking event histories and profile state. It comes in three sizes: 10M, 100M and 1B parameters. The self-supervised objective is adapted to financial records, which are discrete and vary in length.
+
+Why should you care? Revolut reports that one architecture, from 10M to 1B parameters, outperforms task-specific models across tasks. A simple linear model on the extracted embeddings already performs strongly. Lightweight fine-tuning improves it further.
+
+## How is the model built?
+
+Think of PRAGMA as three readers in a chain. One reads who the customer is. One reads each event on its own. One reads the whole story in order.
+
+- **Profile State Encoder.** A bidirectional Transformer over profile tokens. Each token carries a temporal coordinate: the log-seconds since the corresponding life-long event (0 for pairs that are not life-long). RoPE encodes these coordinates. The profile positional embedding is kept separate from the value-level one, to avoid semantic and scale mismatch. Its first output, the [USR] token, goes on to the History Encoder.
+- **Event Encoder.** A bidirectional Transformer that processes each event independently. Events have different token counts. It outputs token-level embeddings, which the masked-modelling head uses in pre-training. The [EVT] token of each event is its aggregate representation. Calendar features (hour, day of week, day of month) are turned into sine and cosine values. Two MLP layers embed them, and the result is added to the [EVT] vector.
+- **History Encoder.** A bidirectional Transformer. Its input is the [USR] embedding followed by the calendar-augmented event embeddings. The time coordinates are log-seconds to the most recent event, and 0 for the profile position. RoPE encodes position. The outputs are record-level: one for [USR] and one for each [EVT]. They feed the masked-modelling head in pre-training and the embedding probes downstream.
+
+Depending on the stage, the output goes to a masked-modelling head (pre-training) or a classification head (fine-tuning). It can also be used as-is in an embedding probe. After pre-training, the backbone is adapted with small-scale fine-tuning of 2-4 % of the parameters.
+
+All sizes share GELU activations, pre-norm layer normalisation and dropout 0.1.
+
+| Model | Params | d_model | d_ffn | Profile depth | Event depth | History depth | Heads |
+|---|---|---|---|---|---|---|---|
+| PRAGMA-S | 10M | 192 | 768 | 1 | 5 | 2 | 3 |
+| PRAGMA-M | 100M | 512 | 2048 | 3 | 16 | 6 | 8 |
+| PRAGMA-L | 1B | 1024 | 4096 | 9 | 45 | 18 | 16 |
+
+## How do you feed such uneven data to a GPU?
+
+Here is the problem. Histories range from a handful of events to thousands. Naive padding wastes most of the compute.
+
+Revolut's pipeline works in four steps.
+
+1. **Two-level storage.** A user index (an LMDB-backed key-value store) maps each user to a tokenised profile state and per-user token statistics. Event histories sit in Parquet shards partitioned by event count, so each file holds only users with the same number of events. Workers stream shards independently and look up profiles on demand.
+2. **Uniform batches.** Sharding by event count avoids many random disk accesses. Each batch has uniform-length event sequences, so the History Encoder sees a rectangular tensor.
+3. **Dynamic batching and packing.** A fixed token budget fits GPU memory. Records from one shard are packed greedily until the budget is full. Within a batch, event tokens go into a flat buffer. A variable-length attention kernel processes the buffer, so tokens from different events do not attend to each other at this stage. Padding disappears along both the event and token axes. Against a padded baseline, this gives a 2-5x throughput gain, depending on the length distribution.
+4. **Truncation.** Events are cut to at most 24 tokens, which affects 0.01 % of events. Profiles are cut to 200 tokens. Users with zero events are discarded. Users with more than 6,500 events are subsampled, keeping the most recent.
+
+## What does pre-training cost?
+
+The corpus holds 207B tokens from 24B user events. Training uses bf16 mixed precision with Muon combined with AdamW. PRAGMA-S and PRAGMA-M ran on 16 NVIDIA H100 GPUs, and PRAGMA-L on 32. The smallest model converged in about 2 days. The 100M and 1B models each took about 2 weeks of wall-clock time.
+
+## Which tasks test the model?
+
+Six banking tasks, each with its own formulation. mAP stands for mean average precision.
+
+| Task | Formulation | Metric |
+|---|---|---|
+| Credit scoring | Probability of default within the first 12 months of use; minority class | ROC-AUC, PR-AUC |
+| Communication engagement | Will a user who abandoned a credit application open a re-engagement message? Very small sample | ROC-AUC, PR-AUC |
+| Fraud detection | Binary classification | Precision, recall |
+| Product recommendation | Multilabel: independent conversion probability per product, given a specific communication | mAP (mean average precision) |
+| Recurrent transactions | Is this payment a subscription repeating next month? Must separate true patterns from one-offs | Macro F1 |
+| Lifetime value | Probability of positive gross profit; histories of a couple of weeks, horizon usually 6 months or more | ROC-AUC, PR-AUC |
+
+## How well does it do?
+
+The headline numbers come from the large model with LoRA tuning, listed as PRAGMA. PRAGMA beats task-specific baselines on nearly all tasks, even though it shares most parameters across them. The baseline values themselves are hidden in the source, so only the relative gains are available.
+
+| Task | Metric | PRAGMA |
+|---|---|---|
+| Credit scoring | PR-AUC | +130.2 % |
+| | ROC-AUC | +12.4 % |
+| Comm. engagement | PR-AUC | +79.4 % |
+| | ROC-AUC | +20.4 % |
+| External fraud | Precision | +16.7 % |
+| | Recall | +64.7 % |
+| Product rec. | mAP (mean average precision) | +40.5 % |
+| Recurrent txns | F1 | +5.8 % |
+| Lifetime value | PR-AUC | +1.8 % |
+| | ROC-AUC | +2.6 % |
+
+Notice where the gains are largest. They sit in PR-AUC on high-impact tasks with rare positives. PRAGMA finds low-frequency, high-value signals where traditional models struggle. ROC-AUC gains are smaller but still substantial. LTV and recurrent transactions look much closer to the baselines.
+
+One inconsistency: the summary figure labels the fraud gain as +66.7 %. The detailed table shows precision +16.7 % and recall +64.7 %. The two do not match.
+
+## Does a bigger model always help?
+
+No. Compare S with M and L, all with LoRA.
+
+| Task | Metric | M | L |
+|---|---|---|---|
+| External fraud | Precision | +12.0 % | +16.4 % |
+| | Recall | +24.8 % | +23.5 % |
+| Product rec. | mAP | +18.9 % | +27.0 % |
+| Credit scoring | PR-AUC | +16.3 % | +35.2 % |
+| | ROC-AUC | +3.6 % | +5.8 % |
+| Lifetime value | PR-AUC | +1.5 % | +3.0 % |
+| | ROC-AUC | +1.7 % | +3.4 % |
+| Comm. engagement | PR-AUC | +0.1 % | +1.6 % |
+| | ROC-AUC | -1.8 % | +0.7 % |
+| Recurrent txns | F1 | +0.6 % | +0.4 % |
+
+Credit scoring gains most. Communication engagement is non-monotonic: M slightly regresses on ROC-AUC (-1.8 %) and L recovers to +0.7 %. Recurrent transactions and LTV gain generally under 3.5 %. The small model already gives a highly competitive representation there, so it may be an efficiency sweet spot for those production uses.
+
+## When does the profile branch pay off?
+
+Remove the profile branch and see what you lose. This ablation uses PRAGMA-S. The figures show the full model against an event-only variant.
+
+| Task | Metric | Full vs. event-only |
+|---|---|---|
+| External fraud | Precision | +46.8 % |
+| | Recall | +85.6 % |
+| Credit scoring | PR-AUC | +31.8 % |
+| | ROC-AUC | +4.9 % |
+| Product rec. | mAP | +3.5 % |
+| Lifetime value | PR-AUC | +2.2 % |
+| | ROC-AUC | +2.0 % |
+| Recurrent txns | F1 | +2.4 % |
+| Comm. engagement | PR-AUC | -3.0 % |
+| | ROC-AUC | +1.3 % |
+
+The effect depends on the task.
+
+- **Credit scoring.** Static signals such as account tenure and onboarding characteristics help identify the minority default class. Event sequences alone do not fully capture it.
+- **LTV.** The effect is more moderate. Gross-profit likelihood is largely inferable from transactional patterns over the horizon.
+- **Communication engagement.** PR-AUC dips slightly, with a marginal ROC-AUC gain. Re-engagement depends on event patterns before the drop-off, not on static traits.
+
+The two-branch design adds value where profile state is informative and degrades gracefully where it is not.
+
+## Can the embeddings drive uplift modelling?
+
+Yes. For communication engagement, the goal shifts from predicting conversion to choosing the best treatment: which message best re-engages users who abandoned a credit application.
+
+The setup isolates representation quality. PRAGMA stays frozen, with no fine-tuning, and feeds a meta-learner that estimates heterogeneous treatment effects. The meta-learner must capture interactions between pre-drop-off events, profile state and treatment assignment. The baseline uses the same meta-learner. Only the representation differs.
+
+The dataset is smaller than in other benchmarks, yet large-scale pre-training is decisive. It clearly beats a baseline trained only on the limited in-domain data. The metrics are the Area Under the Uplift Curve (AUUC) and SNIPS. PRAGMA-L reaches a relative AUUC increase of +163.7 % over the internal baseline, with SNIPS up +10.8 %.
+
+## Should text fields get a dedicated encoder?
+
+Standard PRAGMA learns text values jointly with other features through an embedding lookup. Financial text is sparse, noisy and irregular, for example truncated transaction descriptions. So Revolut tested an optional variant. A frozen Nemotron-1B-v2 text embedding model maps the full string to one vector, and a one-layer trainable projection adapts it. During masked modelling, the model then reconstructs the continuous text embedding with mean squared error instead of exact token labels. The stated benefits are richer out-of-the-box semantics and an Event Transformer free to focus on cross-feature interactions.
+
+Results against LoRA-tuned PRAGMA-M:
+
+- Credit scoring: +16.1 % PR-AUC, +2.8 % ROC-AUC.
+- Product recommendation: mAP -6.4 %. Sparse text plausibly adds little beyond the structural channels.
+- External fraud: precision +3.8 %, recall -0.7 %.
+- LTV and recurrent transactions: roughly flat (LTV +0.8 % PR-AUC and +0.6 % ROC-AUC; recurrent +0.1 % F1).
+
+The cost is about 18 % more training latency for PRAGMA-M. Revolut keeps it as an opt-in module for text-heavy tasks, not as part of the default architecture.
+
+## Where does PRAGMA fail?
+
+Anti-money laundering. PRAGMA falls 47.1 % in F0.5 against a network-aware production baseline (large-model linear probe). F0.5 emphasises precision while still counting recall.
+
+Two causes are given.
+
+1. The AML dataset is large enough for the baseline to learn robust task-specific representations without foundation-level pre-training.
+2. AML is relational. The baseline uses cross-record features that capture network-level signals. PRAGMA processes each event history in isolation, so its embeddings cannot capture dependencies across records.
+
+Extending the model to cross-record interactions is left as future work.
+
+## What should you take away?
+
+- LoRA fine-tuning matches or exceeds training from scratch while updating few parameters. Pre-trained representations transfer.
+- Scale pays on hard tasks such as credit scoring. A small model is competitive for LTV and recurrent transactions.
+- The profile branch helps where static attributes are informative (credit scoring, fraud detection). Elsewhere it does little harm.
+- A text encoder helps text-dense domains but its overhead is not justified for text-sparse tasks.
+- A model that reads histories in isolation cannot capture relational structure.
+
+Before adopting a transaction foundation model, check two things. Is your task driven by one customer's own history? And does a smaller model already do the job? If the signal lives in links between accounts, as in AML, expect a network-aware model to win.
+
+## Sources {.sources}
+
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
