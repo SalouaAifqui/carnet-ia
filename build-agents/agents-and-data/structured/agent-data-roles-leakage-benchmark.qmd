@@ -1,0 +1,163 @@
+---
+title: Data splits, leakage and benchmarking in the agent workflow
+subtitle: How data roles, leakage rules and fair benchmarking work in the agent workflow
+date: '2026-12-05'
+site-section: Build Agents › Agents and data › Agents on structured data
+kind: notion
+concepts:
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-11
+  title: 'Data roles: history, test and current splits'
+  source: L06
+  segments:
+  - S15
+  - S26
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-12
+  title: Data leakage from fitting on test or combined data
+  source: L06
+  segments:
+  - S15
+  - S31
+  - S41
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-13
+  title: Framing a prediction task and choosing the metric
+  source: L06
+  segments:
+  - S16
+  - S39
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-14
+  title: Untuned XGBoost baseline and the evaluation protocol
+  source: L06
+  segments:
+  - S17
+  - S21
+- id: tabular-foundation-models-for-data-science-agents-06-building-a-data-science-agent-19
+  title: 'Report sections: labels rule, benchmark results and test results'
+  source: L06
+  segments:
+  - S20
+  - S40
+sources:
+- label: L06
+  platform: DeepLearning.AI
+  title: building a data science agent
+  course: tabular-foundation-models-for-data-science-agents
+  lesson: 06-building-a-data-science-agent
+  url: https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent
+order: 24
+sidebar: build-agents
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Fit on history only&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 120, &quot;w&quot;: 190, &quot;h&quot;: 90, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 175, &quot;text&quot;: &quot;History 5,634&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 260, &quot;w&quot;: 190, &quot;h&quot;: 90, &quot;color&quot;: &quot;green&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 315, &quot;text&quot;: &quot;Test 1,409&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;box&quot;, &quot;x&quot;: 50, &quot;y&quot;: 400, &quot;w&quot;: 190, &quot;h&quot;: 90, &quot;color&quot;: &quot;gray&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 145, &quot;y&quot;: 455, &quot;text&quot;: &quot;Current, no labels&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 400, &quot;y&quot;: 130, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 485, &quot;y&quot;: 290, &quot;text&quot;: &quot;Model&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 165], &quot;to&quot;: [395, 185], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 318, &quot;y&quot;: 140, &quot;text&quot;: &quot;fit&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 305], &quot;to&quot;: [440, 270], &quot;bend&quot;: -0.2, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 330, &quot;y&quot;: 300, &quot;text&quot;: &quot;judge&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [240, 445], &quot;to&quot;: [480, 300], &quot;bend&quot;: 0.2, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 380, &quot;y&quot;: 440, &quot;text&quot;: &quot;score&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [580, 190], &quot;to&quot;: [730, 190], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 170, &quot;text&quot;: &quot;ROC AUC&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 820, &quot;y&quot;: 215, &quot;text&quot;: &quot;same clean data&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[300, 360], [330, 390]], &quot;color&quot;: &quot;pink&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[330, 360], [300, 390]], &quot;color&quot;: &quot;pink&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 380, &quot;text&quot;: &quot;Leakage: fit on test&quot;, &quot;size&quot;: 30, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 430, &quot;text&quot;: &quot;fake good score&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 490, &quot;text&quot;: &quot;never accuracy&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;Fit only on history, judge on test, score on current, and compare models on the same clean data with ROC AUC, since fitting on test only fakes a good score.&quot;}"></div><figcaption>Fit only on history, judge on test, score on current, and compare models on the same clean data with ROC AUC, since fitting on test only fakes a good score.</figcaption></figure>
+```
+
+::: {.in30}
+- Fit **only** on history; test is for evaluation and current is the file scored when predictions are requested.
+- Leakage happens when test or a combined file is used for fitting, which makes reported scores look better than the model really is.
+- Compare models on the same cleaned data and a fitting metric, such as **ROC AUC** for imbalanced binary tasks, never accuracy.
+:::
+
+::: {.concepts}
+::: {.concept}
+`History`
+
+The only file the model is fitted on; it holds labelled rows.
+:::
+::: {.concept}
+`Test`
+
+Held-out labelled rows used only to evaluate and compute metrics for a comparison.
+:::
+::: {.concept}
+`Current`
+
+Test rows with the target removed, in the same order, used for scoring predictions.
+:::
+::: {.concept}
+`Leakage`
+
+Using evaluation labels during fitting, such as training on the test split, which inflates reported scores.
+:::
+::: {.concept}
+`Baseline`
+
+A timed, untuned XGBoost run on the same cleaned data, representing results without TabPFN.
+:::
+::: {.concept}
+`ROC AUC`
+
+A metric for imbalanced binary problems that measures ranking quality rather than raw accuracy.
+:::
+:::
+
+A data split is a rule about which rows your model may learn from and which rows it may only be judged on. Think of a churn model, a fraud score or a demand forecast: each one needs data to fit on, data to be graded on, and data to be scored in production. If those roles blur, your numbers look better than your model really is. This page covers the three roles an agent works with, the leakage that breaks them, and how a fair comparison is framed, run and reported.
+
+## What are the three data roles?
+
+Each file has one fixed job.
+
+- **History** is the only file the model is fitted on. It holds labelled rows.
+- **Test** holds held-out rows with labels. It is used for evaluation only, to compute metrics for a requested comparison.
+- **Current** holds the same held-out rows as test, in the same order, with the target removed. This is what gets scored when the user asks for predictions.
+
+Because current is test minus labels, the scored rows were never in history. Predictions on current can later be checked against test, row by row.
+
+In the telco churn example, history has 5,634 rows. Test and current have 1,409 rows each. There is no full-dataset copy in data/: the three role files are the whole dataset.
+
+When it is unclear which file plays which role, the agent states its reading in one line instead of guessing silently.
+
+## What counts as leakage?
+
+Here is the problem. Fitting on the test split puts evaluation labels inside the model. The score you then report no longer measures how well the model handles unseen rows.
+
+Three cases count as leakage:
+
+- Fitting on the test file.
+- Concatenating test, or any other split, with history to get "more training data".
+- Fitting on a user-supplied file that looks like a combined copy of existing role files. It contains the test and current rows, so it must not be used to fit.
+
+The rule has no exceptions. In the telco demo, the agent fits only on the 5,634 history rows. The test file is used only to evaluate.
+
+## How do you frame the task and pick the metric?
+
+The first workflow step restates the question as a prediction task. You specify three things: the target column, the task type (binary, multiclass or regression) and the unit of prediction.
+
+For comparisons, the metric must also match the question:
+
+- For an imbalanced binary problem, use ROC AUC or PR AUC, never accuracy.
+- If errors have asymmetric costs, say so.
+
+In the telco report, the task is binary classification of Churn (Yes/No), with one prediction per customer. The output is the calibrated probability of Churn = Yes. Positives are about 26.5% of rows, so the metric is ROC AUC. Accuracy would reward a model that predicts "No" for everyone.
+
+## How is the baseline run?
+
+A comparison needs something to compare against. The baseline is a timed XGBoost run with native categorical support, default settings and no tuning. It stands for what you would get without TabPFN.
+
+Notice what must not change: the data. The baseline receives the same cleaned frames TabPFN received, meaning history and test with the cleaning fixes applied and ID columns dropped. It never sees the raw files. Both models therefore see the same data.
+
+A safety net helps here. If a text column holds only numeric values, the baseline script parses it as numeric and lists it under parsed_as_numeric.
+
+## Where do the metrics come from?
+
+All metrics come from one evaluation script. It scores TabPFN's downloaded predictions on the test split and writes evaluation.json. It takes a truth CSV, a target and a predictions JSON. For classification, the predictions are per-class probabilities. For regression, they are one number per row.
+
+The baseline and evaluation steps run only when a comparison was requested.
+
+## What does the report contain?
+
+The report covers the questions asked and their results. It also states how scored rows relate to labels:
+
+- If scored rows have labels (in test, same order), or pasted rows match their test line, the report evaluates them.
+- If there are no labels, it writes the single line "No held-out labels for these rows."
+
+A benchmark table compares XGBoost with TabPFN on the same held-out split. A "Test results" section closes the report. In the telco report, it notes that the current rows are the held-out test split minus labels, in the same order.
+
+## The catch
+
+These rules protect the comparison only as long as the roles are respected. A combined file or an unclear role can slip through, which is why the agent declares its reading of ambiguous files. The baseline is also deliberately untuned, so it shows what you get without TabPFN, not the best any tuned model could reach.
+
+**Takeaway:** fit on history only, evaluate on test only, score on current, and give both models the same cleaned data and a metric, such as ROC AUC, that fits the class balance.
+
+## Sources {.sources}
+
+- *Tabular foundation models for data science agents*, DeepLearning.AI course: [Building a data science agent](https://learn.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents/lesson/ldoicy/building-a-data-science-agent)
