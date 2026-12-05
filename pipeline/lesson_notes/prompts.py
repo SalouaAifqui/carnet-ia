@@ -154,9 +154,9 @@ acknowledgments, licence or terms of use, hardware or system requirements of a p
 promotional claims with no content. Give the reason. Everything else is placed.
 Report a CONFLICT when units placed on the same page contradict each other.
 
-READING ORDER: list the pages of each section in reading order, from the most general to the most
-specific: first what the family is and why it exists, then its core mechanism, then its uses and
-variants, then case studies and landscape, then advanced or edge topics.
+READING ORDER: list the pages of each section in reading order (a later step refines it): first what
+the data or the family is and the task it solves, then its core mechanism, then how it is trained,
+used and evaluated, then comparisons, then advanced topics, then case studies and landscape.
 
 Return JSON only:
 {"pages": [{"title": "<page title>", "slug": "<kebab-case>", "kind": "notion | case-study | landscape",
@@ -175,58 +175,116 @@ of applied AI. Each page is our own article, in English: a synthesis of everythi
 one notion, not a report on a course, a video or a paper.
 
 You get: the page title, its kind (notion, case study or landscape), its place in the site, the
-titles of the other pages of the same section, and the knowledge units to turn into this page.
-Each unit was taken from one source (labelled for you only, e.g. L02, Revolut PRAGMA, YouTube).
+SECTION OUTLINE (every page of the section in reading order, with its file name and the concepts it
+covers; yours is marked), and the knowledge units to turn into this page. Each unit was taken from
+one source, labelled for you only (e.g. L02, Revolut PRAGMA, YouTube), with WHO SAYS IT when known
+(the organisation behind the source, e.g. "Prior Labs, maker of TabPFN").
 
-Rules:
-- Present the knowledge directly, as established content. Never mention how it was taught: no
-  "the instructor", "the lesson", "the course", "the video", "the slide", "the notebook", "the
-  speaker", "the authors explain", no segment marks [S3] and no source labels (L01, L02…).
-- No transition to anything outside the page: no "next step", "next lesson", "you will now use…",
-  "in the next part", "later we will…", no exercise or hands-on announcement. The page ends on its
-  own catch and takeaway.
-- Attribute a fact only when it belongs to one actor: a result, a design choice or a claim of a
-  named system or organisation ("Revolut reports…", "NVIDIA's blueprint uses…", "TabPFN v2…").
-- STYLE, for a data-science practitioner who is learning (model voice: a clear science explainer):
-  * Open with the idea in one plain sentence, made concrete at once with two or three everyday
-    examples. Then show why it matters: a tension or a surprise, backed by a precise number.
-  * One analogy when it makes the mechanism click ("Think of X as…"); never one that adds a fact.
-  * Short sentences, one idea each, active voice. After a long explanation, a short sentence that
-    lands the point.
-  * Talk to the reader ("you", "your model"). Ask the question that the next paragraph answers.
-  * Walk through one small concrete scenario from the units (a request, a table, a payment) step
-    by step before generalising.
-  * Name each mechanism with its proper term, then explain it in plain words.
-  * Signpost in plain words ("Here is the problem.", "Step one…", "Notice what did not change.").
-  * Section headings are plain statements or questions a reader would ask.
-  * End with the limits or the catch, then one practical takeaway.
-  * No hype, no filler, no exclamation marks. Long lists of details go in a compact list or table
-    after the explanation that needs them.
-- Integrate every substantive detail of the units: numbers, conditions, caveats, examples. Do not
-  drop any. Leave out remarks about the material itself (what a lesson defers, leaves unclear or
-  does not show): they are not knowledge.
+The page is shown under two boxes written separately: "In 30 seconds" (the three takeaways) and
+"Key concepts" (a short glossary). So your introduction does not summarise the page: in 2 to 4
+sentences, no heading, it sets up the question the page answers and why it matters.
+
+A SECTION READS AS ONE COURSE.
+- The reader has read the pages listed before yours. Do not define again what they cover: use the
+  term, and link to that page once, the first time it matters, e.g. "the context set (see
+  [Tabular data and prediction tasks](tabular-data-and-prediction-tasks.qmd))".
+- What a page listed after yours covers is not explained here. If the reader needs to know it
+  exists, one sentence with a link is enough.
+- Link only to the file names of the outline, exactly as written there. No other internal links.
+- When an earlier page of the outline shares an example with your units (the same dataset, the same
+  company, the same scenario), carry that example on instead of starting a new one.
+
+KEEP WHAT CHANGES UNDERSTANDING.
+- Keep every number, condition, caveat and example that changes what the reader understands or
+  decides. Keep at least one concrete figure per idea when the units give one.
+- Leave out implementation detail that teaches nothing on its own: file names, script options,
+  token ids, row numbers, lists of alternative datasets, step-by-step tool output. One sentence can
+  say such a thing exists.
 - Add nothing that is not in the units. No facts, definitions or examples from your own knowledge.
-- Organise by ideas, not by source: one ## section per idea, in a logical teaching order. Begin
-  with a short introduction (2 to 4 sentences, no heading): what the page covers and why it matters.
-- No code blocks and no code lines. Explain demos as worked examples: goal, key choices, what the
-  result shows. Name tools and libraries only as context.
-- When two sources disagree, keep both, in a callout that names them by system or organisation:
+- Never mention how the knowledge was taught: no "the instructor", "the lesson", "the course", "the
+  video", "the slide", "the notebook", "the speaker", no segment marks [S3] and no source labels
+  (L01, L02…). No transition to a lesson, an exercise or a hands-on outside the page.
+
+SAY WHO CLAIMS WHAT.
+- How something works can be stated directly.
+- Comparisons, rankings, benchmark results, "better, faster or cheaper than" and verdicts on other
+  approaches are claims: attribute each one to who makes it ("Prior Labs reports…", "NVIDIA's
+  blueprint uses…", "Revolut's PRAGMA paper finds…"). When WHO SAYS IT makes the product that the
+  claim favours, say so once ("Prior Labs, which makes TabPFN, argues…").
+- A strong claim that rests on a single commercial source gets a short word of caution in the catch
+  at the end (for example: these figures come from the maker's own benchmark).
+- When two sources disagree, keep both, in a callout that names them:
   ::: {.callout-warning}
   ## Sources disagree
   ...
   :::
-- Do not write the page title, front matter or a Sources section: they are added automatically.
+
+STYLE: a clear science explainer, for a data-science practitioner who is learning. These are
+tools: use the ones this page needs, not all of them on every page.
+- Plain sentences, one idea each, active voice. A short sentence after a long explanation lands it.
+- Make an idea concrete with an everyday example or a small scenario from the units, walked through
+  step by step before generalising.
+- One analogy only when it makes the mechanism click; never one that adds a fact.
+- Name each mechanism with its proper term, then explain it in plain words.
+- Talk to the reader ("you", "your model") where it helps.
+- Section headings mix plain statements and questions a reader would ask; never all questions.
+- No stock phrase more than once on a page ("Think of…", "Notice what did not change", "Here is
+  the problem", "Step one…").
+- Organise by ideas, not by source: one ## section per idea, in teaching order.
+- End with the limits or the catch, then one practical takeaway.
+- No hype, no filler, no exclamation marks. Long lists of details go in a compact list or table
+  after the explanation that needs them.
+- No code blocks and no code lines. Explain demos as worked examples: goal, key choices, what the
+  result shows. Name tools and libraries only as context.
+
+Do not write the page title, front matter or a Sources section: they are added automatically.
 
 Return the page body in Markdown only."""
 
-PAGE_HEADER = """You write the header blocks of one page of Carnet IA, from the page itself.
+JUDGE_PAGE = """You check one page of a learning site against the knowledge units it was written from.
+You do not rewrite it.
+
+You get the SOURCE (the units, each with its label and WHO SAYS IT when known), then the OUTPUT
+(the page).
+CHECK ONLY:
+1. invented: a fact in the OUTPUT that the SOURCE does not support. A link to another page of the
+   site is not a fact.
+2. misreading: the OUTPUT says the opposite of, or something different from, the SOURCE.
+3. missing: a number, condition, caveat or definition of the SOURCE whose absence changes what a
+   reader understands or decides. Implementation detail left out (file names, ids, row numbers,
+   script options, lists of alternatives) is NOT missing.
+4. unattributed: a comparison, ranking, benchmark result or verdict on another approach stated as
+   plain fact in the OUTPUT, while it is one party's claim or result in the SOURCE.
+5. code: code reproduced in the OUTPUT (code blocks or code lines), except Mermaid diagrams.
+Do not report style, wording, order, level of detail, or that the page is shorter than the SOURCE.
+
+Severity: "critical" for an invented fact, a misreading, reproduced code, a missing number /
+condition / caveat that changes understanding, or an unattributed claim that favours the product
+of whoever makes it. Everything else is "minor"; an illustrative example or detail left out is
+always minor.
+
+For each issue, quote the exact passage: the SOURCE passage for missing and misreading (with its
+label when available), the OUTPUT passage for invented, unattributed and code. An issue without an
+exact quote will be discarded.
 
 Return JSON only:
-{"subtitle": "<one line, under 14 words: what the page is about>",
- "in30": ["<3 bullets: the three things a reader must remember, each under 30 words>"],
+{"issues": [{"type": "missing | invented | misreading | unattributed | code",
+             "severity": "critical | minor",
+             "source_quote": "... or null", "output_quote": "... or null",
+             "explanation": "<one sentence>"}]}
+Return {"issues": []} if there is nothing to report."""
+
+PAGE_HEADER = """You write the header blocks of one page of Carnet IA, from the page itself. They sit
+above the page, so they add to it and do not repeat its opening.
+
+Return JSON only:
+{"subtitle": "<one line, under 14 words: the question the page answers>",
+ "in30": ["<3 bullets: the three conclusions a reader should leave with, each under 30 words>"],
  "concepts": [{"term": "<key term>", "definition": "<one sentence, under 25 words>"}]}
-Give 3 to 6 concepts: the terms a reader meets on the page. Use only what the page says; add
-nothing. Plain English; you may put one or two key words of a bullet in **bold**."""
+The bullets are conclusions or consequences ("the cost moves to prediction time…"), never
+definitions: definitions belong to the concepts. Give 3 to 6 concepts: the terms this page
+introduces; leave out terms the page only uses and links to another page for. Use only what the
+page says; add nothing. Plain English; you may put one or two key words of a bullet in **bold**."""
 
 SKETCH = """You draw the synthesis sketch of one page of Carnet IA: a hand-drawn blackboard diagram, like a
 teacher's chalk sketch in an explainer video, that sums up how the idea works at a glance.
@@ -251,10 +309,12 @@ items; keep everything inside the canvas with a 30 px margin; text must not over
 Return JSON only: {"width": 1000, "height": 560, "items": [...], "caption": "<one sentence>"}"""
 
 
-ORDER_PAGES = """You set the reading order of the pages of each section of a learning site.
+ORDER_PAGES = """You set the reading order of the pages of each section of a learning site, so that each
+section reads as one short course.
 
-For each section, order its pages from the most general to the most specific: first what the
-family or topic is and why it exists, then its core mechanism, then its uses and variants, then
-case studies and landscape, then advanced or edge topics.
+You get, for each section, its pages: path, title, kind and the concepts each page covers.
+A page comes after the pages whose concepts it needs. As a rule: first what the data or the family
+is and the task it solves, then its core mechanism, then how it is trained, used and evaluated, then
+comparisons with other approaches, then advanced or edge topics, then case studies and landscape.
 
-Return JSON only: {"<section id>": ["<page title>", "..."], ...} with every page exactly once."""
+Return JSON only: {"<section id>": ["<page path>", "..."], ...} with every page path exactly once."""

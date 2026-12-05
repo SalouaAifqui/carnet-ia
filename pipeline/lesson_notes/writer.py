@@ -20,27 +20,55 @@ _LOCAL_QUARTO = Path.home() / ".local/share/quarto-pkg/quarto-core.pkg/Payload/b
 QUARTO = _LOCAL_QUARTO if _LOCAL_QUARTO.exists() else Path(_shutil.which("quarto") or "quarto")
 
 
-def page_units(page: dict, concepts: dict) -> list[dict]:
-    """Every concept of a page (groups expanded), with its source label."""
+def page_units(page: dict, concepts: dict, publisher=None) -> list[dict]:
+    """Every concept of a page (groups expanded), with its source label and, when sources.yaml gives
+    it, who is behind the source (`publisher`: a function source → text or None)."""
     units = []
     for c in page["concepts"]:
         for cid in c.get("merges") or [c["id"]]:
             if cid in concepts:
                 u = concepts[cid]
                 units.append({"id": cid, "label": label(u["source"]), "title": u.get("title"), "type": u.get("type"),
-                              "summary": u.get("summary"), "content": u.get("content", "")})
+                              "summary": u.get("summary"), "content": u.get("content", ""),
+                              "who": publisher(u["source"]) if publisher else None})
     return units
 
 
-def writer_input(page: dict, units: list[dict], section_path: str, siblings: list[str]) -> str:
+def section_outline(page: dict, pages: list[dict]) -> list[dict]:
+    """The pages of the page's section in reading order: title, file name, concepts, and where the
+    page itself sits. Known at plan time, so every page of a batch gets it."""
+    same = sorted((p for p in pages if p.get("section") == page.get("section")), key=lambda p: p.get("order", 0))
+    return [{"title": p["title"], "file": Path(p["path"]).name, "current": p is page,
+             "concepts": [c.get("title") for c in p.get("concepts", [])]} for p in same]
+
+
+def writer_input(page: dict, units: list[dict], section_path: str, outline: list[dict]) -> str:
+    lines, seen = [], False
+    for n, p in enumerate(outline, 1):
+        where = "THIS PAGE" if p["current"] else ("after yours" if seen else "before yours, already read")
+        seen = seen or p["current"]
+        lines.append(f"{n}. {p['title']} ({p['file']}) [{where}]: " + "; ".join(t for t in p["concepts"] if t))
     head = (f"PAGE: {page['title']}\nKIND: {page.get('kind', 'notion')}\nPLACE IN THE SITE: {section_path}\n"
-            f"OTHER PAGES OF THIS SECTION: {'; '.join(siblings) or 'none'}\n\nKNOWLEDGE UNITS:\n")
-    return head + "\n\n".join(f"### [{u['label']}] {u['title']} ({u['type']})\n{u['summary']}\n\n{u['content']}"
-                              for u in units)
+            f"SECTION OUTLINE (reading order):\n" + ("\n".join(lines) or "only this page") + "\n\nKNOWLEDGE UNITS:\n")
+    return head + "\n\n".join(f"### [{u['label']}] {u['title']} ({u['type']})"
+                              + (f"\nWHO SAYS IT: {u['who']}" if u.get("who") else "")
+                              + f"\n{u['summary']}\n\n{u['content']}" for u in units)
 
 
 def units_text(units: list[dict]) -> str:
-    return "\n\n".join(f"[{u['label']}] {u['title']}\n{u['content']}" for u in units)
+    return "\n\n".join(f"[{u['label']}] {u['title']}" + (f" (WHO SAYS IT: {u['who']})" if u.get("who") else "")
+                       + f"\n{u['content']}" for u in units)
+
+
+def link_checks(body: str, allowed: set[str]) -> list[dict]:
+    """Links to other pages must point to a page of the section outline (no invented page)."""
+    issues = []
+    for target in re.findall(r"\]\(([^)\s#]+\.qmd)(?:#[^)]*)?\)", body):
+        if Path(target).name not in allowed or "/" in target:
+            issues.append({"type": "format", "severity": "critical",
+                           "explanation": f"link to a page that is not in the section outline: {target}",
+                           "source_quote": None, "output_quote": target})
+    return issues
 
 
 def code_checks(body: str) -> list[dict]:
