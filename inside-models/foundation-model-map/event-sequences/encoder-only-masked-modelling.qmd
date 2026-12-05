@@ -1,0 +1,158 @@
+---
+title: Encoder-only transformers and masked modelling
+subtitle: Encoder-only transformers, masked modelling, and how PRAGMA adapts them to financial records
+date: '2026-12-05'
+site-section: 'Inside Models › Foundation model map › Structured data: event sequences'
+kind: notion
+concepts:
+- id: articles-arxiv-org-html-2604-08649v1-4
+  title: Encoder-only bidirectional design for banking representations
+  source: Revolut PRAGMA
+  segments:
+  - S2
+  - S29
+- id: articles-arxiv-org-html-2604-08649v1-38
+  title: Transformers and encoder versus decoder branches
+  source: Revolut PRAGMA
+  segments:
+  - S29
+- id: articles-arxiv-org-html-2604-08649v1-39
+  title: Masked modelling across domains (related work)
+  source: Revolut PRAGMA
+  segments:
+  - S30
+- id: articles-arxiv-org-html-2604-08649v1-19
+  title: Masked modelling pre-training objective
+  source: Revolut PRAGMA
+  segments:
+  - S13
+- id: articles-arxiv-org-html-2604-08649v1-20
+  title: Multi-granularity masking with UNK corruption
+  source: Revolut PRAGMA
+  segments:
+  - S13
+sources:
+- label: Revolut PRAGMA
+  platform: arxiv.org
+  title: 'PRAGMA: Revolut Foundation Model'
+  course: null
+  lesson: null
+  url: https://arxiv.org/html/2604.08649v1
+order: 16
+sidebar: inside-models
+---
+
+```{=html}
+<figure class="sketch-figure"><div class="sketch" data-spec="{&quot;width&quot;: 1000, &quot;height&quot;: 560, &quot;items&quot;: [{&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 500, &quot;y&quot;: 50, &quot;text&quot;: &quot;Encoder + masked modelling&quot;, &quot;size&quot;: 40, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;table&quot;, &quot;x&quot;: 50, &quot;y&quot;: 170, &quot;w&quot;: 170, &quot;h&quot;: 130, &quot;color&quot;: &quot;green&quot;, &quot;rows&quot;: 4, &quot;cols&quot;: 3}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 140, &quot;text&quot;: &quot;Event records&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 135, &quot;y&quot;: 335, &quot;text&quot;: &quot;some hidden&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -3, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [235, 235], &quot;to&quot;: [320, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;network&quot;, &quot;x&quot;: 330, &quot;y&quot;: 165, &quot;w&quot;: 170, &quot;h&quot;: 140, &quot;color&quot;: &quot;blue&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 140, &quot;text&quot;: &quot;Encoder&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 415, &quot;y&quot;: 340, &quot;text&quot;: &quot;both directions&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;blue&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [515, 235], &quot;to&quot;: [600, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 140, &quot;text&quot;: &quot;Guess combines&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 195, &quot;text&quot;: &quot;local event&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 245, &quot;text&quot;: &quot;history&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 700, &quot;y&quot;: 295, &quot;text&quot;: &quot;whole user&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;green&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[610, 175], [600, 175], [600, 310], [610, 310]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: [800, 235], &quot;to&quot;: [865, 235], &quot;bend&quot;: 0, &quot;color&quot;: &quot;white&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 925, &quot;y&quot;: 225, &quot;text&quot;: &quot;Reusable&quot;, &quot;size&quot;: 28, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 925, &quot;y&quot;: 262, &quot;text&quot;: &quot;representations&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;yellow&quot;, &quot;bold&quot;: true, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 180, &quot;y&quot;: 430, &quot;text&quot;: &quot;Token 15%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 430, &quot;y&quot;: 430, &quot;text&quot;: &quot;Event 10%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 690, &quot;y&quot;: 430, &quot;text&quot;: &quot;Key 10%&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;white&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;line&quot;, &quot;points&quot;: [[80, 455], [80, 470], [780, 470], [780, 455]], &quot;color&quot;: &quot;gray&quot;, &quot;dashed&quot;: false}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 430, &quot;y&quot;: 510, &quot;text&quot;: &quot;Three masking levels&quot;, &quot;size&quot;: 26, &quot;color&quot;: &quot;gray&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: 0, &quot;anchor&quot;: &quot;middle&quot;}, {&quot;kind&quot;: &quot;text&quot;, &quot;x&quot;: 900, &quot;y&quot;: 440, &quot;text&quot;: &quot;No generation&quot;, &quot;size&quot;: 24, &quot;color&quot;: &quot;pink&quot;, &quot;bold&quot;: false, &quot;rotate&quot;: -4, &quot;anchor&quot;: &quot;middle&quot;}], &quot;caption&quot;: &quot;An encoder reads records in both directions and learns reusable representations by guessing pieces hidden at token, event and key level, but it cannot generate text.&quot;}"></div><figcaption>An encoder reads records in both directions and learns reusable representations by guessing pieces hidden at token, event and key level, but it cannot generate text.</figcaption></figure>
+```
+
+::: {.in30}
+- Choose an **encoder** when you need reusable representations of records; choose a **decoder** when you need to generate text.
+- Masked modelling trains the model to guess hidden pieces, and PRAGMA masks **tokens, whole events and semantic keys** at three levels.
+- Each masked guess combines the local event, the history across events and the user as a whole, using **bidirectional** context.
+:::
+
+::: {.concepts}
+::: {.concept}
+`Encoder-only transformer`
+
+A model that reads a whole sequence at once and turns it into representations other models can use.
+:::
+::: {.concept}
+`Masked modelling`
+
+Training by hiding some pieces of input and asking the model to guess the hidden values.
+:::
+::: {.concept}
+`Bidirectional`
+
+Each token attends to both past and future context, so gaps can be filled from either side.
+:::
+::: {.concept}
+`MLM head`
+
+Combines the event, history and user vectors, projects them back to size d, and matches them to the embedding table for logits.
+:::
+::: {.concept}
+`Key-level masking`
+
+Hides every value of a chosen semantic key so the model must infer them from the rest of the record.
+:::
+::: {.concept}
+`[UNK] corruption`
+
+Replacing some selected positions with [UNK] instead of [MASK], excluded from the objective, acting as input dropout.
+:::
+:::
+
+An encoder-only transformer reads a whole sequence at once and turns it into representations that other models can use. Masked modelling is how you train it: hide some pieces, ask the model to guess them. Think of a bank statement with a few amounts blacked out, a sentence with a missing word, or a photo with a few patches cut away. This page covers why this design suits banking event data, how the training objective works, and how Revolut's PRAGMA adapts it to financial records.
+
+## Why choose an encoder rather than a decoder?
+
+Transformers replaced recurrence with self-attention, which can be computed in parallel. Two branches followed. Encoder-only models, such as BERT, target discriminative tasks. Decoder-only models, such as GPT-3, target generation at scale and in-context learning.
+
+Which branch fits your problem? It depends on the output you want. If you need to write new text, you pick a decoder. If you need a reusable representation of a record, to classify it or score it, you pick an encoder.
+
+PRAGMA is built this way. Its goal is transferable representations for discriminative tasks, not generation, so it is encoder-only and bidirectional. It is positioned as an encoder foundation model for heterogeneous tabular event streams. Financial transactions motivate it, but it extends to any domain with irregular, multi-field records over time. It inherits two things from encoder-only transformers: scalability and bidirectional contextualisation. It then adapts them to heterogeneous fields, explicit time signals and reusable record-level representations.
+
+Other work around transformers includes the Vision Transformer, T5 (text-to-text), FlashAttention (hardware-aware attention), Mixture-of-Experts (Fedus et al., 2022; Mixtral 8x7B) and multimodal models such as Gemini 1.5 and GPT-4o. PRAGMA sits on the encoder branch of this family.
+
+## What does "bidirectional" buy you?
+
+In a bidirectional model, each token attends to both past and future context. That matters when a record is only partly observed. To fill a gap in a transaction, the evidence may sit on either side of it. Seeing both sides also helps the model learn one representation per record.
+
+## Where does masked modelling come from?
+
+BERT introduced the masked language model (MLM) objective with bidirectional context. RoBERTa refined it with dynamic masking. The idea then spread:
+
+- Vision: BEiT and MAE reconstruct image patches.
+- Cross-modal unification: Data2Vec.
+- Latent feature prediction: I-JEPA.
+
+PRAGMA carries the idea from text and images to heterogeneous financial records. Its objective masks individual tokens, whole events and semantic types.
+
+## How does PRAGMA's pre-training work?
+
+Follow one masked token through the model.
+
+Step one: a random subset of the input tokens of an event is masked. The model must reconstruct the originals.
+
+Step two: for that masked token, the MLM head collects three vectors, each of dimension d:
+
+1. The Event Encoder output at that token. This is local context inside the event.
+2. The History Encoder output at the matching [EVT] position. This is context across events.
+3. The History Encoder output at [USR]. This is context about the user as a whole.
+
+Step three: the three vectors are concatenated into a 3d vector. It is projected back to d and matched against the embedding table to produce logits.
+
+Step four: the loss is cross-entropy with label smoothing (Szegedy et al., 2016).
+
+So a guess about one hidden value draws on the event it sits in, the surrounding history and the customer overall.
+
+## Why mask at several granularities?
+
+PRAGMA combines three sources of masking:
+
+| Level | Probability | What the model must do |
+|---|---|---|
+| Token | 15 % | Recover individual tokens |
+| Event | 10 % | Reconstruct a whole event |
+| Semantic type (key) | 10 % | Predict values of selected keys, with all their values masked, from context and the key |
+
+Key-level masking removes every value of a chosen key, so the model must infer them from the rest of the record.
+
+## What is the [UNK] corruption?
+
+A small fraction of the selected positions gets [UNK] instead of [MASK]. These positions are excluded from the MLM objective. They receive no gradient and act as input dropout.
+
+The purpose is twofold. The model learns to recover under stronger corruption. It also relies less on the [MASK] symbol, which does not occur at inference.
+
+## The catch and the takeaway
+
+An encoder gives you representations, not generated sequences. If you need generation, this is the wrong branch.
+
+Takeaway: when your goal is reusable representations of records, choose a bidirectional encoder and train it by masking at several levels (token, event and key), with a little [UNK] corruption so the model depends less on a [MASK] symbol that never appears at inference.
+
+## Sources {.sources}
+
+- [PRAGMA: Revolut Foundation Model](https://arxiv.org/html/2604.08649v1), arxiv.org
