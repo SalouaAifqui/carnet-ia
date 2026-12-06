@@ -40,7 +40,7 @@ from lesson_notes.align import parse_vtt
 from lesson_notes.filter import background, gray, ink, words
 from lesson_notes.frames import mmss
 
-SETTINGS = {"sample_s": 2.0, "covered": 0.85, "lost_words": 4, "orange_max_incidents": 2}
+SETTINGS = {"min_samples": 1, "sample_s": 2.0, "covered": 0.85, "lost_words": 4, "orange_max_incidents": 2}
 OUT = cfg.ROOT / cfg.load()["output_dir"] / "extraction-tests"
 
 
@@ -113,8 +113,11 @@ def incidents(suspects: list[dict], every: float, covered: float) -> list[dict]:
     for g in groups:
         worst = min(g, key=lambda s: s["share"])
         shown_elsewhere = worst["best_elsewhere"]["share"] >= covered
+        kind = "timing" if shown_elsewhere else "possibly lost"
+        if kind == "possibly lost" and len(g) < SETTINGS["min_samples"]:
+            kind = "brief"                                  # one sample only: likely the middle of a fade
         out.append({"from": g[0]["t"], "to": g[-1]["t"] + every, "slide": worst["slide"], "share": worst["share"],
-                    "kind": "timing" if shown_elsewhere else "possibly lost",
+                    "kind": kind,
                     "elsewhere": worst["best_elsewhere"], "image": worst["image"]})
     return out
 
@@ -160,12 +163,15 @@ def verdict(result: dict) -> tuple[str, list[str]]:
     if result["text"]:
         why.append(f"{len(result['text'])} removed image(s) with text missing from the kept slide")
     why += result["filter_alerts"]
+    brief = [i for i in result["incidents"] if i["kind"] == "brief"]
+    if brief:
+        why.append(f"{len(brief)} brief moment(s) not shown, one sample each (transitions, not counted)")
     timing = [i for i in result["incidents"] if i["kind"] == "timing"]
     if timing:
         why.append(f"{len(timing)} moment(s) shown by another slide than the one on screen (timing only)")
     serious = len(lost) + len(result["text"]) + (result["narration"]["share"] < 0.99)
     if serious == 0 and not result["filter_alerts"]:
-        return ("green" if not timing else "orange"), why
+        return ("green" if not timing and not brief else "orange"), why
     return ("orange" if serious <= SETTINGS["orange_max_incidents"] and result["narration"]["share"] >= 0.99
             else "red"), why
 
@@ -266,8 +272,17 @@ def main() -> None:
             print(f"{url}: {kind} sources get their own report later; skipped")
             continue
         print(f"→ {url}", flush=True)
+        entry = {"url": url}
+        if kind == "deeplearning_ai":                      # only the lesson of the link, not the whole course
+            from lesson_notes.course import list_lessons
+            _, lessons = list_lessons(url)
+            lesson_id = url.rstrip("/").split("/lesson/")[-1].split("/")[0]
+            entry["lessons"] = [l["number"] for l in lessons if f"/lesson/{lesson_id}/" in l["url"] + "/"]
+            if not entry["lessons"]:
+                print(f"  this lesson was not found on the course page: skipped")
+                continue
         try:
-            units = ADAPTERS[kind]({"url": url, "lessons": "all"} if kind == "deeplearning_ai" else {"url": url}, config)
+            units = ADAPTERS[kind](entry, config)
         except Exception as error:                         # one failing source never stops the others
             print(f"  failed: {error}")
             continue
