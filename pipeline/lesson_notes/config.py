@@ -30,6 +30,8 @@ DEFAULTS = {
     "build_kept": 0.95,             # step 3: share of an image's content still in the next one = a build
     "ink_gap": 40,                  # step 3: how far from the page colour a pixel must be to count as content
     "same_pixel": 28,               # step 3: how close two pixels must be to count as unchanged
+    "article_language": "English",  # v5: to be confirmed by Saloua (the site is in English today)
+    "style_reference": None,        # v5: path of a page whose style the writer follows (from the repo root)
     "image_max_width": 1000,        # step 5: images are resized to this width before being sent
     "models": {                     # step 5: one model per provider (python -m lesson_notes notes --models …)
         "deepseek": "deepseek-flash",
@@ -49,6 +51,10 @@ DEFAULTS = {
         "page_header": ["claude", "claude-haiku-5-5", "low"],               # subtitle, In 30 seconds, key concepts
         "page_sketch": ["claude", "claude-sonnet-5-5", "low", "batch"],     # blackboard sketch of each page and of the home
         "order_pages": ["claude", "claude-haiku-5-5", "low"],               # reading order, general to specific
+        # v5 (lesson_notes/article.py): one pass with the whole source, then checks by code
+        "write_article": ["claude", "claude-sonnet-5-5", "medium", "batch"],   # plan, coverage, article
+        "write_article_fix": ["claude", "claude-sonnet-5-5", "medium"],        # one failing section at a time
+        "check_article": ["deepseek", "deepseek-flash"],                       # judge, only on code alerts
     },
     # USD per million tokens [input, output], checked 2026-11-29 on each provider's pricing page.
     # DeepSeek: peak price; off-peak (outside Mon-Fri 01-04 and 06-10 UTC) is half.

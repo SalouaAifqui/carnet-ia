@@ -1,0 +1,35 @@
+# The reference set: the two lessons on which the writing rules were decided (2026-12-06).
+# Run it after every change of prompt, rules or model:
+#   python -m lesson_notes.evalset                 # write the two articles again, check, score
+#   python -m lesson_notes.evalset --no-write      # score the last articles (free)
+# Each run is kept in eval/results/ and compared with the previous one: a lesson that gets worse is shown.
+# The sources stay in output/ (authors' rights): only these expectations are committed.
+
+lessons:
+  - name: tabpfn-l7
+    folder: output/tabular-foundation-models-for-data-science-agents/07-how-are-tabular-foundation-models-built
+    must_cover:                 # segments that must not be omitted (and why it matters)
+      S22: Look ahead (scaling); dropped by the v1 article
+      S23: Look ahead (messy data); dropped by the v1 article
+      S24: Look ahead (causality); dropped by the v1 article
+    must_not_say:               # errors already made once
+      - hundreds of millions    # the source says "a million", "10 million"
+    numbers:                    # where a number appears, its sentence must say what it measured
+      - number: "0.936"
+        must_match: "train"                      # measured during training…
+        must_not_match: "on (straight )?lines"   # …on the 3 test sets, not "on lines"
+    conflicts:                  # contradictions of the source the plan must declare
+      - layer                   # the text says 2 → 4 layers, the code shows layers=3
+
+  - name: skills-ai-odyssey
+    folder: output/youtube/9KsUhAiXqxQ-more-skills-dumber-ai-why-your-ai-agent-gets-worse
+    must_cover:
+      S6: substitution and crowding, the two failures
+      S10: the results (36 → 76)
+      S11: the catch (picking is not doing), the limits
+    must_say:
+      - "731"
+      - "76"
+    must_not_say: []
+    numbers: []
+    conflicts: []

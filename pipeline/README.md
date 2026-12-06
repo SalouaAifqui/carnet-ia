@@ -29,6 +29,16 @@ API keys are read from the environment (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`,
 or from a `.env` file, never written anywhere. Course videos, slides and notes stay in `output/`,
 which is never committed (authors' rights): only the written pages reach the site.
 
+## Writing v5 (one pass, checked by code)
+
+```bash
+python -m lesson_notes.article output/<course>/<lesson>      # plan + coverage + anchored article, checks, review sheet
+python -m lesson_notes.evalset                               # the reference set (TabPFN L7, Skills), compared with the last run
+```
+
+Open `output/<course>/<lesson>/pipeline/review.html`: a critical alert blocks the article. Rules and the
+method they come from: `docs/writing-rules.md`. Corrections from reviews go in `rules/corrections.md`.
+
 ## Files
 
 | File | Role |
@@ -45,4 +55,6 @@ which is never committed (authors' rights): only the written pages reach the sit
 | `lesson_notes/writer.py` | page files: front matter, header blocks, sketch, sources |
 | `lesson_notes/preview.py` | the site structure from the taxonomy (preview or publication) |
 | `lesson_notes/assets/sketch.html` | draws the blackboard sketches in the browser (rough.js) |
+| `lesson_notes/article.py`, `article_prompts.py` | v5: write_article, code checks, review sheet, publication text |
+| `lesson_notes/evalset.py`, `eval/reference.yaml` | the reference set and its expectations |
 | `lesson_notes/config.py` | models per node, prices, thresholds |
