@@ -16,6 +16,7 @@ import json
 import re
 import shutil
 import subprocess
+import time
 import sys
 import urllib.parse
 from pathlib import Path
@@ -110,10 +111,23 @@ def youtube(entry: dict, config: dict) -> list[dict]:
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     if not (folder / "lesson.mp4").exists():
         print(f"  downloading {info['title']}…")
+        # one subtitle language only, the best one the video has: asking for several made YouTube answer
+        # "429 Too Many Requests" on the extra ones, which stopped the whole download
+        have = set(info.get("subtitles") or {}) | set(info.get("automatic_captions") or {})
+        lang = next((l for l in subtitle_preference(info.get("language")) if l in have), None)
+        if not lang:
+            raise StepError("This video has no subtitles in its language, English or French (not even automatic "
+                            "ones): nothing to transcribe from.")
+        for attempt in range(3):                            # subtitles first, retried after a pause if rate-limited
+            subs = subprocess.run([sys.executable, "-m", "yt_dlp", entry["url"], "--skip-download", "--write-subs",
+                                   "--write-auto-subs", "--sub-langs", lang, "--sub-format", "vtt", "--no-playlist",
+                                   "-o", str(folder / "lesson.%(ext)s")], capture_output=True, text=True)
+            if list(folder.glob("lesson.*.vtt")):
+                break
+            time.sleep(30 * (attempt + 1))
         got = subprocess.run([sys.executable, "-m", "yt_dlp", entry["url"], "-f", "bv*[height<=1080]+ba/b[height<=1080]",
-                              "--merge-output-format", "mp4", "--write-subs", "--write-auto-subs",
-                              "--sub-langs", ",".join(subtitle_preference(info.get("language"))), "--sub-format", "vtt", "--no-playlist",
-                              "--no-progress", "-o", str(folder / "lesson.%(ext)s")], capture_output=True, text=True)
+                              "--merge-output-format", "mp4", "--no-playlist", "--no-progress",
+                              "-o", str(folder / "lesson.%(ext)s")], capture_output=True, text=True)
         if got.returncode or not (folder / "lesson.mp4").exists():
             raise StepError("The video could not be downloaded: " + got.stderr.strip()[-300:])
         subtitles = {p.name[len("lesson."):-len(".vtt")]: p for p in folder.glob("lesson.*.vtt")}
