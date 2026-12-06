@@ -25,8 +25,8 @@ DEFAULTS = {
     "phash_distance": 5,            # step 3: two images closer than this are duplicates
     "face_min_share": 0.008,        # step 3: a face covering this share of the image or more…
     "face_max_words": 25,           # …with at most this many words of text = instructor on camera
-    "words_kept": 0.75,             # step 3: share of an image's words found in the next one = a build
-                                    #   (builds: 79-89 %, a new example on the same layout: 43 %)
+    "background_min_frames": 8,     # step 3: from this many images on, the background is their median
+    "merge_alert_s": 60,            # step 3: a slide merged from several images covering more = alert
     "build_kept": 0.95,             # step 3: share of an image's content still in the next one = a build
     "ink_gap": 40,                  # step 3: how far from the page colour a pixel must be to count as content
     "same_pixel": 28,               # step 3: how close two pixels must be to count as unchanged
