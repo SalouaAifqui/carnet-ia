@@ -68,3 +68,17 @@ def test_report_and_cleanup(lesson, monkeypatch, tmp_path):
     r.write_summary()
     assert "GREEN" in page and (tmp_path / "tests-out" / "summary.html").exists()
     assert r.cleanup(lesson) > 0 and not (lesson / "lesson.mp4").exists() and (lesson / "slides").exists()
+
+
+def test_a_moved_cursor_is_not_a_lost_screen():
+    import numpy as np
+    from tools.extraction_report import compare
+    slide = np.full((270, 480), 240, np.uint8)
+    slide[50:70, 40:400] = 20                              # a line of text
+    moment = slide.copy()
+    moment[200:212, 300:308] = 0                            # the cursor, elsewhere than on the slide
+    share, lost = compare(moment, slide, None, 40, 28)
+    assert lost < 0.004
+    moment[120:140, 40:400] = 20                            # a second line of text: a real loss
+    share, lost = compare(moment, slide, None, 40, 28)
+    assert share < 0.7 and lost > 0.004

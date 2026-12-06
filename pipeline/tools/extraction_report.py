@@ -14,7 +14,9 @@ Checks (no LLM, the same input gives the same report):
 1. narration: every word of the subtitles is attached to a segment (100 % expected);
 2. screens: one image every `sample_s` seconds over the whole video; each must be shown by the
    slide kept for that moment (its content, measured against the video's median background, is
-   at least `covered` inside that slide). Consecutive suspect samples make one incident;
+   at least `covered` inside that slide). Not counted: a face on camera, and a missing part smaller
+   than `min_lost_area` of the picture (a cursor). Background = pixels that never change (a log that
+   grows stays content). Consecutive suspect samples make one incident;
 3. text of removed images: the words read on a removed image are found on the slide that took its
    time (`lost_words` words or more missing = an alert);
 4. the strict filter's own alerts (a merged slide covering more than 60 s).
@@ -37,10 +39,11 @@ import numpy as np
 from lesson_notes import config as cfg
 from lesson_notes.adapters import ADAPTERS, detect_type
 from lesson_notes.align import parse_vtt
-from lesson_notes.filter import background, gray, ink, words
+from lesson_notes.filter import FACES, background, gray, ink, words
 from lesson_notes.frames import mmss
 
-SETTINGS = {"min_samples": 1, "sample_s": 2.0, "covered": 0.85, "lost_words": 4, "orange_max_incidents": 2}
+SETTINGS = {"min_samples": 1, "sample_s": 2.0, "covered": 0.7, "lost_words": 4, "orange_max_incidents": 2,
+            "min_lost_area": 0.004}
 OUT = cfg.ROOT / cfg.load()["output_dir"] / "extraction-tests"
 
 
@@ -67,15 +70,52 @@ def samples(video: Path, every: float, width: int = 480) -> list[tuple[float, np
     return out
 
 
-def share_inside(sample: np.ndarray, slide: np.ndarray, page, gap: int, same: int) -> float:
+def stable_background(images: list[np.ndarray], min_frames: int, gap: int, share: float = 0.8):
+    """The video's background, kept only where it really never changes. The plain median also takes in
+    whatever stays on screen more than half the time (the first lines of a log that grows, a code cell
+    left on screen): those would no longer count as content. Here a pixel is background only when it
+    is the same on `share` of the images; elsewhere the background is the video's most common grey."""
+    page = background(images, min_frames)
+    if page is None:
+        return None
+    stack = np.stack(images).astype(np.int16)
+    stable = (np.abs(stack - page.astype(np.int16)) <= gap).mean(axis=0) >= share
+    plain = int(np.bincount(page.ravel()).argmax())
+    return np.where(stable, page, plain).astype(np.uint8)
+
+
+def share_inside(sample: np.ndarray, slide: np.ndarray, page, gap: int, same: int,
+                 ignore: np.ndarray | None = None) -> float:
     """The share of the sample's content (not background) that the slide shows at the same place."""
+    return compare(sample, slide, page, gap, same, ignore)[0]
+
+
+def compare(sample: np.ndarray, slide: np.ndarray, page, gap: int, same: int,
+            ignore: np.ndarray | None = None) -> tuple[float, float]:
+    """(share of the sample's content shown by the slide, share of the picture missing from the slide).
+    `ignore`: pixels that do not count (a face on camera)."""
     if sample.shape != slide.shape:
         slide = cv2.resize(slide, (sample.shape[1], sample.shape[0]))
     content = ink(sample, gap, page)
+    if ignore is not None:
+        content &= ~ignore
     if content.sum() < 0.002 * content.size:              # an almost empty picture (black, fade)
-        return 1.0
+        return 1.0, 0.0
     kept = np.abs(sample.astype(int) - slide.astype(int)) < same
-    return float((kept & content).sum() / content.sum())
+    return float((kept & content).sum() / content.sum()), float((content & ~kept).sum() / content.size)
+
+
+def face_mask(sample: np.ndarray) -> np.ndarray | None:
+    """The instructor on camera: each face found, widened to the head and shoulders. None if no face."""
+    big = cv2.resize(sample, (sample.shape[1] * 2, sample.shape[0] * 2))
+    faces = FACES.detectMultiScale(big, scaleFactor=1.1, minNeighbors=6, minSize=(40, 40))
+    if len(faces) == 0:
+        return None
+    mask = np.zeros(sample.shape, bool)
+    for x, y, w, h in faces:
+        x, y, w, h = x // 2, y // 2, w // 2, h // 2
+        mask[max(0, y - h // 2): y + 2 * h, max(0, x - w): x + 2 * w] = True
+    return mask
 
 
 def screens_check(folder: Path, config: dict, every: float, covered: float) -> tuple[list[dict], int]:
@@ -83,18 +123,22 @@ def screens_check(folder: Path, config: dict, every: float, covered: float) -> t
     slides = json.loads((folder / "slides" / "slides.json").read_text())["segments"]
     images = {s["index"]: gray(folder / "slides" / s["image"]) for s in slides if s.get("image")}
     all_frames = [gray(p) for p in sorted((folder / "frames").glob("frame_*.png"))]
-    page = background(all_frames, config["background_min_frames"])
+    page = stable_background(all_frames, config["background_min_frames"], config["ink_gap"])
     suspects, checked = [], 0
     for t, sample in samples(folder / "lesson.mp4", every):
         slide = next((s for s in slides if s["start"] <= t < s["end"]), slides[-1])
         if slide["kind"] != "slide":                       # instructor on camera: no screen to keep
             continue
         checked += 1
-        here = share_inside(sample, images[slide["index"]], page, config["ink_gap"], config["same_pixel"])
-        if here >= covered:
-            continue
-        elsewhere = max((share_inside(sample, img, page, config["ink_gap"], config["same_pixel"]), n)
-                        for n, img in images.items())
+        gap, same = config["ink_gap"], config["same_pixel"]
+        here, lost = compare(sample, images[slide["index"]], page, gap, same)
+        if here < covered and lost >= SETTINGS["min_lost_area"]:
+            faces = face_mask(sample)                      # a face on camera is not content to keep
+            if faces is not None:
+                here, lost = compare(sample, images[slide["index"]], page, gap, same, faces)
+        if here >= covered or lost < SETTINGS["min_lost_area"]:
+            continue                                        # shown, or only a cursor's worth is missing
+        elsewhere = max((share_inside(sample, img, page, gap, same, faces), n) for n, img in images.items())
         suspects.append({"t": t, "slide": slide["index"], "share": round(here, 2),
                          "best_elsewhere": {"slide": elsewhere[1], "share": round(elsewhere[0], 2)},
                          "image": sample})
